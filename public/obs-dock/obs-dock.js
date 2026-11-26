@@ -831,6 +831,14 @@
     applySettingsUI();
   }
 
+  // True while a scripture or text slide is newer than the last hymn command.
+  function textSlideOnTop() {
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const slide = read(storageKeys.textslide);
+    const cmd = read(storageKeys.cmd);
+    return !!(slide && slide.type === 'textslide' && (!cmd || (slide.timestamp || 0) >= (cmd.timestamp || 0)));
+  }
+
   // Debounced settings save - prevents thrashing localStorage
   let settingsSaveTimeout = null;
   function saveSettings() {
@@ -842,7 +850,9 @@
       try {
         localStorage.setItem(storageKeys.prefs, JSON.stringify(settings));
         settingsCacheValid = false;
-        if (isDisplaying && currentHymn) {
+        // Re-send so the overlay picks up new styles, but never on top of a scripture
+        // or text slide: the overlay shows whatever arrived last.
+        if (isDisplaying && currentHymn && !textSlideOnTop()) {
           sendCommand('show');
         }
       } catch (err) {
@@ -879,6 +889,7 @@
       badge.title = { connecting:'Connecting…', connected:'Connected', disconnected:'Disconnected', error:'Error' }[state] || state;
     }
     setHotkeyChip(state);
+    renderStageExtras();
     if (btnConn) btnConn.disabled = (state === 'connecting' || state === 'connected');
     if (btnDisc) btnDisc.disabled = (state === 'disconnected');
   }
@@ -890,6 +901,63 @@
   let stateTimer = null;
   let stateSeq = 0;
 
+  // ── Message and timer for the stage view ───────────────────────────────────
+  // Only the stage view shows these; they never reach the stream overlay.
+  const STAGE_EXTRAS_KEY = 'hymnflow-stage-extras';
+  let stageExtras = null;
+
+  function getStageExtras() {
+    if (stageExtras) return stageExtras;
+    try {
+      const v = JSON.parse(localStorage.getItem(STAGE_EXTRAS_KEY) || '{}') || {};
+      const timer = v.timer && (v.timer.mode === 'down' || v.timer.mode === 'up') && Number.isFinite(v.timer.at) ? v.timer : null;
+      stageExtras = { note: typeof v.note === 'string' ? v.note : '', timer };
+    } catch (e) { stageExtras = { note: '', timer: null }; }
+    return stageExtras;
+  }
+
+  function setStageExtras(patch) {
+    Object.assign(getStageExtras(), patch);
+    try { localStorage.setItem(STAGE_EXTRAS_KEY, JSON.stringify(stageExtras)); } catch (e) { /* still sent to the stage */ }
+    renderStageExtras();
+    scheduleBroadcast();
+  }
+
+  function renderStageExtras() {
+    const el = document.getElementById('stageExtrasStatus');
+    if (!el) return;
+    const extras = getStageExtras();
+    const parts = [extras.note
+      ? t('stagePanel.showing', 'Message on stage: {text}', { text: extras.note })
+      : t('stagePanel.noMessage', 'No message on stage')];
+    if (extras.timer) {
+      parts.push(extras.timer.mode === 'down'
+        ? t('stagePanel.countdownOn', 'Countdown running')
+        : t('stagePanel.stopwatchOn', 'Service timer running'));
+    }
+    if (!obsWs || obsWs.readyState !== 1) parts.push(t('stagePanel.needConnection', 'Connect to OBS (Style → OBS Connection) so the stage view receives this.'));
+    el.textContent = parts.join(' · ');
+  }
+
+  function attachStageExtrasEvents() {
+    const note = document.getElementById('stageNoteInput');
+    const send = () => { const text = (note?.value || '').trim(); if (text) setStageExtras({ note: text }); };
+    document.getElementById('btnStageNoteSend')?.addEventListener('click', send);
+    note?.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+    document.getElementById('btnStageNoteClear')?.addEventListener('click', () => { if (note) note.value = ''; setStageExtras({ note: '' }); });
+    document.getElementById('btnStageCountdown')?.addEventListener('click', () => {
+      const input = document.getElementById('stageTimerMinutes');
+      const minutes = Number(input?.value);
+      if (!(minutes > 0 && minutes <= 600)) { input?.focus(); return; }
+      setStageExtras({ timer: { mode: 'down', at: Date.now() + Math.round(minutes * 60000) } });
+    });
+    document.getElementById('btnStageStopwatch')?.addEventListener('click', () => setStageExtras({ timer: { mode: 'up', at: Date.now() } }));
+    document.getElementById('btnStageTimerStop')?.addEventListener('click', () => setStageExtras({ timer: null }));
+    document.getElementById('stageExtrasPanel')?.addEventListener('toggle', renderStageExtras);
+    window.addEventListener('languageChanged', renderStageExtras);
+    renderStageExtras();
+  }
+
   function scheduleBroadcast() {
     clearTimeout(stateTimer);
     stateTimer = setTimeout(broadcastState, 80);
@@ -899,11 +967,16 @@
     const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
     const cmd = readJson(storageKeys.cmd);
     const slide = readJson(storageKeys.textslide);
-    const shown = [];
-    if (cmd && cmd.type === 'show') shown.push({ ts: cmd.timestamp || 0, kind: 'hymn', title: cmd.title || '', reference: '', lines: cmd.lines || [], verse: cmd.verseNumber, total: cmd.totalVerses, chorus: !!cmd.isChorus });
-    if (slide && slide.type === 'textslide') shown.push({ ts: slide.timestamp || 0, kind: slide.scriptureMode ? 'scripture' : 'text', title: slide.title || '', reference: slide.reference || '', translation: slide.translation || '', lines: slide.lines || [], verse: 0, total: 0, chorus: false });
-    shown.sort((a, b) => b.ts - a.ts);
-    const live = shown[0] ? Object.assign({}, shown[0], { ts: undefined }) : null;
+    // Same rule as the overlay: whatever arrived last wins, and a newer "hide" means a dark screen.
+    const shows = (m) => !!m && (m.type === 'show' || m.type === 'textslide');
+    const latest = [cmd, slide].filter(Boolean)
+      .sort((a, b) => ((b.timestamp || 0) - (a.timestamp || 0)) || (shows(b) - shows(a)))[0];
+    let live = null;
+    if (latest && latest.type === 'show') {
+      live = { kind: 'hymn', title: latest.title || '', reference: '', lines: latest.lines || [], verse: latest.verseNumber, total: latest.totalVerses, chorus: !!latest.isChorus };
+    } else if (latest && latest.type === 'textslide') {
+      live = { kind: latest.scriptureMode ? 'scripture' : 'text', title: latest.title || '', reference: latest.reference || '', translation: latest.translation || '', lines: latest.lines || [], verse: 0, total: 0, chorus: false };
+    }
 
     let hymn = null;
     if (currentHymn) {
@@ -928,24 +1001,81 @@
       const idx = currentServiceItemIndex;
       service = {
         name: currentService.name || '',
+        items: items.map((it) => ({ type: it.type, label: itemDisplayLabel(it) })),
         index: idx,
         total: items.length,
         current: idx >= 0 ? itemDisplayLabel(items[idx]) : '',
         next: idx + 1 < items.length ? itemDisplayLabel(items[idx + 1]) : '',
       };
     }
-    return { source: 'hymnflow-state', v: 1, display: !!isDisplaying, live, hymn, service };
+    // Position within a multi-page scripture passage, so the remote can offer page buttons
+    const scripture = live && live.kind === 'scripture' && qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length } : null;
+    // `now` is this computer's clock: the stage device uses it to correct for its own
+    const { note, timer } = getStageExtras();
+    const stage = { note, timer };
+    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, stage };
+  }
+
+  function broadcastEvent(eventData) {
+    if (!obsWs || obsWs.readyState !== 1) return;
+    try {
+      obsWs.send(JSON.stringify({ op: 6, d: { requestType: 'BroadcastCustomEvent', requestId: 'hf-state-' + (++stateSeq), requestData: { eventData } } }));
+    } catch (e) { /* socket closing: the next change will resend */ }
   }
 
   function broadcastState() {
     if (!obsWs || obsWs.readyState !== 1) return;
-    try {
-      obsWs.send(JSON.stringify({ op: 6, d: { requestType: 'BroadcastCustomEvent', requestId: 'hf-state-' + (++stateSeq), requestData: { eventData: buildState() } } }));
-    } catch (e) { /* socket closing: the next change will resend */ }
+    broadcastEvent(buildState());
   }
 
-  function dispatchHotkeyAction(action) {
+  // ── Requests from the phone remote that carry data ─────────────────────────
+  // Everything in `data` comes over the network, so each field is checked.
+  function remoteGotoItem(data) {
+    const index = data.index;
+    const item = currentService && Number.isInteger(index) ? currentService.items[index] : null;
+    // The label must still match: the operator may have changed the service since the phone drew its list.
+    if (!item || itemDisplayLabel(item) !== data.label) { broadcastState(); return; }
+    activateServiceItem(index);
+  }
+
+  const REMOTE_TEXT_LIMIT = 4000;
+
+  function remoteScripture(data, show) {
+    const ref = typeof data.ref === 'string' ? data.ref.trim().slice(0, 100) : '';
+    if (!ref) return;
+    const lookup = window.HymnFlowBibleLookup;
+    const result = lookup ? lookup.lookup(ref) : { found: false, error: '' };
+    const reply = { source: 'hymnflow-reply', type: 'scripture', requestId: String(data.requestId || '').slice(0, 40), ref, found: !!result.found, shown: false };
+    if (result.found) {
+      Object.assign(reply, splitReferenceTranslation(result.reference), {
+        verseCount: result.verseCount,
+        text: result.text.length > REMOTE_TEXT_LIMIT ? result.text.slice(0, REMOTE_TEXT_LIMIT) + '…' : result.text,
+      });
+      // A look-up leaves the dock untouched; only "show" fills Quick Scripture and goes live.
+      const input = document.getElementById('qsRef');
+      if (show && input) {
+        input.value = ref;
+        if (qsLookup()) { displayQuickScripture(); reply.shown = true; }
+      }
+    } else {
+      reply.error = result.error || '';
+    }
+    broadcastEvent(reply);
+  }
+
+  // Page through a passage only while it is on screen, so a stray tap cannot bring back a blanked one.
+  function remoteScripturePage(step) {
+    if (!buildState().scripture) { broadcastState(); return; }
+    if (step > 0) qsNext(); else qsPrev();
+  }
+
+  function dispatchHotkeyAction(action, data = {}) {
     switch (action) {
+      case 'goto_item':        remoteGotoItem(data);          break;
+      case 'scripture_lookup': remoteScripture(data, false);  break;
+      case 'scripture_show':   remoteScripture(data, true);   break;
+      case 'scripture_next':   remoteScripturePage(1);        break;
+      case 'scripture_prev':   remoteScripturePage(-1);       break;
       case 'next_verse':     nextVerse();        break;
       case 'prev_verse':     prevVerse();        break;
       case 'next_line':      nextLineWindow();   break;
@@ -1011,7 +1141,7 @@
 
       if (msg.op === 5 && msg.d.eventType === 'CustomEvent') {  // Event
         const data = msg.d.eventData || {};
-        if (data.source === 'hymnflow') dispatchHotkeyAction(data.action);
+        if (data.source === 'hymnflow') dispatchHotkeyAction(data.action, data);
       }
 
       if (msg.op === 5 && msg.d.eventType === 'SceneItemEnableStateChanged') {
@@ -1614,6 +1744,7 @@
     updateQsControls();
     try {
       localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
+      scheduleBroadcast();
       if (statusEl) statusEl.textContent = window.HymnFlowI18n ? window.HymnFlowI18n.getTranslation('textSlide.cleared') : 'Text slide cleared';
       if (isDisplaying && currentHymn) sendCommand('show');
     } catch (err) {
@@ -1626,6 +1757,7 @@
   function _clearTextSlideOnly() {
     try {
       localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
+      scheduleBroadcast();
     } catch (err) {}
   }
 
@@ -3329,6 +3461,7 @@
     });
     document.getElementById('btnObsWsDisconnect')?.addEventListener('click', obsWsDisconnect);
     document.getElementById('btnHotkeySetup')?.addEventListener('click', hotkeySceneSetup);
+    attachStageExtrasEvents();
     document.getElementById('btnHotkeyRemove')?.addEventListener('click', hotkeySceneRemove);
 
     // Drag-and-drop reorder for service editor items

@@ -18,17 +18,33 @@ $types = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; char
 $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Any, $Port)
 try { $listener.Start() } catch { Write-Host "Port $Port is busy. Try: start-remote.ps1 -Port 8780" -ForegroundColor Red; exit 1 }
 
-$ips = [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() |
+# Adapters with a gateway (real Wi-Fi / Ethernet) come before virtual ones, so the QR code uses a reachable address.
+$ips = @([System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() |
   Where-Object { $_.OperationalStatus -eq 'Up' -and $_.NetworkInterfaceType -ne 'Loopback' } |
-  ForEach-Object { $_.GetIPProperties().UnicastAddresses } |
-  Where-Object { $_.Address.AddressFamily -eq 'InterNetwork' } |
-  ForEach-Object { $_.Address.IPAddressToString }
+  ForEach-Object {
+    $props = $_.GetIPProperties()
+    $routed = @($props.GatewayAddresses | Where-Object { $_.Address.AddressFamily -eq 'InterNetwork' -and "$($_.Address)" -ne '0.0.0.0' }).Count -gt 0
+    $props.UnicastAddresses | Where-Object { $_.Address.AddressFamily -eq 'InterNetwork' } |
+      ForEach-Object { [pscustomobject]@{ Ip = $_.Address.IPAddressToString; Routed = $routed } }
+  } |
+  Where-Object { $_.Ip -notlike '169.254.*' })
+$ips = @(@($ips | Where-Object Routed) + @($ips | Where-Object { -not $_.Routed }) | ForEach-Object { $_.Ip })
 
 Write-Host ''
 Write-Host 'HymnFlow remote is running. On your phone (same Wi-Fi) open:' -ForegroundColor Green
 foreach ($ip in $ips) {
   Write-Host "   Phone remote : http://${ip}:$Port/remote/"
   Write-Host "   Stage view   : http://${ip}:$Port/stage/"
+}
+$qr = Join-Path $PSScriptRoot 'qrcode.ps1'
+if ($ips.Count -and (Test-Path $qr)) {
+  try {
+    . $qr
+    Write-Host ''
+    Write-Host "Or scan this with the phone camera to open the remote (http://$($ips[0]):$Port/remote/):"
+    Write-Host ''
+    Write-Qr "http://$($ips[0]):$Port/remote/"
+  } catch { Write-Host '(Could not draw the QR code; type the address above instead.)' }
 }
 Write-Host ''
 Write-Host 'Then enter the OBS WebSocket password (OBS > Tools > WebSocket Server Settings).'

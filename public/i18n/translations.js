@@ -522,7 +522,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Wrong password. Check the OBS WebSocket password and try again.",
         "unreachable": "Could not reach OBS. Check the address and port, that OBS is running, and that your phone is on the same Wi-Fi."
-      }
+      },
+      "serviceList": "Service items",
+      "bible": "Bible",
+      "bibleRef": "Reference (e.g., John 3:16)",
+      "lookup": "Look up",
+      "show": "Show on screen",
+      "noReply": "No answer from the dock. Check that it is open, connected and up to date.",
+      "prevPage": "◀ Page",
+      "nextPage": "Page ▶",
+      "page": "Page {page} of {pages}"
     },
     "stage": {
       "waiting": "Waiting for HymnFlow…",
@@ -542,6 +551,21 @@ window.HymnFlowTranslations = {
       "failed": "Could not set up the hotkey scene.",
       "ready": "Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.",
       "removed": "Removed."
+    },
+    "stagePanel": {
+      "title": "Stage view",
+      "note": "Message to singers",
+      "send": "Send",
+      "clear": "Clear",
+      "minutes": "Minutes",
+      "countdown": "Start countdown",
+      "stopwatch": "Start service timer",
+      "stop": "Stop timer",
+      "showing": "Message on stage: {text}",
+      "noMessage": "No message on stage",
+      "countdownOn": "Countdown running",
+      "stopwatchOn": "Service timer running",
+      "needConnection": "Connect to OBS (Style → OBS Connection) so the stage view receives this."
     }
   },
   "es": {
@@ -1064,7 +1088,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Contraseña incorrecta. Revisa la contraseña WebSocket de OBS e inténtalo de nuevo.",
         "unreachable": "No se pudo conectar con OBS. Revisa la dirección y el puerto, que OBS esté abierto y que el teléfono esté en la misma Wi-Fi."
-      }
+      },
+      "serviceList": "Elementos del servicio",
+      "bible": "Biblia",
+      "bibleRef": "Referencia (p. ej., Juan 3:16)",
+      "lookup": "Buscar",
+      "show": "Mostrar en pantalla",
+      "noReply": "El panel no responde. Comprueba que está abierto, conectado y actualizado.",
+      "prevPage": "◀ Página",
+      "nextPage": "Página ▶",
+      "page": "Página {page} de {pages}"
     },
     "stage": {
       "waiting": "Esperando a HymnFlow…",
@@ -1084,6 +1117,21 @@ window.HymnFlowTranslations = {
       "failed": "No se pudo configurar la escena de atajos.",
       "ready": "Listo. En OBS: Ajustes → Atajos, asigna una tecla a cada «Mostrar HymnFlow: …».",
       "removed": "Quitado."
+    },
+    "stagePanel": {
+      "title": "Vista de escenario",
+      "note": "Mensaje para los cantantes",
+      "send": "Enviar",
+      "clear": "Borrar",
+      "minutes": "Minutos",
+      "countdown": "Iniciar cuenta atrás",
+      "stopwatch": "Iniciar cronómetro del servicio",
+      "stop": "Detener el tiempo",
+      "showing": "Mensaje en el escenario: {text}",
+      "noMessage": "Sin mensaje en el escenario",
+      "countdownOn": "Cuenta atrás en marcha",
+      "stopwatchOn": "Cronómetro del servicio en marcha",
+      "needConnection": "Conéctate a OBS (Estilo → Conexión OBS) para que la vista de escenario lo reciba."
     }
   },
   "fr": {
@@ -1606,7 +1654,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Mot de passe incorrect. Vérifiez le mot de passe WebSocket d’OBS et réessayez.",
         "unreachable": "Impossible de joindre OBS. Vérifiez l’adresse et le port, qu’OBS est lancé et que votre téléphone est sur le même Wi-Fi."
-      }
+      },
+      "serviceList": "Éléments du culte",
+      "bible": "Bible",
+      "bibleRef": "Référence (ex. : Jean 3:16)",
+      "lookup": "Rechercher",
+      "show": "Afficher à l’écran",
+      "noReply": "Pas de réponse du dock. Vérifiez qu’il est ouvert, connecté et à jour.",
+      "prevPage": "◀ Page",
+      "nextPage": "Page ▶",
+      "page": "Page {page} sur {pages}"
     },
     "stage": {
       "waiting": "En attente de HymnFlow…",
@@ -1626,6 +1683,21 @@ window.HymnFlowTranslations = {
       "failed": "Impossible de configurer la scène des raccourcis.",
       "ready": "Prêt. Dans OBS : Paramètres → Raccourcis, attribuez une touche à chaque « Afficher HymnFlow : … ».",
       "removed": "Supprimé."
+    },
+    "stagePanel": {
+      "title": "Vue scène",
+      "note": "Message aux chanteurs",
+      "send": "Envoyer",
+      "clear": "Effacer",
+      "minutes": "Minutes",
+      "countdown": "Lancer le compte à rebours",
+      "stopwatch": "Lancer le chrono du culte",
+      "stop": "Arrêter le chrono",
+      "showing": "Message sur scène : {text}",
+      "noMessage": "Aucun message sur scène",
+      "countdownOn": "Compte à rebours en cours",
+      "stopwatchOn": "Chrono du culte en cours",
+      "needConnection": "Connectez-vous à OBS (Style → Connexion OBS) pour que la vue scène le reçoive."
     }
   },
   "ko": {
@@ -2148,7 +2220,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "비밀번호가 틀렸습니다. OBS WebSocket 비밀번호를 확인하고 다시 시도하세요.",
         "unreachable": "OBS에 연결할 수 없습니다. 주소와 포트, OBS 실행 여부, 휴대폰이 같은 Wi-Fi에 있는지 확인하세요."
-      }
+      },
+      "serviceList": "예배 순서",
+      "bible": "성경",
+      "bibleRef": "성경 구절 (예: John 3:16)",
+      "lookup": "찾기",
+      "show": "화면에 표시",
+      "noReply": "도크에서 응답이 없습니다. 도크가 열려 있고 연결되어 있으며 최신 버전인지 확인하세요.",
+      "prevPage": "◀ 이전 쪽",
+      "nextPage": "다음 쪽 ▶",
+      "page": "{pages}쪽 중 {page}쪽"
     },
     "stage": {
       "waiting": "HymnFlow를 기다리는 중…",
@@ -2168,6 +2249,21 @@ window.HymnFlowTranslations = {
       "failed": "단축키 장면을 설정할 수 없습니다.",
       "ready": "준비 완료. OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
       "removed": "제거되었습니다."
+    },
+    "stagePanel": {
+      "title": "무대 화면",
+      "note": "찬양팀에게 보낼 메시지",
+      "send": "보내기",
+      "clear": "지우기",
+      "minutes": "분",
+      "countdown": "카운트다운 시작",
+      "stopwatch": "예배 타이머 시작",
+      "stop": "타이머 중지",
+      "showing": "무대에 표시 중인 메시지: {text}",
+      "noMessage": "무대에 표시 중인 메시지 없음",
+      "countdownOn": "카운트다운 진행 중",
+      "stopwatchOn": "예배 타이머 진행 중",
+      "needConnection": "무대 화면이 받을 수 있도록 OBS에 연결하세요 (스타일 → OBS 연결)."
     }
   },
   "pt": {
@@ -2690,7 +2786,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Senha incorreta. Verifique a senha do WebSocket do OBS e tente novamente.",
         "unreachable": "Não foi possível conectar ao OBS. Verifique o endereço e a porta, se o OBS está aberto e se o celular está no mesmo Wi-Fi."
-      }
+      },
+      "serviceList": "Itens do culto",
+      "bible": "Bíblia",
+      "bibleRef": "Referência (ex.: João 3:16)",
+      "lookup": "Procurar",
+      "show": "Mostrar na tela",
+      "noReply": "O painel não respondeu. Verifique se está aberto, conectado e atualizado.",
+      "prevPage": "◀ Página",
+      "nextPage": "Página ▶",
+      "page": "Página {page} de {pages}"
     },
     "stage": {
       "waiting": "Aguardando o HymnFlow…",
@@ -2710,6 +2815,21 @@ window.HymnFlowTranslations = {
       "failed": "Não foi possível configurar a cena de atalhos.",
       "ready": "Pronto. No OBS: Configurações → Atalhos, atribua uma tecla a cada “Mostrar HymnFlow: …”.",
       "removed": "Removido."
+    },
+    "stagePanel": {
+      "title": "Visão de palco",
+      "note": "Mensagem para os cantores",
+      "send": "Enviar",
+      "clear": "Limpar",
+      "minutes": "Minutos",
+      "countdown": "Iniciar contagem regressiva",
+      "stopwatch": "Iniciar cronômetro do culto",
+      "stop": "Parar o tempo",
+      "showing": "Mensagem no palco: {text}",
+      "noMessage": "Nenhuma mensagem no palco",
+      "countdownOn": "Contagem regressiva em andamento",
+      "stopwatchOn": "Cronômetro do culto em andamento",
+      "needConnection": "Conecte-se ao OBS (Estilo → Conexão OBS) para que a visão de palco receba isto."
     }
   },
   "sw": {
@@ -3232,7 +3352,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Nenosiri si sahihi. Angalia nenosiri la WebSocket la OBS na ujaribu tena.",
         "unreachable": "Imeshindwa kufikia OBS. Angalia anwani na mlango, kwamba OBS inafanya kazi, na simu yako iko kwenye Wi-Fi ileile."
-      }
+      },
+      "serviceList": "Vipengele vya ibada",
+      "bible": "Biblia",
+      "bibleRef": "Marejeleo (mf. John 3:16)",
+      "lookup": "Tafuta",
+      "show": "Onyesha kwenye skrini",
+      "noReply": "Hakuna jibu kutoka kwa dock. Hakikisha imefunguliwa, imeunganishwa na ni toleo jipya.",
+      "prevPage": "◀ Ukurasa",
+      "nextPage": "Ukurasa ▶",
+      "page": "Ukurasa {page} kati ya {pages}"
     },
     "stage": {
       "waiting": "Inasubiri HymnFlow…",
@@ -3252,6 +3381,21 @@ window.HymnFlowTranslations = {
       "failed": "Imeshindwa kuweka onyesho la hotkeys.",
       "ready": "Tayari. Katika OBS: Settings → Hotkeys, weka kitufe kwa kila “Show HymnFlow: …”.",
       "removed": "Imeondolewa."
+    },
+    "stagePanel": {
+      "title": "Mwonekano wa jukwaa",
+      "note": "Ujumbe kwa waimbaji",
+      "send": "Tuma",
+      "clear": "Futa",
+      "minutes": "Dakika",
+      "countdown": "Anza kuhesabu kurudi nyuma",
+      "stopwatch": "Anza kipima muda cha ibada",
+      "stop": "Simamisha kipima muda",
+      "showing": "Ujumbe jukwaani: {text}",
+      "noMessage": "Hakuna ujumbe jukwaani",
+      "countdownOn": "Kuhesabu kunaendelea",
+      "stopwatchOn": "Kipima muda cha ibada kinaendelea",
+      "needConnection": "Unganisha na OBS (Mtindo → Muunganisho wa OBS) ili mwonekano wa jukwaa upokee hili."
     }
   },
   "tl": {
@@ -3774,7 +3918,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Maling password. Suriin ang WebSocket password ng OBS at subukang muli.",
         "unreachable": "Hindi maabot ang OBS. Suriin ang address at port, kung tumatakbo ang OBS, at kung nasa parehong Wi-Fi ang telepono mo."
-      }
+      },
+      "serviceList": "Mga bahagi ng serbisyo",
+      "bible": "Bibliya",
+      "bibleRef": "Sanggunian (hal., John 3:16)",
+      "lookup": "Hanapin",
+      "show": "Ipakita sa screen",
+      "noReply": "Walang sagot mula sa dock. Tiyaking bukas, nakakonekta at updated ito.",
+      "prevPage": "◀ Pahina",
+      "nextPage": "Pahina ▶",
+      "page": "Pahina {page} sa {pages}"
     },
     "stage": {
       "waiting": "Naghihintay sa HymnFlow…",
@@ -3794,6 +3947,21 @@ window.HymnFlowTranslations = {
       "failed": "Hindi na-set up ang scene ng hotkey.",
       "ready": "Handa na. Sa OBS: Settings → Hotkeys, magtakda ng key sa bawat “Show HymnFlow: …”.",
       "removed": "Naalis na."
+    },
+    "stagePanel": {
+      "title": "Stage view",
+      "note": "Mensahe sa mga mang-aawit",
+      "send": "Ipadala",
+      "clear": "Burahin",
+      "minutes": "Minuto",
+      "countdown": "Simulan ang countdown",
+      "stopwatch": "Simulan ang timer ng serbisyo",
+      "stop": "Ihinto ang timer",
+      "showing": "Mensahe sa stage: {text}",
+      "noMessage": "Walang mensahe sa stage",
+      "countdownOn": "Tumatakbo ang countdown",
+      "stopwatchOn": "Tumatakbo ang timer ng serbisyo",
+      "needConnection": "Kumonekta sa OBS (Style → OBS Connection) para matanggap ito ng stage view."
     }
   },
   "yo": {
@@ -4316,7 +4484,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́. Ṣàyẹ̀wò ọ̀rọ̀ ìgbaniwọlé WebSocket OBS kí o tún gbìyànjú.",
         "unreachable": "Kò lè dé OBS. Ṣàyẹ̀wò àdírẹ́sì àti ibudo, pé OBS ń ṣiṣẹ́, àti pé fóònù rẹ wà lórí Wi-Fi kan náà."
-      }
+      },
+      "serviceList": "Àwọn apá ìsìn",
+      "bible": "Bíbélì",
+      "bibleRef": "Ìtọ́kasí (àpẹẹrẹ: John 3:16)",
+      "lookup": "Wá a",
+      "show": "Fi hàn lójú ìbòjú",
+      "noReply": "Dock kò dáhùn. Rí i dájú pé ó ṣí sílẹ̀, ó so pọ̀, ó sì jẹ́ ẹ̀yà tuntun.",
+      "prevPage": "◀ Ojú-ìwé",
+      "nextPage": "Ojú-ìwé ▶",
+      "page": "Ojú-ìwé {page} nínú {pages}"
     },
     "stage": {
       "waiting": "Ń dúró de HymnFlow…",
@@ -4336,6 +4513,21 @@ window.HymnFlowTranslations = {
       "failed": "A kò lè ṣètò ìran àwọn bọtìnì náà.",
       "ready": "Ó ti ṣetán. Nínú OBS: Settings → Hotkeys, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan.",
       "removed": "A ti yọ ọ́ kúrò."
+    },
+    "stagePanel": {
+      "title": "Ìwò orí pèpéle",
+      "note": "Ìránṣẹ́ sí àwọn akọrin",
+      "send": "Fi ránṣẹ́",
+      "clear": "Pa á rẹ́",
+      "minutes": "Ìṣẹ́jú",
+      "countdown": "Bẹ̀rẹ̀ ìkàsẹ́yìn",
+      "stopwatch": "Bẹ̀rẹ̀ aago ìsìn",
+      "stop": "Dá aago dúró",
+      "showing": "Ìránṣẹ́ lórí pèpéle: {text}",
+      "noMessage": "Kò sí ìránṣẹ́ lórí pèpéle",
+      "countdownOn": "Ìkàsẹ́yìn ń lọ lọ́wọ́",
+      "stopwatchOn": "Aago ìsìn ń lọ lọ́wọ́",
+      "needConnection": "So pọ̀ mọ́ OBS (Style → OBS Connection) kí ìwò orí pèpéle lè gbà á."
     }
   },
   "zh": {
@@ -4858,7 +5050,16 @@ window.HymnFlowTranslations = {
       "error": {
         "auth": "密码错误。请检查 OBS WebSocket 密码后重试。",
         "unreachable": "无法连接 OBS。请检查地址和端口、OBS 是否正在运行，以及手机是否连接同一个 Wi-Fi。"
-      }
+      },
+      "serviceList": "聚会项目",
+      "bible": "圣经",
+      "bibleRef": "经文章节（例如 John 3:16）",
+      "lookup": "查找",
+      "show": "投到屏幕",
+      "noReply": "停靠面板没有回应。请确认它已打开、已连接并且是最新版本。",
+      "prevPage": "◀ 上一页",
+      "nextPage": "下一页 ▶",
+      "page": "第 {page} 页，共 {pages} 页"
     },
     "stage": {
       "waiting": "等待 HymnFlow…",
@@ -4878,6 +5079,21 @@ window.HymnFlowTranslations = {
       "failed": "无法设置快捷键场景。",
       "ready": "已就绪。在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
       "removed": "已移除。"
+    },
+    "stagePanel": {
+      "title": "舞台视图",
+      "note": "给诗班的留言",
+      "send": "发送",
+      "clear": "清除",
+      "minutes": "分钟",
+      "countdown": "开始倒计时",
+      "stopwatch": "开始聚会计时",
+      "stop": "停止计时",
+      "showing": "舞台上的留言：{text}",
+      "noMessage": "舞台上没有留言",
+      "countdownOn": "倒计时进行中",
+      "stopwatchOn": "聚会计时进行中",
+      "needConnection": "请连接到 OBS（样式 → OBS 连接），舞台视图才能收到。"
     }
   }
 };

@@ -4,6 +4,7 @@
  * Talks to OBS's built-in obs-websocket (v5) server:
  *   - sends HymnFlow actions as custom events (the dock listens for them)
  *   - receives the dock's state broadcasts ({source:'hymnflow-state', ...})
+ *     and its answers to look-ups ({source:'hymnflow-reply', ...})
  *
  * Phones load the page over plain http, where the browser's crypto.subtle (SHA-256) is
  * unavailable, so a small pure-JS SHA-256 is included as a fallback for the password handshake.
@@ -12,7 +13,9 @@
   'use strict';
 
   const ACTIONS = ['next_verse', 'prev_verse', 'next_line', 'prev_line', 'next_item', 'prev_item',
-    'toggle_display', 'blank', 'clear', 'jump_chorus', 'restore', 'sync'];
+    'toggle_display', 'blank', 'clear', 'jump_chorus', 'restore', 'sync',
+    // these carry data: goto_item {index, label}, scripture_lookup / scripture_show {ref, requestId}
+    'goto_item', 'scripture_lookup', 'scripture_show', 'scripture_next', 'scripture_prev'];
 
   // ── SHA-256 (FIPS 180-4) ────────────────────────────────────────────────
   const K = new Uint32Array([
@@ -98,7 +101,7 @@
       setTimeout(() => { if (pending.has(requestId)) { pending.delete(requestId); reject(new Error('timeout')); } }, 8000);
     });
 
-    client.send = (action) => client.request('BroadcastCustomEvent', { eventData: { source: 'hymnflow', action } }).catch(() => {});
+    client.send = (action, data) => client.request('BroadcastCustomEvent', { eventData: Object.assign({}, data, { source: 'hymnflow', action }) }).catch(() => {});
 
     function open() {
       clearTimeout(timer);
@@ -123,6 +126,8 @@
           const d = msg.d || {};
           if (d.eventType === 'CustomEvent' && d.eventData && d.eventData.source === 'hymnflow-state') {
             if (o.onState) o.onState(d.eventData);
+          } else if (d.eventType === 'CustomEvent' && d.eventData && d.eventData.source === 'hymnflow-reply') {
+            if (o.onReply) o.onReply(d.eventData);
           } else if (o.onEvent) o.onEvent(d.eventType, d.eventData);
         } else if (msg.op === 7) {                            // RequestResponse
           const p = pending.get(msg.d.requestId);

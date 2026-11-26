@@ -292,6 +292,28 @@
         </div>
       </details>
 
+      <details class="section collapsible-section" id="stageExtrasPanel">
+        <summary>
+          <h3 data-i18n="stagePanel.title">Stage view</h3>
+        </summary>
+        <label class="control-label" for="stageNoteInput" data-i18n="stagePanel.note">Message to singers</label>
+        <input id="stageNoteInput" type="text" class="search-input" maxlength="140" autocomplete="off">
+        <div class="text-slide-actions">
+          <button id="btnStageNoteSend" type="button" class="btn btn-add" data-i18n="stagePanel.send">Send</button>
+          <button id="btnStageNoteClear" type="button" class="btn btn-secondary" data-i18n="stagePanel.clear">Clear</button>
+        </div>
+        <div class="stage-timer-row">
+          <label class="control-label" for="stageTimerMinutes" data-i18n="stagePanel.minutes">Minutes</label>
+          <input id="stageTimerMinutes" type="number" class="form-input" min="1" max="600" value="5">
+        </div>
+        <div class="text-slide-actions stage-timer-actions">
+          <button id="btnStageCountdown" type="button" class="btn btn-secondary" data-i18n="stagePanel.countdown">Start countdown</button>
+          <button id="btnStageStopwatch" type="button" class="btn btn-secondary" data-i18n="stagePanel.stopwatch">Start service timer</button>
+          <button id="btnStageTimerStop" type="button" class="btn btn-secondary" data-i18n="stagePanel.stop">Stop timer</button>
+        </div>
+        <p id="stageExtrasStatus" class="stage-extras-status" role="status" aria-live="polite"></p>
+      </details>
+
       <section class="section section-preview" id="previewSection">
         <button class="preview-toggle" id="previewToggle" aria-expanded="false" aria-controls="previewBody">
           <span data-i18n="preview.title">Hymn Preview</span>

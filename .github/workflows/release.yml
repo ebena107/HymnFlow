@@ -50,6 +50,7 @@ jobs:
           cp scripts/hymnflow-obs-hotkeys.py  $DIR/scripts/
           cp scripts/start-remote.ps1        $DIR/scripts/
           cp scripts/start-remote.bat        $DIR/scripts/
+          cp scripts/qrcode.ps1              $DIR/scripts/
           cp scripts/convert_bible_txt.py     $DIR/scripts/
           cp scripts/convert_yoruba_bible.py  $DIR/scripts/
           cp scripts/bundle_bible_kjv.py      $DIR/scripts/

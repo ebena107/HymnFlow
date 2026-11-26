@@ -24,17 +24,51 @@
     const box = $('current');
     const area = $('stageMain');
     if (!box.textContent) return;
-    let lo = 18, hi = Math.min(area.clientHeight, 220);
+    const pad = getComputedStyle(area);
+    const room = area.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+    let lo = 18, hi = Math.max(lo, Math.min(room, 220));
     box.style.fontSize = hi + 'px';
     for (let i = 0; i < 12 && lo < hi; i++) {
       const mid = Math.ceil((lo + hi) / 2);
       box.style.fontSize = mid + 'px';
-      if (box.scrollHeight <= area.clientHeight - 4 && box.scrollWidth <= area.clientWidth) lo = mid; else hi = mid - 1;
+      if (box.scrollHeight <= room && box.scrollWidth <= box.clientWidth) lo = mid; else hi = mid - 1;
     }
     box.style.fontSize = lo + 'px';
   }
 
+  // ── operator's message and timer ──────────────────────────────────────────
+  let clockOffset = 0;      // dock computer's clock minus this device's
+
+  const two = (n) => String(n).padStart(2, '0');
+  function duration(seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+    return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+  }
+
+  function renderTimer() {
+    const el = $('timer');
+    const timer = state && state.stage && state.stage.timer;
+    el.hidden = !timer;
+    if (!timer) return;
+    const now = Date.now() + clockOffset;
+    // a countdown shows 0:01 during its last second, then counts the overrun as +0:00 upwards
+    const left = timer.mode === 'down' ? (timer.at - now) / 1000 : null;
+    const over = left !== null && left <= 0;
+    el.classList.toggle('over', over);
+    if (left === null) el.textContent = duration(Math.max(0, Math.floor((now - timer.at) / 1000)));
+    else el.textContent = over ? '+' + duration(Math.floor(-left)) : duration(Math.ceil(left));
+  }
+
+  function renderExtras() {
+    const note = (state && state.stage && state.stage.note) || '';
+    $('note').textContent = note;
+    $('note').hidden = !note;
+    renderTimer();
+  }
+  setInterval(renderTimer, 250);
+
   function render() {
+    renderExtras();                 // first: the message changes the room left for the verse
     const cur = $('current');
     cur.textContent = '';
     cur.className = 'current';
@@ -93,7 +127,7 @@
     client = window.HymnFlowWs.createClient({
       host, port, password,
       onStatus: (s) => { status = s; renderConn(); if (s === 'connected') $('settings').hidden = true; if (s === 'auth' || s === 'error') $('settings').hidden = false; render(); },
-      onState: (s) => { state = s; render(); },
+      onState: (s) => { state = s; if (Number.isFinite(s.now)) clockOffset = s.now - Date.now(); render(); },
     });
     client.connect();
   }

@@ -17,7 +17,7 @@ HymnFlow/
 │   ├── validation.js           hymn / service data validation
 │   └── obs-setup.html          interactive setup page
 │
-├── scripts/                    release.py (+ release.sh / release.bat), hymnflow-obs-hotkeys.py, start-remote.ps1/.bat,
+├── scripts/                    release.py (+ release.sh / release.bat), hymnflow-obs-hotkeys.py, start-remote.ps1/.bat + qrcode.ps1,
 │                               Bible converters and scrapers, translation combiner
 ├── tests/                      Node tests, run with `npm test`; tests/e2e drives real headless Chrome/Edge
 │                               against the dock, the remote and a mock OBS (mock-obs.js)

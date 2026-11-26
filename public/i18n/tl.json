@@ -518,7 +518,16 @@
     "error": {
       "auth": "Maling password. Suriin ang WebSocket password ng OBS at subukang muli.",
       "unreachable": "Hindi maabot ang OBS. Suriin ang address at port, kung tumatakbo ang OBS, at kung nasa parehong Wi-Fi ang telepono mo."
-    }
+    },
+    "serviceList": "Mga bahagi ng serbisyo",
+    "bible": "Bibliya",
+    "bibleRef": "Sanggunian (hal., John 3:16)",
+    "lookup": "Hanapin",
+    "show": "Ipakita sa screen",
+    "noReply": "Walang sagot mula sa dock. Tiyaking bukas, nakakonekta at updated ito.",
+    "prevPage": "◀ Pahina",
+    "nextPage": "Pahina ▶",
+    "page": "Pahina {page} sa {pages}"
   },
   "stage": {
     "waiting": "Naghihintay sa HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "Hindi na-set up ang scene ng hotkey.",
     "ready": "Handa na. Sa OBS: Settings → Hotkeys, magtakda ng key sa bawat “Show HymnFlow: …”.",
     "removed": "Naalis na."
+  },
+  "stagePanel": {
+    "title": "Stage view",
+    "note": "Mensahe sa mga mang-aawit",
+    "send": "Ipadala",
+    "clear": "Burahin",
+    "minutes": "Minuto",
+    "countdown": "Simulan ang countdown",
+    "stopwatch": "Simulan ang timer ng serbisyo",
+    "stop": "Ihinto ang timer",
+    "showing": "Mensahe sa stage: {text}",
+    "noMessage": "Walang mensahe sa stage",
+    "countdownOn": "Tumatakbo ang countdown",
+    "stopwatchOn": "Tumatakbo ang timer ng serbisyo",
+    "needConnection": "Kumonekta sa OBS (Style → OBS Connection) para matanggap ito ng stage view."
   }
 }

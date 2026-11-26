@@ -69,8 +69,10 @@ Prefer the old way? `scripts/hymnflow-obs-hotkeys.py` still works and can be use
 
 Run `scripts\start-remote.bat` (Windows) and open the printed address on a phone on the same Wi-Fi:
 
-- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown.
-- `/stage/` — a read-only big-text view for the worship team, with the lines on screen highlighted, the next verse and a clock.
+- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown. It can also jump to any service item and look up and show a Bible passage.
+- `/stage/` — a read-only big-text view for the worship team, with the lines on screen highlighted, the next verse and a clock, plus a message and a countdown or service timer sent from the dock (**Live → Stage view**).
+
+The server window also prints a QR code that opens the remote.
 
 Both connect to OBS's WebSocket server with its password; nothing leaves your network. See [doc/SETUP.md](doc/SETUP.md#-phone-remote-and-stage-view).
 
@@ -165,7 +167,7 @@ public/                 # in a release zip these folders are at the top level
 
 scripts/
 ├── hymnflow-obs-hotkeys.py   # OBS Script — global hotkey bridge (optional)
-├── start-remote.ps1 / .bat   # serves the phone remote + stage view on your network
+├── start-remote.ps1 / .bat   # serves the phone remote + stage view (prints a QR code)
 ├── release.py                # Release automation (bump, build, tag, publish)
 ├── convert_bible_txt.py      # Plain-text Bible converter (advanced)
 ├── convert_yoruba_bible.py   # Yoruba Bible converter

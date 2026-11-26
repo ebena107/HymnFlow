@@ -518,7 +518,16 @@
     "error": {
       "auth": "Nenosiri si sahihi. Angalia nenosiri la WebSocket la OBS na ujaribu tena.",
       "unreachable": "Imeshindwa kufikia OBS. Angalia anwani na mlango, kwamba OBS inafanya kazi, na simu yako iko kwenye Wi-Fi ileile."
-    }
+    },
+    "serviceList": "Vipengele vya ibada",
+    "bible": "Biblia",
+    "bibleRef": "Marejeleo (mf. John 3:16)",
+    "lookup": "Tafuta",
+    "show": "Onyesha kwenye skrini",
+    "noReply": "Hakuna jibu kutoka kwa dock. Hakikisha imefunguliwa, imeunganishwa na ni toleo jipya.",
+    "prevPage": "◀ Ukurasa",
+    "nextPage": "Ukurasa ▶",
+    "page": "Ukurasa {page} kati ya {pages}"
   },
   "stage": {
     "waiting": "Inasubiri HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "Imeshindwa kuweka onyesho la hotkeys.",
     "ready": "Tayari. Katika OBS: Settings → Hotkeys, weka kitufe kwa kila “Show HymnFlow: …”.",
     "removed": "Imeondolewa."
+  },
+  "stagePanel": {
+    "title": "Mwonekano wa jukwaa",
+    "note": "Ujumbe kwa waimbaji",
+    "send": "Tuma",
+    "clear": "Futa",
+    "minutes": "Dakika",
+    "countdown": "Anza kuhesabu kurudi nyuma",
+    "stopwatch": "Anza kipima muda cha ibada",
+    "stop": "Simamisha kipima muda",
+    "showing": "Ujumbe jukwaani: {text}",
+    "noMessage": "Hakuna ujumbe jukwaani",
+    "countdownOn": "Kuhesabu kunaendelea",
+    "stopwatchOn": "Kipima muda cha ibada kinaendelea",
+    "needConnection": "Unganisha na OBS (Mtindo → Muunganisho wa OBS) ili mwonekano wa jukwaa upokee hili."
   }
 }

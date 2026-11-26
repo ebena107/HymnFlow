@@ -518,7 +518,16 @@
     "error": {
       "auth": "비밀번호가 틀렸습니다. OBS WebSocket 비밀번호를 확인하고 다시 시도하세요.",
       "unreachable": "OBS에 연결할 수 없습니다. 주소와 포트, OBS 실행 여부, 휴대폰이 같은 Wi-Fi에 있는지 확인하세요."
-    }
+    },
+    "serviceList": "예배 순서",
+    "bible": "성경",
+    "bibleRef": "성경 구절 (예: John 3:16)",
+    "lookup": "찾기",
+    "show": "화면에 표시",
+    "noReply": "도크에서 응답이 없습니다. 도크가 열려 있고 연결되어 있으며 최신 버전인지 확인하세요.",
+    "prevPage": "◀ 이전 쪽",
+    "nextPage": "다음 쪽 ▶",
+    "page": "{pages}쪽 중 {page}쪽"
   },
   "stage": {
     "waiting": "HymnFlow를 기다리는 중…",
@@ -538,5 +547,20 @@
     "failed": "단축키 장면을 설정할 수 없습니다.",
     "ready": "준비 완료. OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
     "removed": "제거되었습니다."
+  },
+  "stagePanel": {
+    "title": "무대 화면",
+    "note": "찬양팀에게 보낼 메시지",
+    "send": "보내기",
+    "clear": "지우기",
+    "minutes": "분",
+    "countdown": "카운트다운 시작",
+    "stopwatch": "예배 타이머 시작",
+    "stop": "타이머 중지",
+    "showing": "무대에 표시 중인 메시지: {text}",
+    "noMessage": "무대에 표시 중인 메시지 없음",
+    "countdownOn": "카운트다운 진행 중",
+    "stopwatchOn": "예배 타이머 진행 중",
+    "needConnection": "무대 화면이 받을 수 있도록 OBS에 연결하세요 (스타일 → OBS 연결)."
   }
 }

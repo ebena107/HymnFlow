@@ -518,7 +518,16 @@
     "error": {
       "auth": "Wrong password. Check the OBS WebSocket password and try again.",
       "unreachable": "Could not reach OBS. Check the address and port, that OBS is running, and that your phone is on the same Wi-Fi."
-    }
+    },
+    "serviceList": "Service items",
+    "bible": "Bible",
+    "bibleRef": "Reference (e.g., John 3:16)",
+    "lookup": "Look up",
+    "show": "Show on screen",
+    "noReply": "No answer from the dock. Check that it is open, connected and up to date.",
+    "prevPage": "◀ Page",
+    "nextPage": "Page ▶",
+    "page": "Page {page} of {pages}"
   },
   "stage": {
     "waiting": "Waiting for HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "Could not set up the hotkey scene.",
     "ready": "Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.",
     "removed": "Removed."
+  },
+  "stagePanel": {
+    "title": "Stage view",
+    "note": "Message to singers",
+    "send": "Send",
+    "clear": "Clear",
+    "minutes": "Minutes",
+    "countdown": "Start countdown",
+    "stopwatch": "Start service timer",
+    "stop": "Stop timer",
+    "showing": "Message on stage: {text}",
+    "noMessage": "No message on stage",
+    "countdownOn": "Countdown running",
+    "stopwatchOn": "Service timer running",
+    "needConnection": "Connect to OBS (Style → OBS Connection) so the stage view receives this."
   }
 }

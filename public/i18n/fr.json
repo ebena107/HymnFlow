@@ -518,7 +518,16 @@
     "error": {
       "auth": "Mot de passe incorrect. Vérifiez le mot de passe WebSocket d’OBS et réessayez.",
       "unreachable": "Impossible de joindre OBS. Vérifiez l’adresse et le port, qu’OBS est lancé et que votre téléphone est sur le même Wi-Fi."
-    }
+    },
+    "serviceList": "Éléments du culte",
+    "bible": "Bible",
+    "bibleRef": "Référence (ex. : Jean 3:16)",
+    "lookup": "Rechercher",
+    "show": "Afficher à l’écran",
+    "noReply": "Pas de réponse du dock. Vérifiez qu’il est ouvert, connecté et à jour.",
+    "prevPage": "◀ Page",
+    "nextPage": "Page ▶",
+    "page": "Page {page} sur {pages}"
   },
   "stage": {
     "waiting": "En attente de HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "Impossible de configurer la scène des raccourcis.",
     "ready": "Prêt. Dans OBS : Paramètres → Raccourcis, attribuez une touche à chaque « Afficher HymnFlow : … ».",
     "removed": "Supprimé."
+  },
+  "stagePanel": {
+    "title": "Vue scène",
+    "note": "Message aux chanteurs",
+    "send": "Envoyer",
+    "clear": "Effacer",
+    "minutes": "Minutes",
+    "countdown": "Lancer le compte à rebours",
+    "stopwatch": "Lancer le chrono du culte",
+    "stop": "Arrêter le chrono",
+    "showing": "Message sur scène : {text}",
+    "noMessage": "Aucun message sur scène",
+    "countdownOn": "Compte à rebours en cours",
+    "stopwatchOn": "Chrono du culte en cours",
+    "needConnection": "Connectez-vous à OBS (Style → Connexion OBS) pour que la vue scène le reçoive."
   }
 }

@@ -63,7 +63,77 @@
     $('nextLine').textContent = hymn && hymn.next ? t('remote.next') + ': ' + hymn.next.split('\n')[0] : '';
     const sv = st && st.service;
     $('serviceLine').textContent = sv ? t('remote.serviceItem', { n: Math.max(sv.index + 1, 0), total: sv.total }) + (sv.next ? ' · ' + t('remote.nextItem', { label: sv.next }) : '') : '';
+    renderServiceList(sv);
+    const pages = st && st.scripture && st.scripture.pages > 1 ? st.scripture : null;
+    $('biblePages').hidden = !pages;
+    $('biblePageInfo').textContent = pages ? t('remote.page', { page: pages.page, pages: pages.pages }) : '';
   }
+
+  // ── pick any item in the service ──────────────────────────────────────────
+  const ITEM_ICON = { hymn: '♪', scripture: '✝', announce: '📢', divider: '—' };
+  let drawnList = '';
+
+  function renderServiceList(sv) {
+    const items = (sv && sv.items) || [];          // an older dock sends no list
+    $('servicePanel').hidden = !items.length;
+    const key = JSON.stringify([items, sv && sv.index]);
+    if (key === drawnList) return;                  // keep the buttons (and focus) while nothing changed
+    drawnList = key;
+    const list = $('serviceList');
+    list.textContent = '';
+    items.forEach((item, index) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn item' + (index === sv.index ? ' on' : '');
+      if (index === sv.index) b.setAttribute('aria-current', 'true');
+      b.textContent = (ITEM_ICON[item.type] || '•') + ' ' + item.label;
+      b.addEventListener('click', () => { if (client) client.send('goto_item', { index, label: item.label }); buzz(); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  // ── Bible look-up ─────────────────────────────────────────────────────────
+  // The Bible lives in the dock; the phone asks it and shows the answer.
+  const REPLY_TIMEOUT = 5000;
+  let pending = null;       // { id, timer }
+  let found = '';           // the reference "Show on screen" will send
+
+  function bibleError(text) {
+    $('bibleError').textContent = text;
+    $('bibleError').hidden = !text;
+  }
+
+  function askDock(action, ref) {
+    if (!client || !ref) { $('bibleRef').focus(); return; }
+    if (pending) clearTimeout(pending.timer);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    pending = { id, timer: setTimeout(() => { pending = null; bibleError(t('remote.noReply')); }, REPLY_TIMEOUT) };
+    bibleError('');
+    client.send(action, { ref, requestId: id });
+    buzz();
+  }
+
+  function onReply(reply) {
+    if (!pending || reply.requestId !== pending.id) return;   // someone else's question
+    clearTimeout(pending.timer);
+    pending = null;
+    found = reply.found ? reply.ref : '';
+    $('btnShowVerse').disabled = !found;
+    $('bibleResult').hidden = !reply.found;
+    if (!reply.found) { bibleError(reply.error || ''); return; }
+    $('bibleResultRef').textContent = reply.reference + (reply.translation ? ' (' + reply.translation + ')' : '');
+    $('bibleResultText').textContent = reply.text;
+  }
+
+  $('bibleForm').addEventListener('submit', (e) => { e.preventDefault(); askDock('scripture_lookup', $('bibleRef').value.trim()); });
+  $('btnShowVerse').addEventListener('click', () => askDock('scripture_show', found));
+  // editing the reference means the preview no longer matches, so "show" must wait for a new look-up
+  $('bibleRef').addEventListener('input', () => { found = ''; $('btnShowVerse').disabled = true; });
+
+  // browsers refuse (and log an error) until the user has really touched the page
+  function buzz() { if (navigator.vibrate && !(navigator.userActivation && !navigator.userActivation.hasBeenActive)) navigator.vibrate(12); }
 
   function connect() {
     const host = $('host').value.trim();
@@ -77,6 +147,7 @@
       host, port, password,
       onStatus: (s) => { status = s; renderStatus(); if (s === 'connected') keepAwake(); },
       onState: (s) => { lastState = s; renderState(); },
+      onReply,
     });
     client.connect();
   }
@@ -85,7 +156,7 @@
   $('btnDisconnect').addEventListener('click', () => { if (client) client.disconnect(); lastState = null; renderState(); });
   document.querySelectorAll('[data-action]').forEach((b) => b.addEventListener('click', () => {
     if (client) client.send(b.dataset.action);
-    if (navigator.vibrate) navigator.vibrate(12);
+    buzz();
   }));
   $('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') connect(); });
   window.addEventListener('languageChanged', () => { renderStatus(); renderState(); });

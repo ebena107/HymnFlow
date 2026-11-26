@@ -128,9 +128,12 @@ Press a bound key while another OBS window has focus; the dock reacts. The dock 
 Two extra pages let people control or follow the service from a phone or a monitor. They are optional and use the same OBS WebSocket server as the hotkeys.
 
 1. Connect the dock to OBS (see above) so it can report what is on screen.
-2. On the computer running OBS, double-click `scripts\start-remote.bat` (it needs nothing installed on Windows). A window prints addresses such as `http://192.168.1.20:8765/remote/`. If Windows asks, allow it on **private networks**.
-3. On the phone (same Wi-Fi) open the **remote** address, type the OBS WebSocket password once, and tick *Remember*. Buttons: previous/next verse, previous/next line, previous/next service item, display on/off, blank, chorus, restore, emergency clear.
+2. On the computer running OBS, double-click `scripts\start-remote.bat` (it needs nothing installed on Windows). A window prints addresses such as `http://192.168.1.20:8765/remote/`, plus a **QR code**: point the phone camera at it to open the remote. (If the computer has several network adapters, the code uses the first one that has a router; if it does not open, type one of the other addresses. The code holds only the address, never the password.) If Windows asks, allow it on **private networks**.
+3. On the phone (same Wi-Fi) open the **remote** address, type the OBS WebSocket password once, and tick *Remember*. Buttons: previous/next verse, previous/next line, previous/next service item, display on/off, blank, chorus, restore, emergency clear. Two sections open below the buttons:
+   - **Service items:** the loaded service as a list; tap an item to jump straight to it.
+   - **Bible:** type a reference and press **Look up** to read it on the phone only. **Show on screen** puts it live, and **◀ Page / Page ▶** step through a long passage. The Bible is the one active in the dock.
 4. On a monitor or tablet open the **stage** address (press `F` for full screen). It shows the current verse in large text with the lines on screen highlighted, the next verse and the clock. Add `?host=192.168.1.20` to the address to pre-fill the OBS address.
+5. To talk to the singers, open **Live → Stage view** in the dock. **Send** shows a message across the top of the stage view until you press **Clear**. **Start countdown** counts down the minutes you enter (then counts the overrun in red), and **Start service timer** counts up. These appear on the stage view only, never on the stream.
 
 No Windows? Any static web server works if it serves only the `remote`, `stage` and `i18n` folders, for example `python -m http.server 8765` run in the folder that contains them.
 

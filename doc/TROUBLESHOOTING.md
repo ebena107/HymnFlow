@@ -36,6 +36,8 @@ To test outside OBS, open the dock and the overlay in two tabs of Chrome or Edge
 ## The phone remote or stage view will not connect
 
 - The dock must be connected to OBS first (Style → OBS Connection), and `scripts\start-remote.bat` must still be running.
+- **"No answer from the dock"** on a Bible look-up, or no **Service items** list: the dock is closed or older than the remote. Reload the dock after updating. The list also stays hidden until a service is loaded in the dock.
+- **The QR code does not open anything:** the computer may have several networks. Type one of the other printed addresses, and check the phone is on the same Wi-Fi.
 - Phone and computer must be on the same Wi-Fi. Guest or "client isolation" networks block this.
 - Open the address with `http://`, not `https://`.
 - "Wrong password": it is the OBS WebSocket password (Tools → WebSocket Server Settings), not a HymnFlow one.

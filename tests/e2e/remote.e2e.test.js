@@ -126,6 +126,140 @@ H.requireBrowserOrSkip();
     assert.equal(obs.scenes.has('HymnFlow Hotkeys'), false);
   });
 
+  // A tiny two-book Bible, loaded into the dock for the remote tests below.
+  const loadFixtures = () => dock.eval(`(async () => {
+    const long = Array.from({ length: 80 }, () => 'word').join(' ');
+    await window.HymnFlowBibleLookup.importParsed({
+      GEN: { name: 'Genesis', chapters: [null, [null, 'In the beginning.']] },
+      JHN: { name: 'John', chapters: [null, [null], [null], [null, 'One ' + long, 'Two ' + long, 'Three <b>bold</b> ' + long]] },
+    }, 'TEST');
+    window.HymnFlowBibleLookup.setActiveTranslation('TEST');
+  })()`);
+
+  const tap = (page, selector) => page.eval(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const typeRef = (value) => phone.eval(`(() => { const i = document.getElementById('bibleRef'); i.value = ${JSON.stringify(value)}; i.dispatchEvent(new Event('input')); })()`);
+  const overlaySlide = async () => JSON.parse(await dock.eval("localStorage.getItem('hymnflow-textslide-command') || '{}'"));
+  const slideIs = (expression) => `(() => { const s = JSON.parse(localStorage.getItem('hymnflow-textslide-command') || '{}'); return ${expression}; })()`;
+
+  suite.test('Bible: a look-up previews on the phone only; "show" puts it live; pages work', async () => {
+    await loadFixtures();
+    const before = await overlaySlide();
+    await phone.eval("document.getElementById('biblePanel').open = true");
+    await typeRef('John 3:1-3');
+    assert.equal(await phone.eval("document.getElementById('btnShowVerse').disabled"), true, 'nothing to show before a look-up');
+    await tap(phone, '#btnLookup');
+    await phone.waitFor("!document.getElementById('bibleResult').hidden");
+    assert.equal(await phone.eval("document.getElementById('bibleResultRef').textContent"), 'John 3:1-3 (TEST)');
+    assert.match(await phone.eval("document.getElementById('bibleResultText').textContent"), /<b>bold<\/b>/, 'verse text is shown as text, not markup');
+    assert.deepEqual(await overlaySlide(), before, 'a look-up changes nothing on screen');
+    assert.equal(await dock.eval("document.getElementById('qsRef').value"), '', "nor the operator's Quick Scripture box");
+
+    await tap(phone, '#btnShowVerse');
+    await dock.waitFor(slideIs("(s.reference || '').startsWith('John 3')"));
+    await phone.waitFor("!document.getElementById('biblePages').hidden");
+    const first = (await overlaySlide()).lines.join(' ');
+    await tap(phone, '[data-action="scripture_next"]');
+    await phone.waitFor("/ 2 /.test(document.getElementById('biblePageInfo').textContent)");
+    assert.notEqual((await overlaySlide()).lines.join(' '), first);
+
+    // once blanked, a stray page tap must not bring the passage back
+    await tap(phone, '[data-action="blank"]');
+    await phone.waitFor("document.getElementById('biblePages').hidden");
+    await tap(phone, '[data-action="scripture_next"]');
+    await dock.sleep(500);
+    assert.equal((await overlaySlide()).type, 'hide');
+  });
+
+  suite.test('saving a setting (or switching tab) never puts the hymn back over a scripture', async () => {
+    await dock.eval("document.getElementById('tab-btn-style').click()");    // any pending save settles first
+    await dock.sleep(500);
+    await typeRef('John 3:1');
+    await tap(phone, '#btnLookup');
+    await phone.waitFor("!document.getElementById('btnShowVerse').disabled");
+    if (!(await phone.eval("document.getElementById('btnDisplay').classList.contains('on')"))) {
+      await tap(phone, '[data-action="toggle_display"]');
+      await phone.waitFor("document.getElementById('btnDisplay').classList.contains('on')");
+    }
+    // switch tab (which saves settings 300 ms later) and show the scripture at once
+    await dock.eval("document.getElementById('tab-btn-live').click()");
+    await tap(phone, '#btnShowVerse');
+    await dock.waitFor(slideIs("(s.reference || '') === 'John 3:1'"));
+    await dock.sleep(700);
+    const hymnAt = await dock.eval("JSON.parse(localStorage.getItem('hymnflow-lowerthird-command')).timestamp");
+    assert.ok(hymnAt < (await overlaySlide()).timestamp, 'the scripture is still the newest thing sent to the overlay');
+  });
+
+  suite.test('Bible: a bad reference shows an error and disables "show"', async () => {
+    await typeRef('Nowhere 99:99');
+    await tap(phone, '#btnLookup');
+    await phone.waitFor("!document.getElementById('bibleError').hidden");
+    assert.equal(await phone.eval("document.getElementById('btnShowVerse').disabled"), true);
+    assert.equal(await phone.eval("document.getElementById('bibleResult').hidden"), true);
+  });
+
+  suite.test('service: the phone lists the items and jumps to the one tapped; stale requests are ignored', async () => {
+    await dock.eval(`(() => {
+      const hymns = JSON.parse(localStorage.getItem('hymnflow-hymns'));
+      localStorage.setItem('hymnflow-services', JSON.stringify([{ id: 'svc-1', name: 'Sunday', items: [
+        { type: 'hymn', hymnId: hymns[0].id }, { type: 'announce', label: 'Notices', text: 'Welcome' },
+        { type: 'divider', label: 'Sermon' }, { type: 'hymn', hymnId: hymns[1].id } ] }]));
+    })()`);
+    await dock.goto(dockUrl);
+    await dock.waitFor(`document.querySelector('#servicesList button[data-act="selectService"]')`);
+    await tap(dock, '#servicesList button[data-act="selectService"]');
+    await phone.waitFor("document.querySelectorAll('#serviceList .item').length === 4");
+    const secondHymn = await dock.eval("JSON.parse(localStorage.getItem('hymnflow-hymns'))[1].title");
+    await phone.eval("document.getElementById('servicePanel').open = true; document.querySelectorAll('#serviceList .item')[3].click()");
+    await phone.waitFor(`document.getElementById('nowTitle').textContent === ${JSON.stringify(secondHymn)}`);
+    await phone.waitFor("document.querySelectorAll('#serviceList .item')[3].getAttribute('aria-current') === 'true'");
+
+    obs.broadcast({ source: 'hymnflow', action: 'goto_item', index: 1, label: 'Something else' });
+    obs.broadcast({ source: 'hymnflow', action: 'goto_item', index: 99, label: 'Notices' });
+    obs.broadcast({ source: 'hymnflow', action: 'goto_item', index: '1', label: 'Notices' });
+    await dock.sleep(500);
+    assert.notEqual((await overlaySlide()).type, 'textslide', 'stale or malformed requests change nothing');
+    await phone.eval("document.querySelectorAll('#serviceList .item')[1].click()");
+    await dock.waitFor(slideIs("(s.lines || []).join() === 'Welcome'"));
+  });
+
+  suite.test("stage: the operator's message and timers appear, survive a dock reload, and never reach the overlay", async () => {
+    await stage.goto(server.url + '/stage/index.html');
+    await stage.waitFor("!!document.querySelector('#current .ln')");   // the announcement from the test above
+    const overlays = "localStorage.getItem('hymnflow-lowerthird-command') + localStorage.getItem('hymnflow-textslide-command')";
+    const overlayBefore = await dock.eval(overlays);
+    await dock.eval("document.getElementById('stageExtrasPanel').open = true; document.getElementById('stageNoteInput').value = 'Repeat <chorus> twice'");
+    await tap(dock, '#btnStageNoteSend');
+    await stage.waitFor("!document.getElementById('note').hidden");
+    assert.equal(await stage.eval("document.getElementById('note').textContent"), 'Repeat <chorus> twice');
+    assert.equal(await dock.eval(overlays), overlayBefore);
+
+    await dock.eval("document.getElementById('stageTimerMinutes').value = '10'");
+    await tap(dock, '#btnStageCountdown');
+    await stage.waitFor("/^(10:00|9:5\\d)$/.test(document.getElementById('timer').textContent)");
+
+    await dock.goto(dockUrl);    // a dock reload keeps both
+    await dock.waitFor("document.getElementById('hotkeyChip').classList.contains('on')");
+    await stage.goto(server.url + '/stage/index.html');
+    await stage.waitFor("!document.getElementById('note').hidden && /^(10:00|9:\\d\\d)$/.test(document.getElementById('timer').textContent)");
+
+    // an overdue countdown counts upwards in the warning style
+    await dock.eval("localStorage.setItem('hymnflow-stage-extras', JSON.stringify({ note: '', timer: { mode: 'down', at: Date.now() - 65000 } }))");
+    await dock.goto(dockUrl);
+    await stage.waitFor("/^\\+1:\\d\\d$/.test(document.getElementById('timer').textContent)");
+    assert.equal(await stage.eval("document.getElementById('timer').classList.contains('over')"), true);
+    assert.equal(await stage.eval("document.getElementById('note').hidden"), true);
+
+    await dock.eval("document.getElementById('stageExtrasPanel').open = true");
+    await tap(dock, '#btnStageStopwatch');
+    await stage.waitFor("/^0:0\\d$/.test(document.getElementById('timer').textContent)");
+    await tap(dock, '#btnStageTimerStop');
+    await stage.waitFor("document.getElementById('timer').hidden");
+    for (const page of [stage, phone, dock]) {
+      assert.deepEqual(page.errors, [], page.errors.join(' | '));
+      assert.deepEqual(page.violations, [], page.violations.join(' | '));
+    }
+  });
+
   const failed = await suite.run();
   for (const b of [dockBrowser, phoneBrowser, stageBrowser]) await b.close();
   await obs.close(); await server.close();

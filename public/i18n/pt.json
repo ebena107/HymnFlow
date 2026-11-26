@@ -518,7 +518,16 @@
     "error": {
       "auth": "Senha incorreta. Verifique a senha do WebSocket do OBS e tente novamente.",
       "unreachable": "Não foi possível conectar ao OBS. Verifique o endereço e a porta, se o OBS está aberto e se o celular está no mesmo Wi-Fi."
-    }
+    },
+    "serviceList": "Itens do culto",
+    "bible": "Bíblia",
+    "bibleRef": "Referência (ex.: João 3:16)",
+    "lookup": "Procurar",
+    "show": "Mostrar na tela",
+    "noReply": "O painel não respondeu. Verifique se está aberto, conectado e atualizado.",
+    "prevPage": "◀ Página",
+    "nextPage": "Página ▶",
+    "page": "Página {page} de {pages}"
   },
   "stage": {
     "waiting": "Aguardando o HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "Não foi possível configurar a cena de atalhos.",
     "ready": "Pronto. No OBS: Configurações → Atalhos, atribua uma tecla a cada “Mostrar HymnFlow: …”.",
     "removed": "Removido."
+  },
+  "stagePanel": {
+    "title": "Visão de palco",
+    "note": "Mensagem para os cantores",
+    "send": "Enviar",
+    "clear": "Limpar",
+    "minutes": "Minutos",
+    "countdown": "Iniciar contagem regressiva",
+    "stopwatch": "Iniciar cronômetro do culto",
+    "stop": "Parar o tempo",
+    "showing": "Mensagem no palco: {text}",
+    "noMessage": "Nenhuma mensagem no palco",
+    "countdownOn": "Contagem regressiva em andamento",
+    "stopwatchOn": "Cronômetro do culto em andamento",
+    "needConnection": "Conecte-se ao OBS (Estilo → Conexão OBS) para que a visão de palco receba isto."
   }
 }

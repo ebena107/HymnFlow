@@ -518,7 +518,16 @@
     "error": {
       "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́. Ṣàyẹ̀wò ọ̀rọ̀ ìgbaniwọlé WebSocket OBS kí o tún gbìyànjú.",
       "unreachable": "Kò lè dé OBS. Ṣàyẹ̀wò àdírẹ́sì àti ibudo, pé OBS ń ṣiṣẹ́, àti pé fóònù rẹ wà lórí Wi-Fi kan náà."
-    }
+    },
+    "serviceList": "Àwọn apá ìsìn",
+    "bible": "Bíbélì",
+    "bibleRef": "Ìtọ́kasí (àpẹẹrẹ: John 3:16)",
+    "lookup": "Wá a",
+    "show": "Fi hàn lójú ìbòjú",
+    "noReply": "Dock kò dáhùn. Rí i dájú pé ó ṣí sílẹ̀, ó so pọ̀, ó sì jẹ́ ẹ̀yà tuntun.",
+    "prevPage": "◀ Ojú-ìwé",
+    "nextPage": "Ojú-ìwé ▶",
+    "page": "Ojú-ìwé {page} nínú {pages}"
   },
   "stage": {
     "waiting": "Ń dúró de HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "A kò lè ṣètò ìran àwọn bọtìnì náà.",
     "ready": "Ó ti ṣetán. Nínú OBS: Settings → Hotkeys, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan.",
     "removed": "A ti yọ ọ́ kúrò."
+  },
+  "stagePanel": {
+    "title": "Ìwò orí pèpéle",
+    "note": "Ìránṣẹ́ sí àwọn akọrin",
+    "send": "Fi ránṣẹ́",
+    "clear": "Pa á rẹ́",
+    "minutes": "Ìṣẹ́jú",
+    "countdown": "Bẹ̀rẹ̀ ìkàsẹ́yìn",
+    "stopwatch": "Bẹ̀rẹ̀ aago ìsìn",
+    "stop": "Dá aago dúró",
+    "showing": "Ìránṣẹ́ lórí pèpéle: {text}",
+    "noMessage": "Kò sí ìránṣẹ́ lórí pèpéle",
+    "countdownOn": "Ìkàsẹ́yìn ń lọ lọ́wọ́",
+    "stopwatchOn": "Aago ìsìn ń lọ lọ́wọ́",
+    "needConnection": "So pọ̀ mọ́ OBS (Style → OBS Connection) kí ìwò orí pèpéle lè gbà á."
   }
 }

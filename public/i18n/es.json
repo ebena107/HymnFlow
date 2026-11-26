@@ -518,7 +518,16 @@
     "error": {
       "auth": "Contraseña incorrecta. Revisa la contraseña WebSocket de OBS e inténtalo de nuevo.",
       "unreachable": "No se pudo conectar con OBS. Revisa la dirección y el puerto, que OBS esté abierto y que el teléfono esté en la misma Wi-Fi."
-    }
+    },
+    "serviceList": "Elementos del servicio",
+    "bible": "Biblia",
+    "bibleRef": "Referencia (p. ej., Juan 3:16)",
+    "lookup": "Buscar",
+    "show": "Mostrar en pantalla",
+    "noReply": "El panel no responde. Comprueba que está abierto, conectado y actualizado.",
+    "prevPage": "◀ Página",
+    "nextPage": "Página ▶",
+    "page": "Página {page} de {pages}"
   },
   "stage": {
     "waiting": "Esperando a HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "No se pudo configurar la escena de atajos.",
     "ready": "Listo. En OBS: Ajustes → Atajos, asigna una tecla a cada «Mostrar HymnFlow: …».",
     "removed": "Quitado."
+  },
+  "stagePanel": {
+    "title": "Vista de escenario",
+    "note": "Mensaje para los cantantes",
+    "send": "Enviar",
+    "clear": "Borrar",
+    "minutes": "Minutos",
+    "countdown": "Iniciar cuenta atrás",
+    "stopwatch": "Iniciar cronómetro del servicio",
+    "stop": "Detener el tiempo",
+    "showing": "Mensaje en el escenario: {text}",
+    "noMessage": "Sin mensaje en el escenario",
+    "countdownOn": "Cuenta atrás en marcha",
+    "stopwatchOn": "Cronómetro del servicio en marcha",
+    "needConnection": "Conéctate a OBS (Estilo → Conexión OBS) para que la vista de escenario lo reciba."
   }
 }

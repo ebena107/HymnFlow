@@ -518,7 +518,16 @@
     "error": {
       "auth": "密码错误。请检查 OBS WebSocket 密码后重试。",
       "unreachable": "无法连接 OBS。请检查地址和端口、OBS 是否正在运行，以及手机是否连接同一个 Wi-Fi。"
-    }
+    },
+    "serviceList": "聚会项目",
+    "bible": "圣经",
+    "bibleRef": "经文章节（例如 John 3:16）",
+    "lookup": "查找",
+    "show": "投到屏幕",
+    "noReply": "停靠面板没有回应。请确认它已打开、已连接并且是最新版本。",
+    "prevPage": "◀ 上一页",
+    "nextPage": "下一页 ▶",
+    "page": "第 {page} 页，共 {pages} 页"
   },
   "stage": {
     "waiting": "等待 HymnFlow…",
@@ -538,5 +547,20 @@
     "failed": "无法设置快捷键场景。",
     "ready": "已就绪。在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
     "removed": "已移除。"
+  },
+  "stagePanel": {
+    "title": "舞台视图",
+    "note": "给诗班的留言",
+    "send": "发送",
+    "clear": "清除",
+    "minutes": "分钟",
+    "countdown": "开始倒计时",
+    "stopwatch": "开始聚会计时",
+    "stop": "停止计时",
+    "showing": "舞台上的留言：{text}",
+    "noMessage": "舞台上没有留言",
+    "countdownOn": "倒计时进行中",
+    "stopwatchOn": "聚会计时进行中",
+    "needConnection": "请连接到 OBS（样式 → OBS 连接），舞台视图才能收到。"
   }
 }

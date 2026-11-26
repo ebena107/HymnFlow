@@ -61,6 +61,35 @@
       <button class="btn danger" type="button" data-action="clear" data-i18n="remote.btn.clear">Emergency Clear</button>
     </section>
 
+    <details id="servicePanel" class="drawer" hidden>
+      <summary data-i18n="remote.serviceList">Service items</summary>
+      <ol id="serviceList" class="items"></ol>
+    </details>
+
+    <details id="biblePanel" class="drawer">
+      <summary data-i18n="remote.bible">Bible</summary>
+      <form id="bibleForm" class="bible-form" autocomplete="off">
+        <label class="field">
+          <span data-i18n="remote.bibleRef">Reference (e.g., John 3:16)</span>
+          <input id="bibleRef" maxlength="100" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="grid">
+          <button id="btnLookup" class="btn" type="submit" data-i18n="remote.lookup">Look up</button>
+          <button id="btnShowVerse" class="btn primary" type="button" data-i18n="remote.show" disabled>Show on screen</button>
+        </div>
+      </form>
+      <p id="bibleError" class="error" role="alert" hidden></p>
+      <div id="bibleResult" aria-live="polite" hidden>
+        <div id="bibleResultRef" class="now-title"></div>
+        <p id="bibleResultText" class="bible-text"></p>
+      </div>
+      <div id="biblePages" class="grid pages" hidden>
+        <button class="btn" type="button" data-action="scripture_prev" data-i18n="remote.prevPage">◀ Page</button>
+        <button class="btn" type="button" data-action="scripture_next" data-i18n="remote.nextPage">Page ▶</button>
+        <div id="biblePageInfo" class="page-info wide"></div>
+      </div>
+    </details>
+
     <button id="btnDisconnect" class="link" type="button" data-i18n="remote.disconnect">Disconnect</button>
   </main>
 

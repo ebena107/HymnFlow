@@ -51,6 +51,7 @@ PLUGIN_SCRIPTS = [
     "scripts/hymnflow-obs-hotkeys.py",
     "scripts/start-remote.ps1",
     "scripts/start-remote.bat",
+    "scripts/qrcode.ps1",
     "scripts/convert_bible_txt.py",
     "scripts/convert_yoruba_bible.py",
 ]
