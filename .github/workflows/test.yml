@@ -20,5 +20,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run tests
+      - name: Run tests (unit + real-browser end-to-end)
         run: npm test
+        env:
+          HYMNFLOW_REQUIRE_BROWSER: '1'
