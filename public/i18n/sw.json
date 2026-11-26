@@ -477,5 +477,66 @@
     "noUnzip": "Kivinjari hiki hakiwezi kufungua faili za zip; zifungue kwanza kisha liburute faili ya ndani",
     "tooLarge": "Faili ndani ya .zip ni kubwa mno",
     "password": "Faili hii ya .zip ina nenosiri"
+  },
+  "remote": {
+    "title": "Kidhibiti cha mbali cha HymnFlow",
+    "status": {
+      "connected": "Imeunganishwa",
+      "connecting": "Inaunganisha…",
+      "offline": "Haijaunganishwa",
+      "auth": "Nenosiri si sahihi"
+    },
+    "hint": "Weka anwani ya kompyuta inayotumia OBS na nenosiri la WebSocket la OBS (OBS → Zana → Mipangilio ya Seva ya WebSocket).",
+    "host": "Anwani ya kompyuta",
+    "port": "Mlango",
+    "password": "Nenosiri la WebSocket la OBS",
+    "remember": "Kumbuka kwenye kifaa hiki",
+    "connect": "Unganisha",
+    "disconnect": "Tenganisha",
+    "controls": "Vidhibiti",
+    "btn": {
+      "prevVerse": "◀ Mstari",
+      "nextVerse": "Mstari ▶",
+      "prevLine": "▲ Mstari",
+      "nextLine": "Mstari ▼",
+      "prevItem": "◀ Kipengee",
+      "nextItem": "Kipengee ▶",
+      "display": "Onyesha",
+      "blank": "Tupu",
+      "chorus": "Kiitikio",
+      "restore": "Rejesha",
+      "clear": "Futa kwa dharura"
+    },
+    "on": "IMEWASHWA",
+    "off": "IMEZIMWA",
+    "nothing": "Hakuna kitu kwenye skrini",
+    "verse": "Mstari {n} kati ya {total}",
+    "chorus": "Kiitikio",
+    "next": "Ifuatayo",
+    "serviceItem": "Kipengee {n} kati ya {total}",
+    "nextItem": "Ifuatayo: {label}",
+    "error": {
+      "auth": "Nenosiri si sahihi. Angalia nenosiri la WebSocket la OBS na ujaribu tena.",
+      "unreachable": "Imeshindwa kufikia OBS. Angalia anwani na mlango, kwamba OBS inafanya kazi, na simu yako iko kwenye Wi-Fi ileile."
+    }
+  },
+  "stage": {
+    "waiting": "Inasubiri HymnFlow…",
+    "next": "Mstari unaofuata",
+    "settings": "Mipangilio ya muunganisho",
+    "connection": "Muunganisho",
+    "close": "Funga",
+    "connectHint": "Bonyeza ⚙ kuunganisha na OBS."
+  },
+  "hotkeys": {
+    "title": "Hotkeys za jumla, bila Python",
+    "hint": "Huongeza onyesho lililofichwa kwenye OBS lenye chanzo kimoja kwa kila kitendo. Kisha weka kitufe kwa kila “Show HymnFlow: …” katika OBS → Settings → Hotkeys.",
+    "setup": "Weka hotkeys",
+    "remove": "Ondoa",
+    "working": "Inaweka…",
+    "needConnection": "Unganisha na OBS kwanza.",
+    "failed": "Imeshindwa kuweka onyesho la hotkeys.",
+    "ready": "Tayari. Katika OBS: Settings → Hotkeys, weka kitufe kwa kila “Show HymnFlow: …”.",
+    "removed": "Imeondolewa."
   }
 }

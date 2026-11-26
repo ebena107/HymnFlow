@@ -477,5 +477,66 @@
     "noUnzip": "This browser cannot unzip files; unzip it first and drop the inner file",
     "tooLarge": "A file inside the .zip is too large",
     "password": "This .zip is password-protected"
+  },
+  "remote": {
+    "title": "HymnFlow Remote",
+    "status": {
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "offline": "Not connected",
+      "auth": "Wrong password"
+    },
+    "hint": "Enter the address of the computer running OBS and the OBS WebSocket password (OBS → Tools → WebSocket Server Settings).",
+    "host": "Computer address",
+    "port": "Port",
+    "password": "OBS WebSocket password",
+    "remember": "Remember on this device",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "controls": "Controls",
+    "btn": {
+      "prevVerse": "◀ Verse",
+      "nextVerse": "Verse ▶",
+      "prevLine": "▲ Line",
+      "nextLine": "Line ▼",
+      "prevItem": "◀ Item",
+      "nextItem": "Item ▶",
+      "display": "Display",
+      "blank": "Blank",
+      "chorus": "Chorus",
+      "restore": "Restore",
+      "clear": "Emergency Clear"
+    },
+    "on": "ON",
+    "off": "OFF",
+    "nothing": "Nothing on screen",
+    "verse": "Verse {n} of {total}",
+    "chorus": "Chorus",
+    "next": "Next",
+    "serviceItem": "Item {n} of {total}",
+    "nextItem": "Next: {label}",
+    "error": {
+      "auth": "Wrong password. Check the OBS WebSocket password and try again.",
+      "unreachable": "Could not reach OBS. Check the address and port, that OBS is running, and that your phone is on the same Wi-Fi."
+    }
+  },
+  "stage": {
+    "waiting": "Waiting for HymnFlow…",
+    "next": "Next verse",
+    "settings": "Connection settings",
+    "connection": "Connection",
+    "close": "Close",
+    "connectHint": "Press ⚙ to connect to OBS."
+  },
+  "hotkeys": {
+    "title": "Global hotkeys, no Python",
+    "hint": "Adds a hidden scene to OBS with one source per action. Then give each “Show HymnFlow: …” a key in OBS → Settings → Hotkeys.",
+    "setup": "Set up hotkeys",
+    "remove": "Remove",
+    "working": "Setting up…",
+    "needConnection": "Connect to OBS first.",
+    "failed": "Could not set up the hotkey scene.",
+    "ready": "Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.",
+    "removed": "Removed."
   }
 }

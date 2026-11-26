@@ -28,9 +28,19 @@ To test outside OBS, open the dock and the overlay in two tabs of Chrome or Edge
 
 - Keyboard shortcuts (`→`, `B`, `Z`, …) only work while the dock panel has keyboard focus. For hotkeys that work from anywhere you need the OBS script.
 - In OBS: *Tools → WebSocket Server Settings* (called *obs-websocket Settings* in older versions) → enable the server, note the port (default `4455`) and password.
-- *Tools → Scripts* → `+` → choose `scripts/hymnflow-obs-hotkeys.py`. (OBS needs Python set up under *Scripts → Python Settings*.)
-- *Settings → Hotkeys* → search "HymnFlow" and bind keys.
-- In the dock: *Style → OBS Connection* → enter the same host, port and password → **Connect**. The header chip should read **Global hotkeys: on**.
+- In the dock: *Style → OBS Connection* → enter the host, port and password → **Connect**. The header chip should read **Global hotkeys: on**.
+- Press **Set up hotkeys** in the same panel (no Python needed), then *Settings → Hotkeys* → search "HymnFlow" and bind a key to each **Show HymnFlow: …**.
+- If you removed the *HymnFlow Hotkeys* scene in OBS, press **Set up hotkeys** again.
+- Python alternative: *Tools → Scripts* → `+` → `scripts/hymnflow-obs-hotkeys.py` (OBS needs Python under *Scripts → Python Settings*). Use one method, not both.
+
+## The phone remote or stage view will not connect
+
+- The dock must be connected to OBS first (Style → OBS Connection), and `scripts\start-remote.bat` must still be running.
+- Phone and computer must be on the same Wi-Fi. Guest or "client isolation" networks block this.
+- Open the address with `http://`, not `https://`.
+- "Wrong password": it is the OBS WebSocket password (Tools → WebSocket Server Settings), not a HymnFlow one.
+- "Can't reach OBS": check the address and port 4455 (the pages ask OBS directly, so the computer's firewall must allow OBS on private networks).
+- The phone shows *Connected* but no verse: select a hymn in the dock; the dock tells the phone what is on screen.
 
 ## Importing files
 

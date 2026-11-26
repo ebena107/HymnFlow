@@ -74,9 +74,10 @@ are **data from outside the app** — only import files you trust.
 ## Known limitations
 
 - No access control: anyone who can use the dock can change hymns and settings.
+- The optional phone remote and stage view (`scripts/start-remote`) control OBS through its WebSocket server. Anyone on the same network with the OBS WebSocket password can use them, so always set a password and use a trusted network. The helper server only serves the `remote`, `stage` and `i18n` folders and nothing else, and the pages have a strict content-security policy.
 - `localStorage` is limited (about 5–10 MB); very large hymn libraries may not
   fit. Back up regularly (Style → Data & Backup).
-- CI runs unit and static checks only; there is no dependency or code scanning (there are no dependencies).
+- CI runs unit, static and real-browser tests; there is no dependency or code scanning (there are no dependencies).
 
 ## Planned improvements
 
@@ -84,7 +85,7 @@ are **data from outside the app** — only import files you trust.
 - [x] Automated tests and CI on every push (`npm test`, `.github/workflows/test.yml`)
 - [x] Pin GitHub Actions to commit SHAs (enforced by `tests/static.test.js`)
 - [ ] Optional encryption of exported backups
-- [ ] Automated browser tests of the dock itself
+- [x] Automated browser tests of the dock itself (`tests/e2e`, real headless Chrome/Edge)
 
 ## Supported versions
 

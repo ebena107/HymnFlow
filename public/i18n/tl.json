@@ -477,5 +477,66 @@
     "noUnzip": "Hindi kayang i-unzip ng browser na ito ang mga file; i-unzip muna at i-drop ang loob na file",
     "tooLarge": "Masyadong malaki ang isang file sa loob ng .zip",
     "password": "May password ang .zip na ito"
+  },
+  "remote": {
+    "title": "HymnFlow Remote",
+    "status": {
+      "connected": "Nakakonekta",
+      "connecting": "Kumokonekta…",
+      "offline": "Hindi nakakonekta",
+      "auth": "Maling password"
+    },
+    "hint": "Ilagay ang address ng computer na may OBS at ang WebSocket password ng OBS (OBS → Tools → WebSocket Server Settings).",
+    "host": "Address ng computer",
+    "port": "Port",
+    "password": "WebSocket password ng OBS",
+    "remember": "Tandaan sa device na ito",
+    "connect": "Kumonekta",
+    "disconnect": "Idiskonekta",
+    "controls": "Mga kontrol",
+    "btn": {
+      "prevVerse": "◀ Talata",
+      "nextVerse": "Talata ▶",
+      "prevLine": "▲ Linya",
+      "nextLine": "Linya ▼",
+      "prevItem": "◀ Bahagi",
+      "nextItem": "Bahagi ▶",
+      "display": "Display",
+      "blank": "Blank",
+      "chorus": "Koro",
+      "restore": "Ibalik",
+      "clear": "Emergency Clear"
+    },
+    "on": "ON",
+    "off": "OFF",
+    "nothing": "Walang nasa screen",
+    "verse": "Talata {n} sa {total}",
+    "chorus": "Koro",
+    "next": "Susunod",
+    "serviceItem": "Bahagi {n} sa {total}",
+    "nextItem": "Susunod: {label}",
+    "error": {
+      "auth": "Maling password. Suriin ang WebSocket password ng OBS at subukang muli.",
+      "unreachable": "Hindi maabot ang OBS. Suriin ang address at port, kung tumatakbo ang OBS, at kung nasa parehong Wi-Fi ang telepono mo."
+    }
+  },
+  "stage": {
+    "waiting": "Naghihintay sa HymnFlow…",
+    "next": "Susunod na talata",
+    "settings": "Mga setting ng koneksyon",
+    "connection": "Koneksyon",
+    "close": "Isara",
+    "connectHint": "Pindutin ang ⚙ para kumonekta sa OBS."
+  },
+  "hotkeys": {
+    "title": "Global hotkeys, walang Python",
+    "hint": "Nagdaragdag ng nakatagong scene sa OBS na may isang source bawat aksyon. Pagkatapos, magtakda ng key sa bawat “Show HymnFlow: …” sa OBS → Settings → Hotkeys.",
+    "setup": "I-set up ang hotkeys",
+    "remove": "Alisin",
+    "working": "Sine-set up…",
+    "needConnection": "Kumonekta muna sa OBS.",
+    "failed": "Hindi na-set up ang scene ng hotkey.",
+    "ready": "Handa na. Sa OBS: Settings → Hotkeys, magtakda ng key sa bawat “Show HymnFlow: …”.",
+    "removed": "Naalis na."
   }
 }

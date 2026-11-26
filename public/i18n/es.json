@@ -477,5 +477,66 @@
     "noUnzip": "Este navegador no puede descomprimir archivos; descomprímelo antes y suelta el archivo interior",
     "tooLarge": "Un archivo dentro del .zip es demasiado grande",
     "password": "Este .zip está protegido con contraseña"
+  },
+  "remote": {
+    "title": "Control remoto de HymnFlow",
+    "status": {
+      "connected": "Conectado",
+      "connecting": "Conectando…",
+      "offline": "No conectado",
+      "auth": "Contraseña incorrecta"
+    },
+    "hint": "Escribe la dirección del equipo donde corre OBS y la contraseña de WebSocket de OBS (OBS → Herramientas → Ajustes del servidor WebSocket).",
+    "host": "Dirección del equipo",
+    "port": "Puerto",
+    "password": "Contraseña WebSocket de OBS",
+    "remember": "Recordar en este dispositivo",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "controls": "Controles",
+    "btn": {
+      "prevVerse": "◀ Versículo",
+      "nextVerse": "Versículo ▶",
+      "prevLine": "▲ Línea",
+      "nextLine": "Línea ▼",
+      "prevItem": "◀ Elemento",
+      "nextItem": "Elemento ▶",
+      "display": "Mostrar",
+      "blank": "En blanco",
+      "chorus": "Coro",
+      "restore": "Restaurar",
+      "clear": "Borrado de emergencia"
+    },
+    "on": "SÍ",
+    "off": "NO",
+    "nothing": "Nada en pantalla",
+    "verse": "Versículo {n} de {total}",
+    "chorus": "Coro",
+    "next": "Siguiente",
+    "serviceItem": "Elemento {n} de {total}",
+    "nextItem": "Siguiente: {label}",
+    "error": {
+      "auth": "Contraseña incorrecta. Revisa la contraseña WebSocket de OBS e inténtalo de nuevo.",
+      "unreachable": "No se pudo conectar con OBS. Revisa la dirección y el puerto, que OBS esté abierto y que el teléfono esté en la misma Wi-Fi."
+    }
+  },
+  "stage": {
+    "waiting": "Esperando a HymnFlow…",
+    "next": "Siguiente versículo",
+    "settings": "Ajustes de conexión",
+    "connection": "Conexión",
+    "close": "Cerrar",
+    "connectHint": "Pulsa ⚙ para conectar con OBS."
+  },
+  "hotkeys": {
+    "title": "Atajos globales, sin Python",
+    "hint": "Añade una escena oculta a OBS con una fuente por acción. Luego asigna una tecla a cada «Mostrar HymnFlow: …» en OBS → Ajustes → Atajos.",
+    "setup": "Configurar atajos",
+    "remove": "Quitar",
+    "working": "Configurando…",
+    "needConnection": "Conéctate primero a OBS.",
+    "failed": "No se pudo configurar la escena de atajos.",
+    "ready": "Listo. En OBS: Ajustes → Atajos, asigna una tecla a cada «Mostrar HymnFlow: …».",
+    "removed": "Quitado."
   }
 }

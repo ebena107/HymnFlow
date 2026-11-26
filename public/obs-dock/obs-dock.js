@@ -560,6 +560,7 @@
 
   // ── Live-state restore (after Blank / Emergency Clear) ────────────────────
   function updateRestoreButton() {
+    scheduleBroadcast();
     const btn = document.getElementById('btnRestore');
     if (btn) btn.hidden = !lastLive;
   }
@@ -882,6 +883,67 @@
     if (btnDisc) btnDisc.disabled = (state === 'disconnected');
   }
 
+  // ── State broadcast for the phone remote and stage view ─────────────────────
+  // Whenever what is on screen (or the service position) changes, tell any connected
+  // remote/stage page through obs-websocket. They never read our storage; this is the
+  // only channel, so it works from another device.
+  let stateTimer = null;
+  let stateSeq = 0;
+
+  function scheduleBroadcast() {
+    clearTimeout(stateTimer);
+    stateTimer = setTimeout(broadcastState, 80);
+  }
+
+  function buildState() {
+    const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const cmd = readJson(storageKeys.cmd);
+    const slide = readJson(storageKeys.textslide);
+    const shown = [];
+    if (cmd && cmd.type === 'show') shown.push({ ts: cmd.timestamp || 0, kind: 'hymn', title: cmd.title || '', reference: '', lines: cmd.lines || [], verse: cmd.verseNumber, total: cmd.totalVerses, chorus: !!cmd.isChorus });
+    if (slide && slide.type === 'textslide') shown.push({ ts: slide.timestamp || 0, kind: slide.scriptureMode ? 'scripture' : 'text', title: slide.title || '', reference: slide.reference || '', translation: slide.translation || '', lines: slide.lines || [], verse: 0, total: 0, chorus: false });
+    shown.sort((a, b) => b.ts - a.ts);
+    const live = shown[0] ? Object.assign({}, shown[0], { ts: undefined }) : null;
+
+    let hymn = null;
+    if (currentHymn) {
+      const nextText = (!isShowingChorus && currentVerse + 1 < currentHymn.verses.length) ? currentHymn.verses[currentVerse + 1] : '';
+      hymn = {
+        title: currentHymn.title || '',
+        author: currentHymn.author || '',
+        verse: currentVerse + 1,
+        total: currentHymn.verses.length,
+        chorus: !!isShowingChorus,
+        hasChorus: !!currentHymn.chorus,
+        text: getCurrentLines().join('\n'),
+        next: nextText,
+        lineOffset: currentLineOffset,
+        linesPerPage: settings.linesPerPage || 2,
+      };
+    }
+
+    let service = null;
+    if (currentService && currentService.items.length) {
+      const items = currentService.items;
+      const idx = currentServiceItemIndex;
+      service = {
+        name: currentService.name || '',
+        index: idx,
+        total: items.length,
+        current: idx >= 0 ? itemDisplayLabel(items[idx]) : '',
+        next: idx + 1 < items.length ? itemDisplayLabel(items[idx + 1]) : '',
+      };
+    }
+    return { source: 'hymnflow-state', v: 1, display: !!isDisplaying, live, hymn, service };
+  }
+
+  function broadcastState() {
+    if (!obsWs || obsWs.readyState !== 1) return;
+    try {
+      obsWs.send(JSON.stringify({ op: 6, d: { requestType: 'BroadcastCustomEvent', requestId: 'hf-state-' + (++stateSeq), requestData: { eventData: buildState() } } }));
+    } catch (e) { /* socket closing: the next change will resend */ }
+  }
+
   function dispatchHotkeyAction(action) {
     switch (action) {
       case 'next_verse':     nextVerse();        break;
@@ -895,6 +957,7 @@
       case 'clear':          emergencyClear();   break;
       case 'jump_chorus':    jumpToChorus();     break;
       case 'restore':        restoreLive();      break;
+      case 'sync':           broadcastState();   break;
     }
   }
 
@@ -924,7 +987,8 @@
           const secret = await _sha256b64(settings.obsWsPassword + auth.salt);
           authStr = await _sha256b64(secret + auth.challenge);
         }
-        const identify = { op: 1, d: { rpcVersion: 1, eventSubscriptions: 1 } };
+        // General (1) for custom events + SceneItems (128) for the built-in hotkey scene
+        const identify = { op: 1, d: { rpcVersion: 1, eventSubscriptions: 1 | 128 } };
         if (authStr) identify.d.authentication = authStr;
         ws.send(JSON.stringify(identify));
       }
@@ -936,11 +1000,27 @@
         }
         obsWsRetryCount = 0;
         obsWsWasConnected = true;
+        scheduleBroadcast();
+        if (settings.obsHotkeyScene) hotkeySceneLoad();
+      }
+
+      if (msg.op === 7) {  // RequestResponse
+        const p = obsPending.get(msg.d.requestId);
+        if (p) { obsPending.delete(msg.d.requestId); p(msg.d); }
       }
 
       if (msg.op === 5 && msg.d.eventType === 'CustomEvent') {  // Event
         const data = msg.d.eventData || {};
         if (data.source === 'hymnflow') dispatchHotkeyAction(data.action);
+      }
+
+      if (msg.op === 5 && msg.d.eventType === 'SceneItemEnableStateChanged') {
+        const d = msg.d.eventData || {};
+        if (d.sceneName === HOTKEY_SCENE && d.sceneItemEnabled && hotkeyItems.has(d.sceneItemId)) {
+          dispatchHotkeyAction(hotkeyItems.get(d.sceneItemId));
+          // switch it straight back off so the next key press fires again
+          obsRequest('SetSceneItemEnabled', { sceneName: HOTKEY_SCENE, sceneItemId: d.sceneItemId, sceneItemEnabled: false });
+        }
       }
     };
 
@@ -961,6 +1041,79 @@
         obsWsRetryTimer = setTimeout(obsWsConnect, 5000);
       }
     };
+  }
+
+  // ── Hotkeys without the Python bridge ─────────────────────────────────────
+  // A scene "HymnFlow Hotkeys" holds one hidden colour source per action. In OBS
+  // the user binds a key to "Show <source>" (Settings → Hotkeys); when OBS shows
+  // it we run the action and hide it again. No scripting, no Python.
+  const HOTKEY_SCENE = 'HymnFlow Hotkeys';
+  const HOTKEY_ACTIONS = [
+    ['HymnFlow: Next Verse', 'next_verse'], ['HymnFlow: Previous Verse', 'prev_verse'],
+    ['HymnFlow: Next Line', 'next_line'], ['HymnFlow: Previous Line', 'prev_line'],
+    ['HymnFlow: Next Service Item', 'next_item'], ['HymnFlow: Previous Service Item', 'prev_item'],
+    ['HymnFlow: Toggle Display', 'toggle_display'], ['HymnFlow: Blank Screen', 'blank'],
+    ['HymnFlow: Emergency Clear', 'clear'], ['HymnFlow: Show Chorus', 'jump_chorus'],
+    ['HymnFlow: Restore Last Slide', 'restore'],
+  ];
+  const obsPending = new Map();
+  const hotkeyItems = new Map();   // sceneItemId -> action
+  let obsReqSeq = 0;
+
+  function obsRequest(type, data) {
+    return new Promise((resolve) => {
+      if (!obsWs || obsWs.readyState !== 1) { resolve({ requestStatus: { result: false, code: 0, comment: 'not connected' } }); return; }
+      const id = 'hf-req-' + (++obsReqSeq);
+      const timer = setTimeout(() => { obsPending.delete(id); resolve({ requestStatus: { result: false, code: 0, comment: 'timeout' } }); }, 6000);
+      obsPending.set(id, (r) => { clearTimeout(timer); resolve(r); });
+      obsWs.send(JSON.stringify({ op: 6, d: { requestType: type, requestId: id, requestData: data || {} } }));
+    });
+  }
+  const reqOk = (r) => !!(r && r.requestStatus && r.requestStatus.result);
+
+  function hotkeySceneStatus(key, fallback) {
+    const el = document.getElementById('hotkeySceneStatus');
+    if (el) el.textContent = t(key, fallback);
+  }
+
+  async function hotkeySceneLoad() {
+    const r = await obsRequest('GetSceneItemList', { sceneName: HOTKEY_SCENE });
+    hotkeyItems.clear();
+    if (!reqOk(r)) return false;
+    const byName = new Map(HOTKEY_ACTIONS);
+    ((r.responseData && r.responseData.sceneItems) || []).forEach((it) => {
+      if (byName.has(it.sourceName)) hotkeyItems.set(it.sceneItemId, byName.get(it.sourceName));
+    });
+    return hotkeyItems.size > 0;
+  }
+
+  async function hotkeySceneSetup() {
+    if (!obsWs || obsWs.readyState !== 1) { hotkeySceneStatus('hotkeys.needConnection', 'Connect to OBS first.'); return; }
+    hotkeySceneStatus('hotkeys.working', 'Setting up…');
+    const made = await obsRequest('CreateScene', { sceneName: HOTKEY_SCENE });
+    // 601 = already exists: fine, we top up the missing sources below
+    if (!reqOk(made) && !(made.requestStatus && made.requestStatus.code === 601)) { hotkeySceneStatus('hotkeys.failed', 'Could not set up the hotkey scene.'); return; }
+    for (const [name] of HOTKEY_ACTIONS) {
+      await obsRequest('CreateInput', {
+        sceneName: HOTKEY_SCENE, inputName: name, inputKind: 'color_source_v3',
+        inputSettings: { width: 8, height: 8 }, sceneItemEnabled: false,
+      });   // an "already exists" answer is expected on re-runs
+    }
+    const ready = await hotkeySceneLoad();
+    if (!ready) { hotkeySceneStatus('hotkeys.failed', 'Could not set up the hotkey scene.'); return; }
+    settings.obsHotkeyScene = true;
+    saveSettings();
+    hotkeySceneStatus('hotkeys.ready', 'Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.');
+  }
+
+  async function hotkeySceneRemove() {
+    if (!obsWs || obsWs.readyState !== 1) { hotkeySceneStatus('hotkeys.needConnection', 'Connect to OBS first.'); return; }
+    for (const [name] of HOTKEY_ACTIONS) await obsRequest('RemoveInput', { inputName: name });
+    await obsRequest('RemoveScene', { sceneName: HOTKEY_SCENE });
+    hotkeyItems.clear();
+    settings.obsHotkeyScene = false;
+    saveSettings();
+    hotkeySceneStatus('hotkeys.removed', 'Removed.');
   }
 
   function obsWsDisconnect() {
@@ -1176,6 +1329,7 @@
   }
 
   function updatePreview() {
+    scheduleBroadcast();
     if (!currentHymn) {
       if (window.HymnFlowI18n) {
         currentTitleEl.textContent = window.HymnFlowI18n.getTranslation('hymns.noHymnSelected');
@@ -1309,6 +1463,7 @@
   }
 
   function updateDisplayButton() {
+    scheduleBroadcast();
     const toggle = document.getElementById('displayToggle');
     const liveIndicator = document.getElementById('liveIndicator');
     const navSection = document.querySelector('.section .navigation-controls')?.closest('.section');
@@ -1501,6 +1656,7 @@
         timestamp: Date.now()
       };
       localStorage.setItem(storageKeys.textslide, JSON.stringify(payload));
+      scheduleBroadcast();
     } catch (err) {
       console.error('[Overlay TextSlide Error]', err);
     }
@@ -2292,6 +2448,7 @@
   }
 
   function updateServiceBanner() {
+    scheduleBroadcast();
     const banner     = document.getElementById('serviceBanner');
     const bannerName = document.getElementById('serviceBannerName');
     const bannerPos  = document.getElementById('serviceBannerPos');
@@ -3171,6 +3328,8 @@
       obsWsConnect();
     });
     document.getElementById('btnObsWsDisconnect')?.addEventListener('click', obsWsDisconnect);
+    document.getElementById('btnHotkeySetup')?.addEventListener('click', hotkeySceneSetup);
+    document.getElementById('btnHotkeyRemove')?.addEventListener('click', hotkeySceneRemove);
 
     // Drag-and-drop reorder for service editor items
     const serviceHymns = document.getElementById('serviceHymns');

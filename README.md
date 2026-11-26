@@ -58,10 +58,21 @@ HymnFlow ships with a few public-domain sample hymns and **no hymn collections**
 
 ### Step 4 (Optional): Enable Global Hotkeys
 
-1. OBS → **Tools → WebSocket Server Settings** (older OBS: *obs-websocket Settings*) → Enable WebSocket server
-2. OBS → **Tools → Scripts** → `+` → select `scripts/hymnflow-obs-hotkeys.py`
-3. OBS → **Settings → Hotkeys** → search "HymnFlow" → bind your keys
-4. HymnFlow dock → **Style** tab → **OBS Connection** → Connect
+1. OBS → **Tools → WebSocket Server Settings** (older OBS: *obs-websocket Settings*) → Enable WebSocket server (set a password)
+2. HymnFlow dock → **Style** tab → **OBS Connection** → enter the password → **Connect**
+3. Press **Set up hotkeys** (no Python needed). OBS gets a hidden scene with one source per action.
+4. OBS → **Settings → Hotkeys** → search "HymnFlow" → give each **Show HymnFlow: …** a key
+
+Prefer the old way? `scripts/hymnflow-obs-hotkeys.py` still works and can be used instead.
+
+### Phone remote and stage view (optional)
+
+Run `scripts\start-remote.bat` (Windows) and open the printed address on a phone on the same Wi-Fi:
+
+- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown.
+- `/stage/` — a read-only big-text view for the worship team, with the lines on screen highlighted, the next verse and a clock.
+
+Both connect to OBS's WebSocket server with its password; nothing leaves your network. See [doc/SETUP.md](doc/SETUP.md#-phone-remote-and-stage-view).
 
 Open `obs-setup.html` from your extracted folder (`public/obs-setup.html` in a source checkout) for the full interactive guide.
 
@@ -153,7 +164,8 @@ public/                 # in a release zip these folders are at the top level
 └── obs-setup.html      # Interactive setup wizard
 
 scripts/
-├── hymnflow-obs-hotkeys.py   # OBS Script — global hotkey bridge
+├── hymnflow-obs-hotkeys.py   # OBS Script — global hotkey bridge (optional)
+├── start-remote.ps1 / .bat   # serves the phone remote + stage view on your network
 ├── release.py                # Release automation (bump, build, tag, publish)
 ├── convert_bible_txt.py      # Plain-text Bible converter (advanced)
 ├── convert_yoruba_bible.py   # Yoruba Bible converter

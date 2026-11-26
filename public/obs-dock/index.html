@@ -462,6 +462,15 @@
             <button id="btnObsWsDisconnect" class="btn btn-secondary" style="flex: 1;" disabled data-i18n="ui.disconnect">Disconnect</button>
           </div>
           <div class="obs-ws-hotkey-ref">
+            <strong data-i18n="hotkeys.title">Global hotkeys, no Python</strong><br>
+            <span data-i18n="hotkeys.hint">Adds a hidden scene to OBS with one source per action. Then give each “Show HymnFlow: …” a key in OBS → Settings → Hotkeys.</span>
+            <div style="display: flex; gap: 6px; margin: 6px 0;">
+              <button id="btnHotkeySetup" class="btn btn-add" style="flex: 1;" data-i18n="hotkeys.setup">Set up hotkeys</button>
+              <button id="btnHotkeyRemove" class="btn btn-secondary" style="flex: 1;" data-i18n="hotkeys.remove">Remove</button>
+            </div>
+            <div id="hotkeySceneStatus" role="status" aria-live="polite"></div>
+          </div>
+          <div class="obs-ws-hotkey-ref">
             <strong data-i18n="ui.hotkeys_dock_focus">Hotkeys (dock focus)</strong><br>
             <code>→</code> Next Verse &nbsp; <code>←</code> Prev Verse<br>
             <code>↓</code> Next Line &nbsp;&nbsp; <code>↑</code> Prev Line<br>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ws: wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HymnFlow Remote</title>
+  <link rel="stylesheet" href="remote.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 data-i18n="remote.title">HymnFlow Remote</h1>
+    <span id="statusChip" class="chip chip-off" role="status" data-i18n="remote.status.offline">Not connected</span>
+  </header>
+
+  <section id="connectPanel" class="panel">
+    <p class="hint" data-i18n="remote.hint">Enter the address of the computer running OBS and the OBS WebSocket password (OBS → Tools → WebSocket Server Settings).</p>
+    <label class="field">
+      <span data-i18n="remote.host">Computer address</span>
+      <input id="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20">
+    </label>
+    <label class="field">
+      <span data-i18n="remote.port">Port</span>
+      <input id="port" inputmode="numeric" autocomplete="off" value="4455">
+    </label>
+    <label class="field">
+      <span data-i18n="remote.password">OBS WebSocket password</span>
+      <input id="password" type="password" autocomplete="off">
+    </label>
+    <label class="check">
+      <input id="remember" type="checkbox" checked>
+      <span data-i18n="remote.remember">Remember on this device</span>
+    </label>
+    <p id="connectError" class="error" role="alert" hidden></p>
+    <button id="btnConnect" class="btn primary" type="button" data-i18n="remote.connect">Connect</button>
+  </section>
+
+  <main id="controlPanel" hidden>
+    <section class="now" aria-live="polite">
+      <div id="nowTitle" class="now-title"></div>
+      <div id="nowMeta" class="now-meta"></div>
+      <pre id="nowLines" class="now-lines"></pre>
+      <div id="nextLine" class="next"></div>
+      <div id="serviceLine" class="service"></div>
+    </section>
+
+    <section class="grid" aria-label="Controls" data-i18n-aria="remote.controls">
+      <button class="btn" type="button" data-action="prev_verse" data-i18n="remote.btn.prevVerse">◀ Verse</button>
+      <button class="btn primary" type="button" data-action="next_verse" data-i18n="remote.btn.nextVerse">Verse ▶</button>
+      <button class="btn" type="button" data-action="prev_line" data-i18n="remote.btn.prevLine">▲ Line</button>
+      <button class="btn" type="button" data-action="next_line" data-i18n="remote.btn.nextLine">Line ▼</button>
+      <button class="btn" type="button" data-action="prev_item" data-i18n="remote.btn.prevItem">◀ Item</button>
+      <button class="btn" type="button" data-action="next_item" data-i18n="remote.btn.nextItem">Item ▶</button>
+      <button id="btnDisplay" class="btn wide" type="button" data-action="toggle_display" aria-pressed="false">
+        <span data-i18n="remote.btn.display">Display</span>: <span id="displayState" data-i18n="remote.off">OFF</span>
+      </button>
+      <button class="btn" type="button" data-action="blank" data-i18n="remote.btn.blank">Blank</button>
+      <button class="btn" type="button" data-action="jump_chorus" data-i18n="remote.btn.chorus">Chorus</button>
+      <button class="btn" type="button" data-action="restore" data-i18n="remote.btn.restore">Restore</button>
+      <button class="btn danger" type="button" data-action="clear" data-i18n="remote.btn.clear">Emergency Clear</button>
+    </section>
+
+    <button id="btnDisconnect" class="link" type="button" data-i18n="remote.disconnect">Disconnect</button>
+  </main>
+
+  <script src="../i18n/translations.js"></script>
+  <script src="../i18n/i18n.js"></script>
+  <script src="hfws.js"></script>
+  <script src="remote.js"></script>
+</body>
+</html>

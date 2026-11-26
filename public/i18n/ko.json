@@ -477,5 +477,66 @@
     "noUnzip": "이 브라우저는 압축을 풀 수 없습니다. 먼저 압축을 풀고 안의 파일을 놓으세요",
     "tooLarge": ".zip 안의 파일이 너무 큽니다",
     "password": "이 .zip은 암호로 보호되어 있습니다"
+  },
+  "remote": {
+    "title": "HymnFlow 리모컨",
+    "status": {
+      "connected": "연결됨",
+      "connecting": "연결 중…",
+      "offline": "연결되지 않음",
+      "auth": "비밀번호가 틀렸습니다"
+    },
+    "hint": "OBS가 실행 중인 컴퓨터의 주소와 OBS WebSocket 비밀번호를 입력하세요(OBS → 도구 → WebSocket 서버 설정).",
+    "host": "컴퓨터 주소",
+    "port": "포트",
+    "password": "OBS WebSocket 비밀번호",
+    "remember": "이 기기에 저장",
+    "connect": "연결",
+    "disconnect": "연결 끊기",
+    "controls": "제어",
+    "btn": {
+      "prevVerse": "◀ 절",
+      "nextVerse": "절 ▶",
+      "prevLine": "▲ 줄",
+      "nextLine": "줄 ▼",
+      "prevItem": "◀ 항목",
+      "nextItem": "항목 ▶",
+      "display": "표시",
+      "blank": "비우기",
+      "chorus": "후렴",
+      "restore": "복원",
+      "clear": "긴급 지우기"
+    },
+    "on": "켜짐",
+    "off": "꺼짐",
+    "nothing": "화면에 표시된 내용 없음",
+    "verse": "{total}절 중 {n}절",
+    "chorus": "후렴",
+    "next": "다음",
+    "serviceItem": "{total}개 중 {n}번째 항목",
+    "nextItem": "다음: {label}",
+    "error": {
+      "auth": "비밀번호가 틀렸습니다. OBS WebSocket 비밀번호를 확인하고 다시 시도하세요.",
+      "unreachable": "OBS에 연결할 수 없습니다. 주소와 포트, OBS 실행 여부, 휴대폰이 같은 Wi-Fi에 있는지 확인하세요."
+    }
+  },
+  "stage": {
+    "waiting": "HymnFlow를 기다리는 중…",
+    "next": "다음 절",
+    "settings": "연결 설정",
+    "connection": "연결",
+    "close": "닫기",
+    "connectHint": "⚙를 눌러 OBS에 연결하세요."
+  },
+  "hotkeys": {
+    "title": "전역 단축키, Python 불필요",
+    "hint": "동작마다 소스 하나씩 담긴 숨겨진 장면을 OBS에 추가합니다. 그런 다음 OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
+    "setup": "단축키 설정",
+    "remove": "제거",
+    "working": "설정 중…",
+    "needConnection": "먼저 OBS에 연결하세요.",
+    "failed": "단축키 장면을 설정할 수 없습니다.",
+    "ready": "준비 완료. OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
+    "removed": "제거되었습니다."
   }
 }

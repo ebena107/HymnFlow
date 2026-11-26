@@ -1,3 +1,16 @@
+## [Unreleased]
+
+### Added
+- **Global hotkeys without Python.** *Style → OBS Connection → Set up hotkeys* adds a hidden *HymnFlow Hotkeys* scene to OBS with one source per action; bind keys to **Show HymnFlow: …** in OBS Settings → Hotkeys. The Python script still works.
+- **Phone remote** (`remote/`): next/previous verse, line and service item, display on/off, blank, chorus, restore and emergency clear, with the current verse shown. Follows the phone's language.
+- **Stage view** (`stage/`): a read-only big-text page for the worship team, with the lines on screen highlighted, the next verse and a clock.
+- `scripts/start-remote.ps1` / `.bat`: a no-install Windows server that serves only the remote, stage and i18n folders on your network.
+- The dock now reports what is on screen to OBS's WebSocket (state broadcast), which the remote and stage use.
+- **Automated browser tests of the dock** (`tests/e2e`) and a mock OBS WebSocket server; run by `npm test` and by CI.
+- 45 more translated strings in all nine languages.
+
+---
+
 ## [2.11.1] - 2026-11-26
 
 ### Clearer setup page

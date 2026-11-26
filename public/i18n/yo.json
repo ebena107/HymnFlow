@@ -477,5 +477,66 @@
     "noUnzip": "Aṣàwákiri yìí kò lè ṣí fáìlì zip; ṣí i ná, lẹ́yìn náà sọ fáìlì inú rẹ̀",
     "tooLarge": "Fáìlì kan nínú .zip náà tóbi jù",
     "password": ".zip yìí ní ọ̀rọ̀ ìgbaniwọlé"
+  },
+  "remote": {
+    "title": "Ìṣàkóso HymnFlow láti ọ̀nà jíjìn",
+    "status": {
+      "connected": "A ti sopọ̀",
+      "connecting": "Ń sopọ̀…",
+      "offline": "Kò sopọ̀",
+      "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́"
+    },
+    "hint": "Tẹ àdírẹ́sì kọ̀ǹpútà tí ń ṣiṣẹ́ OBS àti ọ̀rọ̀ ìgbaniwọlé WebSocket OBS (OBS → Tools → WebSocket Server Settings).",
+    "host": "Àdírẹ́sì kọ̀ǹpútà",
+    "port": "Ibudo",
+    "password": "Ọ̀rọ̀ ìgbaniwọlé WebSocket OBS",
+    "remember": "Ranti lórí ẹ̀rọ yìí",
+    "connect": "Sopọ̀",
+    "disconnect": "Ya kúrò",
+    "controls": "Àwọn ìṣàkóso",
+    "btn": {
+      "prevVerse": "◀ Ẹsẹ",
+      "nextVerse": "Ẹsẹ ▶",
+      "prevLine": "▲ Ìlà",
+      "nextLine": "Ìlà ▼",
+      "prevItem": "◀ Ohun",
+      "nextItem": "Ohun ▶",
+      "display": "Ìfihàn",
+      "blank": "Òfo",
+      "chorus": "Ègbè",
+      "restore": "Dá padà",
+      "clear": "Pípa lẹ́sẹ̀kẹsẹ̀"
+    },
+    "on": "WÀ LÓRÍ",
+    "off": "WÀ NÍ PÍPA",
+    "nothing": "Kò sí nǹkan lórí ojú-ìbòjú",
+    "verse": "Ẹsẹ {n} nínú {total}",
+    "chorus": "Ègbè",
+    "next": "Èyí tó kàn",
+    "serviceItem": "Ohun {n} nínú {total}",
+    "nextItem": "Èyí tó kàn: {label}",
+    "error": {
+      "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́. Ṣàyẹ̀wò ọ̀rọ̀ ìgbaniwọlé WebSocket OBS kí o tún gbìyànjú.",
+      "unreachable": "Kò lè dé OBS. Ṣàyẹ̀wò àdírẹ́sì àti ibudo, pé OBS ń ṣiṣẹ́, àti pé fóònù rẹ wà lórí Wi-Fi kan náà."
+    }
+  },
+  "stage": {
+    "waiting": "Ń dúró de HymnFlow…",
+    "next": "Ẹsẹ tó kàn",
+    "settings": "Ètò ìsopọ̀",
+    "connection": "Ìsopọ̀",
+    "close": "Pa á",
+    "connectHint": "Tẹ ⚙ láti sopọ̀ mọ́ OBS."
+  },
+  "hotkeys": {
+    "title": "Àwọn bọtìnì àkànṣe gbogbogbò, láìsí Python",
+    "hint": "Ó ń fi ìran tí a fi pamọ́ kún OBS pẹ̀lú orísun kan fún ìṣe kọ̀ọ̀kan. Lẹ́yìn náà, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan nínú OBS → Settings → Hotkeys.",
+    "setup": "Ṣètò àwọn bọtìnì",
+    "remove": "Yọ kúrò",
+    "working": "Ń ṣètò…",
+    "needConnection": "Kọ́kọ́ sopọ̀ mọ́ OBS.",
+    "failed": "A kò lè ṣètò ìran àwọn bọtìnì náà.",
+    "ready": "Ó ti ṣetán. Nínú OBS: Settings → Hotkeys, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan.",
+    "removed": "A ti yọ ọ́ kúrò."
   }
 }

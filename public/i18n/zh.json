@@ -477,5 +477,66 @@
     "noUnzip": "此浏览器无法解压文件；请先解压，再拖入其中的文件",
     "tooLarge": ".zip 中有文件过大",
     "password": "此 .zip 受密码保护"
+  },
+  "remote": {
+    "title": "HymnFlow 遥控器",
+    "status": {
+      "connected": "已连接",
+      "connecting": "连接中…",
+      "offline": "未连接",
+      "auth": "密码错误"
+    },
+    "hint": "请输入运行 OBS 的电脑地址和 OBS WebSocket 密码（OBS → 工具 → WebSocket 服务器设置）。",
+    "host": "电脑地址",
+    "port": "端口",
+    "password": "OBS WebSocket 密码",
+    "remember": "在此设备上记住",
+    "connect": "连接",
+    "disconnect": "断开",
+    "controls": "控制",
+    "btn": {
+      "prevVerse": "◀ 上一节",
+      "nextVerse": "下一节 ▶",
+      "prevLine": "▲ 上一行",
+      "nextLine": "下一行 ▼",
+      "prevItem": "◀ 上一项",
+      "nextItem": "下一项 ▶",
+      "display": "显示",
+      "blank": "黑屏",
+      "chorus": "副歌",
+      "restore": "恢复",
+      "clear": "紧急清屏"
+    },
+    "on": "开",
+    "off": "关",
+    "nothing": "屏幕上没有内容",
+    "verse": "第 {n}/{total} 节",
+    "chorus": "副歌",
+    "next": "下一个",
+    "serviceItem": "第 {n}/{total} 项",
+    "nextItem": "下一项：{label}",
+    "error": {
+      "auth": "密码错误。请检查 OBS WebSocket 密码后重试。",
+      "unreachable": "无法连接 OBS。请检查地址和端口、OBS 是否正在运行，以及手机是否连接同一个 Wi-Fi。"
+    }
+  },
+  "stage": {
+    "waiting": "等待 HymnFlow…",
+    "next": "下一节",
+    "settings": "连接设置",
+    "connection": "连接",
+    "close": "关闭",
+    "connectHint": "点击 ⚙ 连接 OBS。"
+  },
+  "hotkeys": {
+    "title": "全局快捷键，无需 Python",
+    "hint": "在 OBS 中添加一个隐藏场景，每个操作对应一个来源。然后在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
+    "setup": "设置快捷键",
+    "remove": "移除",
+    "working": "设置中…",
+    "needConnection": "请先连接 OBS。",
+    "failed": "无法设置快捷键场景。",
+    "ready": "已就绪。在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
+    "removed": "已移除。"
   }
 }

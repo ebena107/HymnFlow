@@ -477,5 +477,66 @@
     "noUnzip": "Ce navigateur ne peut pas décompresser les fichiers ; décompressez-le d’abord et déposez le fichier contenu",
     "tooLarge": "Un fichier contenu dans le .zip est trop volumineux",
     "password": "Ce .zip est protégé par mot de passe"
+  },
+  "remote": {
+    "title": "Télécommande HymnFlow",
+    "status": {
+      "connected": "Connecté",
+      "connecting": "Connexion…",
+      "offline": "Non connecté",
+      "auth": "Mot de passe incorrect"
+    },
+    "hint": "Saisissez l’adresse de l’ordinateur qui exécute OBS et le mot de passe WebSocket d’OBS (OBS → Outils → Paramètres du serveur WebSocket).",
+    "host": "Adresse de l’ordinateur",
+    "port": "Port",
+    "password": "Mot de passe WebSocket d’OBS",
+    "remember": "Mémoriser sur cet appareil",
+    "connect": "Se connecter",
+    "disconnect": "Se déconnecter",
+    "controls": "Commandes",
+    "btn": {
+      "prevVerse": "◀ Verset",
+      "nextVerse": "Verset ▶",
+      "prevLine": "▲ Ligne",
+      "nextLine": "Ligne ▼",
+      "prevItem": "◀ Élément",
+      "nextItem": "Élément ▶",
+      "display": "Afficher",
+      "blank": "Écran noir",
+      "chorus": "Refrain",
+      "restore": "Rétablir",
+      "clear": "Effacement d’urgence"
+    },
+    "on": "OUI",
+    "off": "NON",
+    "nothing": "Rien à l’écran",
+    "verse": "Verset {n} sur {total}",
+    "chorus": "Refrain",
+    "next": "Suivant",
+    "serviceItem": "Élément {n} sur {total}",
+    "nextItem": "Suivant : {label}",
+    "error": {
+      "auth": "Mot de passe incorrect. Vérifiez le mot de passe WebSocket d’OBS et réessayez.",
+      "unreachable": "Impossible de joindre OBS. Vérifiez l’adresse et le port, qu’OBS est lancé et que votre téléphone est sur le même Wi-Fi."
+    }
+  },
+  "stage": {
+    "waiting": "En attente de HymnFlow…",
+    "next": "Verset suivant",
+    "settings": "Paramètres de connexion",
+    "connection": "Connexion",
+    "close": "Fermer",
+    "connectHint": "Appuyez sur ⚙ pour vous connecter à OBS."
+  },
+  "hotkeys": {
+    "title": "Raccourcis globaux, sans Python",
+    "hint": "Ajoute une scène cachée à OBS avec une source par action. Attribuez ensuite une touche à chaque « Afficher HymnFlow : … » dans OBS → Paramètres → Raccourcis.",
+    "setup": "Configurer les raccourcis",
+    "remove": "Supprimer",
+    "working": "Configuration…",
+    "needConnection": "Connectez-vous d’abord à OBS.",
+    "failed": "Impossible de configurer la scène des raccourcis.",
+    "ready": "Prêt. Dans OBS : Paramètres → Raccourcis, attribuez une touche à chaque « Afficher HymnFlow : … ».",
+    "removed": "Supprimé."
   }
 }

@@ -1,5 +1,5 @@
 // HymnFlow Consolidated Translations
-// Generated from public/i18n/*.json by scripts/combine_translations.py (keep both in sync)
+// Generated automatically to support file:// protocol compatibility
 
 window.HymnFlowTranslations = {
   "en": {
@@ -481,6 +481,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "This browser cannot unzip files; unzip it first and drop the inner file",
       "tooLarge": "A file inside the .zip is too large",
       "password": "This .zip is password-protected"
+    },
+    "remote": {
+      "title": "HymnFlow Remote",
+      "status": {
+        "connected": "Connected",
+        "connecting": "Connecting…",
+        "offline": "Not connected",
+        "auth": "Wrong password"
+      },
+      "hint": "Enter the address of the computer running OBS and the OBS WebSocket password (OBS → Tools → WebSocket Server Settings).",
+      "host": "Computer address",
+      "port": "Port",
+      "password": "OBS WebSocket password",
+      "remember": "Remember on this device",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "controls": "Controls",
+      "btn": {
+        "prevVerse": "◀ Verse",
+        "nextVerse": "Verse ▶",
+        "prevLine": "▲ Line",
+        "nextLine": "Line ▼",
+        "prevItem": "◀ Item",
+        "nextItem": "Item ▶",
+        "display": "Display",
+        "blank": "Blank",
+        "chorus": "Chorus",
+        "restore": "Restore",
+        "clear": "Emergency Clear"
+      },
+      "on": "ON",
+      "off": "OFF",
+      "nothing": "Nothing on screen",
+      "verse": "Verse {n} of {total}",
+      "chorus": "Chorus",
+      "next": "Next",
+      "serviceItem": "Item {n} of {total}",
+      "nextItem": "Next: {label}",
+      "error": {
+        "auth": "Wrong password. Check the OBS WebSocket password and try again.",
+        "unreachable": "Could not reach OBS. Check the address and port, that OBS is running, and that your phone is on the same Wi-Fi."
+      }
+    },
+    "stage": {
+      "waiting": "Waiting for HymnFlow…",
+      "next": "Next verse",
+      "settings": "Connection settings",
+      "connection": "Connection",
+      "close": "Close",
+      "connectHint": "Press ⚙ to connect to OBS."
+    },
+    "hotkeys": {
+      "title": "Global hotkeys, no Python",
+      "hint": "Adds a hidden scene to OBS with one source per action. Then give each “Show HymnFlow: …” a key in OBS → Settings → Hotkeys.",
+      "setup": "Set up hotkeys",
+      "remove": "Remove",
+      "working": "Setting up…",
+      "needConnection": "Connect to OBS first.",
+      "failed": "Could not set up the hotkey scene.",
+      "ready": "Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.",
+      "removed": "Removed."
     }
   },
   "es": {
@@ -962,6 +1023,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Este navegador no puede descomprimir archivos; descomprímelo antes y suelta el archivo interior",
       "tooLarge": "Un archivo dentro del .zip es demasiado grande",
       "password": "Este .zip está protegido con contraseña"
+    },
+    "remote": {
+      "title": "Control remoto de HymnFlow",
+      "status": {
+        "connected": "Conectado",
+        "connecting": "Conectando…",
+        "offline": "No conectado",
+        "auth": "Contraseña incorrecta"
+      },
+      "hint": "Escribe la dirección del equipo donde corre OBS y la contraseña de WebSocket de OBS (OBS → Herramientas → Ajustes del servidor WebSocket).",
+      "host": "Dirección del equipo",
+      "port": "Puerto",
+      "password": "Contraseña WebSocket de OBS",
+      "remember": "Recordar en este dispositivo",
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "controls": "Controles",
+      "btn": {
+        "prevVerse": "◀ Versículo",
+        "nextVerse": "Versículo ▶",
+        "prevLine": "▲ Línea",
+        "nextLine": "Línea ▼",
+        "prevItem": "◀ Elemento",
+        "nextItem": "Elemento ▶",
+        "display": "Mostrar",
+        "blank": "En blanco",
+        "chorus": "Coro",
+        "restore": "Restaurar",
+        "clear": "Borrado de emergencia"
+      },
+      "on": "SÍ",
+      "off": "NO",
+      "nothing": "Nada en pantalla",
+      "verse": "Versículo {n} de {total}",
+      "chorus": "Coro",
+      "next": "Siguiente",
+      "serviceItem": "Elemento {n} de {total}",
+      "nextItem": "Siguiente: {label}",
+      "error": {
+        "auth": "Contraseña incorrecta. Revisa la contraseña WebSocket de OBS e inténtalo de nuevo.",
+        "unreachable": "No se pudo conectar con OBS. Revisa la dirección y el puerto, que OBS esté abierto y que el teléfono esté en la misma Wi-Fi."
+      }
+    },
+    "stage": {
+      "waiting": "Esperando a HymnFlow…",
+      "next": "Siguiente versículo",
+      "settings": "Ajustes de conexión",
+      "connection": "Conexión",
+      "close": "Cerrar",
+      "connectHint": "Pulsa ⚙ para conectar con OBS."
+    },
+    "hotkeys": {
+      "title": "Atajos globales, sin Python",
+      "hint": "Añade una escena oculta a OBS con una fuente por acción. Luego asigna una tecla a cada «Mostrar HymnFlow: …» en OBS → Ajustes → Atajos.",
+      "setup": "Configurar atajos",
+      "remove": "Quitar",
+      "working": "Configurando…",
+      "needConnection": "Conéctate primero a OBS.",
+      "failed": "No se pudo configurar la escena de atajos.",
+      "ready": "Listo. En OBS: Ajustes → Atajos, asigna una tecla a cada «Mostrar HymnFlow: …».",
+      "removed": "Quitado."
     }
   },
   "fr": {
@@ -1443,6 +1565,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Ce navigateur ne peut pas décompresser les fichiers ; décompressez-le d’abord et déposez le fichier contenu",
       "tooLarge": "Un fichier contenu dans le .zip est trop volumineux",
       "password": "Ce .zip est protégé par mot de passe"
+    },
+    "remote": {
+      "title": "Télécommande HymnFlow",
+      "status": {
+        "connected": "Connecté",
+        "connecting": "Connexion…",
+        "offline": "Non connecté",
+        "auth": "Mot de passe incorrect"
+      },
+      "hint": "Saisissez l’adresse de l’ordinateur qui exécute OBS et le mot de passe WebSocket d’OBS (OBS → Outils → Paramètres du serveur WebSocket).",
+      "host": "Adresse de l’ordinateur",
+      "port": "Port",
+      "password": "Mot de passe WebSocket d’OBS",
+      "remember": "Mémoriser sur cet appareil",
+      "connect": "Se connecter",
+      "disconnect": "Se déconnecter",
+      "controls": "Commandes",
+      "btn": {
+        "prevVerse": "◀ Verset",
+        "nextVerse": "Verset ▶",
+        "prevLine": "▲ Ligne",
+        "nextLine": "Ligne ▼",
+        "prevItem": "◀ Élément",
+        "nextItem": "Élément ▶",
+        "display": "Afficher",
+        "blank": "Écran noir",
+        "chorus": "Refrain",
+        "restore": "Rétablir",
+        "clear": "Effacement d’urgence"
+      },
+      "on": "OUI",
+      "off": "NON",
+      "nothing": "Rien à l’écran",
+      "verse": "Verset {n} sur {total}",
+      "chorus": "Refrain",
+      "next": "Suivant",
+      "serviceItem": "Élément {n} sur {total}",
+      "nextItem": "Suivant : {label}",
+      "error": {
+        "auth": "Mot de passe incorrect. Vérifiez le mot de passe WebSocket d’OBS et réessayez.",
+        "unreachable": "Impossible de joindre OBS. Vérifiez l’adresse et le port, qu’OBS est lancé et que votre téléphone est sur le même Wi-Fi."
+      }
+    },
+    "stage": {
+      "waiting": "En attente de HymnFlow…",
+      "next": "Verset suivant",
+      "settings": "Paramètres de connexion",
+      "connection": "Connexion",
+      "close": "Fermer",
+      "connectHint": "Appuyez sur ⚙ pour vous connecter à OBS."
+    },
+    "hotkeys": {
+      "title": "Raccourcis globaux, sans Python",
+      "hint": "Ajoute une scène cachée à OBS avec une source par action. Attribuez ensuite une touche à chaque « Afficher HymnFlow : … » dans OBS → Paramètres → Raccourcis.",
+      "setup": "Configurer les raccourcis",
+      "remove": "Supprimer",
+      "working": "Configuration…",
+      "needConnection": "Connectez-vous d’abord à OBS.",
+      "failed": "Impossible de configurer la scène des raccourcis.",
+      "ready": "Prêt. Dans OBS : Paramètres → Raccourcis, attribuez une touche à chaque « Afficher HymnFlow : … ».",
+      "removed": "Supprimé."
     }
   },
   "ko": {
@@ -1924,6 +2107,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "이 브라우저는 압축을 풀 수 없습니다. 먼저 압축을 풀고 안의 파일을 놓으세요",
       "tooLarge": ".zip 안의 파일이 너무 큽니다",
       "password": "이 .zip은 암호로 보호되어 있습니다"
+    },
+    "remote": {
+      "title": "HymnFlow 리모컨",
+      "status": {
+        "connected": "연결됨",
+        "connecting": "연결 중…",
+        "offline": "연결되지 않음",
+        "auth": "비밀번호가 틀렸습니다"
+      },
+      "hint": "OBS가 실행 중인 컴퓨터의 주소와 OBS WebSocket 비밀번호를 입력하세요(OBS → 도구 → WebSocket 서버 설정).",
+      "host": "컴퓨터 주소",
+      "port": "포트",
+      "password": "OBS WebSocket 비밀번호",
+      "remember": "이 기기에 저장",
+      "connect": "연결",
+      "disconnect": "연결 끊기",
+      "controls": "제어",
+      "btn": {
+        "prevVerse": "◀ 절",
+        "nextVerse": "절 ▶",
+        "prevLine": "▲ 줄",
+        "nextLine": "줄 ▼",
+        "prevItem": "◀ 항목",
+        "nextItem": "항목 ▶",
+        "display": "표시",
+        "blank": "비우기",
+        "chorus": "후렴",
+        "restore": "복원",
+        "clear": "긴급 지우기"
+      },
+      "on": "켜짐",
+      "off": "꺼짐",
+      "nothing": "화면에 표시된 내용 없음",
+      "verse": "{total}절 중 {n}절",
+      "chorus": "후렴",
+      "next": "다음",
+      "serviceItem": "{total}개 중 {n}번째 항목",
+      "nextItem": "다음: {label}",
+      "error": {
+        "auth": "비밀번호가 틀렸습니다. OBS WebSocket 비밀번호를 확인하고 다시 시도하세요.",
+        "unreachable": "OBS에 연결할 수 없습니다. 주소와 포트, OBS 실행 여부, 휴대폰이 같은 Wi-Fi에 있는지 확인하세요."
+      }
+    },
+    "stage": {
+      "waiting": "HymnFlow를 기다리는 중…",
+      "next": "다음 절",
+      "settings": "연결 설정",
+      "connection": "연결",
+      "close": "닫기",
+      "connectHint": "⚙를 눌러 OBS에 연결하세요."
+    },
+    "hotkeys": {
+      "title": "전역 단축키, Python 불필요",
+      "hint": "동작마다 소스 하나씩 담긴 숨겨진 장면을 OBS에 추가합니다. 그런 다음 OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
+      "setup": "단축키 설정",
+      "remove": "제거",
+      "working": "설정 중…",
+      "needConnection": "먼저 OBS에 연결하세요.",
+      "failed": "단축키 장면을 설정할 수 없습니다.",
+      "ready": "준비 완료. OBS → 설정 → 단축키에서 각 “Show HymnFlow: …”에 키를 지정하세요.",
+      "removed": "제거되었습니다."
     }
   },
   "pt": {
@@ -2405,6 +2649,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Este navegador não consegue descompactar arquivos; descompacte antes e solte o arquivo interno",
       "tooLarge": "Um arquivo dentro do .zip é grande demais",
       "password": "Este .zip é protegido por senha"
+    },
+    "remote": {
+      "title": "Controle remoto do HymnFlow",
+      "status": {
+        "connected": "Conectado",
+        "connecting": "Conectando…",
+        "offline": "Não conectado",
+        "auth": "Senha incorreta"
+      },
+      "hint": "Digite o endereço do computador que executa o OBS e a senha do WebSocket do OBS (OBS → Ferramentas → Configurações do servidor WebSocket).",
+      "host": "Endereço do computador",
+      "port": "Porta",
+      "password": "Senha do WebSocket do OBS",
+      "remember": "Lembrar neste dispositivo",
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "controls": "Controles",
+      "btn": {
+        "prevVerse": "◀ Versículo",
+        "nextVerse": "Versículo ▶",
+        "prevLine": "▲ Linha",
+        "nextLine": "Linha ▼",
+        "prevItem": "◀ Item",
+        "nextItem": "Item ▶",
+        "display": "Exibir",
+        "blank": "Em branco",
+        "chorus": "Refrão",
+        "restore": "Restaurar",
+        "clear": "Limpeza de emergência"
+      },
+      "on": "SIM",
+      "off": "NÃO",
+      "nothing": "Nada na tela",
+      "verse": "Versículo {n} de {total}",
+      "chorus": "Refrão",
+      "next": "Próximo",
+      "serviceItem": "Item {n} de {total}",
+      "nextItem": "Próximo: {label}",
+      "error": {
+        "auth": "Senha incorreta. Verifique a senha do WebSocket do OBS e tente novamente.",
+        "unreachable": "Não foi possível conectar ao OBS. Verifique o endereço e a porta, se o OBS está aberto e se o celular está no mesmo Wi-Fi."
+      }
+    },
+    "stage": {
+      "waiting": "Aguardando o HymnFlow…",
+      "next": "Próximo versículo",
+      "settings": "Configurações de conexão",
+      "connection": "Conexão",
+      "close": "Fechar",
+      "connectHint": "Toque em ⚙ para conectar ao OBS."
+    },
+    "hotkeys": {
+      "title": "Atalhos globais, sem Python",
+      "hint": "Adiciona uma cena oculta ao OBS com uma fonte por ação. Depois atribua uma tecla a cada “Mostrar HymnFlow: …” em OBS → Configurações → Atalhos.",
+      "setup": "Configurar atalhos",
+      "remove": "Remover",
+      "working": "Configurando…",
+      "needConnection": "Conecte-se primeiro ao OBS.",
+      "failed": "Não foi possível configurar a cena de atalhos.",
+      "ready": "Pronto. No OBS: Configurações → Atalhos, atribua uma tecla a cada “Mostrar HymnFlow: …”.",
+      "removed": "Removido."
     }
   },
   "sw": {
@@ -2886,6 +3191,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Kivinjari hiki hakiwezi kufungua faili za zip; zifungue kwanza kisha liburute faili ya ndani",
       "tooLarge": "Faili ndani ya .zip ni kubwa mno",
       "password": "Faili hii ya .zip ina nenosiri"
+    },
+    "remote": {
+      "title": "Kidhibiti cha mbali cha HymnFlow",
+      "status": {
+        "connected": "Imeunganishwa",
+        "connecting": "Inaunganisha…",
+        "offline": "Haijaunganishwa",
+        "auth": "Nenosiri si sahihi"
+      },
+      "hint": "Weka anwani ya kompyuta inayotumia OBS na nenosiri la WebSocket la OBS (OBS → Zana → Mipangilio ya Seva ya WebSocket).",
+      "host": "Anwani ya kompyuta",
+      "port": "Mlango",
+      "password": "Nenosiri la WebSocket la OBS",
+      "remember": "Kumbuka kwenye kifaa hiki",
+      "connect": "Unganisha",
+      "disconnect": "Tenganisha",
+      "controls": "Vidhibiti",
+      "btn": {
+        "prevVerse": "◀ Mstari",
+        "nextVerse": "Mstari ▶",
+        "prevLine": "▲ Mstari",
+        "nextLine": "Mstari ▼",
+        "prevItem": "◀ Kipengee",
+        "nextItem": "Kipengee ▶",
+        "display": "Onyesha",
+        "blank": "Tupu",
+        "chorus": "Kiitikio",
+        "restore": "Rejesha",
+        "clear": "Futa kwa dharura"
+      },
+      "on": "IMEWASHWA",
+      "off": "IMEZIMWA",
+      "nothing": "Hakuna kitu kwenye skrini",
+      "verse": "Mstari {n} kati ya {total}",
+      "chorus": "Kiitikio",
+      "next": "Ifuatayo",
+      "serviceItem": "Kipengee {n} kati ya {total}",
+      "nextItem": "Ifuatayo: {label}",
+      "error": {
+        "auth": "Nenosiri si sahihi. Angalia nenosiri la WebSocket la OBS na ujaribu tena.",
+        "unreachable": "Imeshindwa kufikia OBS. Angalia anwani na mlango, kwamba OBS inafanya kazi, na simu yako iko kwenye Wi-Fi ileile."
+      }
+    },
+    "stage": {
+      "waiting": "Inasubiri HymnFlow…",
+      "next": "Mstari unaofuata",
+      "settings": "Mipangilio ya muunganisho",
+      "connection": "Muunganisho",
+      "close": "Funga",
+      "connectHint": "Bonyeza ⚙ kuunganisha na OBS."
+    },
+    "hotkeys": {
+      "title": "Hotkeys za jumla, bila Python",
+      "hint": "Huongeza onyesho lililofichwa kwenye OBS lenye chanzo kimoja kwa kila kitendo. Kisha weka kitufe kwa kila “Show HymnFlow: …” katika OBS → Settings → Hotkeys.",
+      "setup": "Weka hotkeys",
+      "remove": "Ondoa",
+      "working": "Inaweka…",
+      "needConnection": "Unganisha na OBS kwanza.",
+      "failed": "Imeshindwa kuweka onyesho la hotkeys.",
+      "ready": "Tayari. Katika OBS: Settings → Hotkeys, weka kitufe kwa kila “Show HymnFlow: …”.",
+      "removed": "Imeondolewa."
     }
   },
   "tl": {
@@ -3367,6 +3733,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Hindi kayang i-unzip ng browser na ito ang mga file; i-unzip muna at i-drop ang loob na file",
       "tooLarge": "Masyadong malaki ang isang file sa loob ng .zip",
       "password": "May password ang .zip na ito"
+    },
+    "remote": {
+      "title": "HymnFlow Remote",
+      "status": {
+        "connected": "Nakakonekta",
+        "connecting": "Kumokonekta…",
+        "offline": "Hindi nakakonekta",
+        "auth": "Maling password"
+      },
+      "hint": "Ilagay ang address ng computer na may OBS at ang WebSocket password ng OBS (OBS → Tools → WebSocket Server Settings).",
+      "host": "Address ng computer",
+      "port": "Port",
+      "password": "WebSocket password ng OBS",
+      "remember": "Tandaan sa device na ito",
+      "connect": "Kumonekta",
+      "disconnect": "Idiskonekta",
+      "controls": "Mga kontrol",
+      "btn": {
+        "prevVerse": "◀ Talata",
+        "nextVerse": "Talata ▶",
+        "prevLine": "▲ Linya",
+        "nextLine": "Linya ▼",
+        "prevItem": "◀ Bahagi",
+        "nextItem": "Bahagi ▶",
+        "display": "Display",
+        "blank": "Blank",
+        "chorus": "Koro",
+        "restore": "Ibalik",
+        "clear": "Emergency Clear"
+      },
+      "on": "ON",
+      "off": "OFF",
+      "nothing": "Walang nasa screen",
+      "verse": "Talata {n} sa {total}",
+      "chorus": "Koro",
+      "next": "Susunod",
+      "serviceItem": "Bahagi {n} sa {total}",
+      "nextItem": "Susunod: {label}",
+      "error": {
+        "auth": "Maling password. Suriin ang WebSocket password ng OBS at subukang muli.",
+        "unreachable": "Hindi maabot ang OBS. Suriin ang address at port, kung tumatakbo ang OBS, at kung nasa parehong Wi-Fi ang telepono mo."
+      }
+    },
+    "stage": {
+      "waiting": "Naghihintay sa HymnFlow…",
+      "next": "Susunod na talata",
+      "settings": "Mga setting ng koneksyon",
+      "connection": "Koneksyon",
+      "close": "Isara",
+      "connectHint": "Pindutin ang ⚙ para kumonekta sa OBS."
+    },
+    "hotkeys": {
+      "title": "Global hotkeys, walang Python",
+      "hint": "Nagdaragdag ng nakatagong scene sa OBS na may isang source bawat aksyon. Pagkatapos, magtakda ng key sa bawat “Show HymnFlow: …” sa OBS → Settings → Hotkeys.",
+      "setup": "I-set up ang hotkeys",
+      "remove": "Alisin",
+      "working": "Sine-set up…",
+      "needConnection": "Kumonekta muna sa OBS.",
+      "failed": "Hindi na-set up ang scene ng hotkey.",
+      "ready": "Handa na. Sa OBS: Settings → Hotkeys, magtakda ng key sa bawat “Show HymnFlow: …”.",
+      "removed": "Naalis na."
     }
   },
   "yo": {
@@ -3848,6 +4275,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "Aṣàwákiri yìí kò lè ṣí fáìlì zip; ṣí i ná, lẹ́yìn náà sọ fáìlì inú rẹ̀",
       "tooLarge": "Fáìlì kan nínú .zip náà tóbi jù",
       "password": ".zip yìí ní ọ̀rọ̀ ìgbaniwọlé"
+    },
+    "remote": {
+      "title": "Ìṣàkóso HymnFlow láti ọ̀nà jíjìn",
+      "status": {
+        "connected": "A ti sopọ̀",
+        "connecting": "Ń sopọ̀…",
+        "offline": "Kò sopọ̀",
+        "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́"
+      },
+      "hint": "Tẹ àdírẹ́sì kọ̀ǹpútà tí ń ṣiṣẹ́ OBS àti ọ̀rọ̀ ìgbaniwọlé WebSocket OBS (OBS → Tools → WebSocket Server Settings).",
+      "host": "Àdírẹ́sì kọ̀ǹpútà",
+      "port": "Ibudo",
+      "password": "Ọ̀rọ̀ ìgbaniwọlé WebSocket OBS",
+      "remember": "Ranti lórí ẹ̀rọ yìí",
+      "connect": "Sopọ̀",
+      "disconnect": "Ya kúrò",
+      "controls": "Àwọn ìṣàkóso",
+      "btn": {
+        "prevVerse": "◀ Ẹsẹ",
+        "nextVerse": "Ẹsẹ ▶",
+        "prevLine": "▲ Ìlà",
+        "nextLine": "Ìlà ▼",
+        "prevItem": "◀ Ohun",
+        "nextItem": "Ohun ▶",
+        "display": "Ìfihàn",
+        "blank": "Òfo",
+        "chorus": "Ègbè",
+        "restore": "Dá padà",
+        "clear": "Pípa lẹ́sẹ̀kẹsẹ̀"
+      },
+      "on": "WÀ LÓRÍ",
+      "off": "WÀ NÍ PÍPA",
+      "nothing": "Kò sí nǹkan lórí ojú-ìbòjú",
+      "verse": "Ẹsẹ {n} nínú {total}",
+      "chorus": "Ègbè",
+      "next": "Èyí tó kàn",
+      "serviceItem": "Ohun {n} nínú {total}",
+      "nextItem": "Èyí tó kàn: {label}",
+      "error": {
+        "auth": "Ọ̀rọ̀ ìgbaniwọlé kò tọ́. Ṣàyẹ̀wò ọ̀rọ̀ ìgbaniwọlé WebSocket OBS kí o tún gbìyànjú.",
+        "unreachable": "Kò lè dé OBS. Ṣàyẹ̀wò àdírẹ́sì àti ibudo, pé OBS ń ṣiṣẹ́, àti pé fóònù rẹ wà lórí Wi-Fi kan náà."
+      }
+    },
+    "stage": {
+      "waiting": "Ń dúró de HymnFlow…",
+      "next": "Ẹsẹ tó kàn",
+      "settings": "Ètò ìsopọ̀",
+      "connection": "Ìsopọ̀",
+      "close": "Pa á",
+      "connectHint": "Tẹ ⚙ láti sopọ̀ mọ́ OBS."
+    },
+    "hotkeys": {
+      "title": "Àwọn bọtìnì àkànṣe gbogbogbò, láìsí Python",
+      "hint": "Ó ń fi ìran tí a fi pamọ́ kún OBS pẹ̀lú orísun kan fún ìṣe kọ̀ọ̀kan. Lẹ́yìn náà, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan nínú OBS → Settings → Hotkeys.",
+      "setup": "Ṣètò àwọn bọtìnì",
+      "remove": "Yọ kúrò",
+      "working": "Ń ṣètò…",
+      "needConnection": "Kọ́kọ́ sopọ̀ mọ́ OBS.",
+      "failed": "A kò lè ṣètò ìran àwọn bọtìnì náà.",
+      "ready": "Ó ti ṣetán. Nínú OBS: Settings → Hotkeys, fún “Show HymnFlow: …” kọ̀ọ̀kan ní bọtìnì kan.",
+      "removed": "A ti yọ ọ́ kúrò."
     }
   },
   "zh": {
@@ -4329,6 +4817,67 @@ window.HymnFlowTranslations = {
       "noUnzip": "此浏览器无法解压文件；请先解压，再拖入其中的文件",
       "tooLarge": ".zip 中有文件过大",
       "password": "此 .zip 受密码保护"
+    },
+    "remote": {
+      "title": "HymnFlow 遥控器",
+      "status": {
+        "connected": "已连接",
+        "connecting": "连接中…",
+        "offline": "未连接",
+        "auth": "密码错误"
+      },
+      "hint": "请输入运行 OBS 的电脑地址和 OBS WebSocket 密码（OBS → 工具 → WebSocket 服务器设置）。",
+      "host": "电脑地址",
+      "port": "端口",
+      "password": "OBS WebSocket 密码",
+      "remember": "在此设备上记住",
+      "connect": "连接",
+      "disconnect": "断开",
+      "controls": "控制",
+      "btn": {
+        "prevVerse": "◀ 上一节",
+        "nextVerse": "下一节 ▶",
+        "prevLine": "▲ 上一行",
+        "nextLine": "下一行 ▼",
+        "prevItem": "◀ 上一项",
+        "nextItem": "下一项 ▶",
+        "display": "显示",
+        "blank": "黑屏",
+        "chorus": "副歌",
+        "restore": "恢复",
+        "clear": "紧急清屏"
+      },
+      "on": "开",
+      "off": "关",
+      "nothing": "屏幕上没有内容",
+      "verse": "第 {n}/{total} 节",
+      "chorus": "副歌",
+      "next": "下一个",
+      "serviceItem": "第 {n}/{total} 项",
+      "nextItem": "下一项：{label}",
+      "error": {
+        "auth": "密码错误。请检查 OBS WebSocket 密码后重试。",
+        "unreachable": "无法连接 OBS。请检查地址和端口、OBS 是否正在运行，以及手机是否连接同一个 Wi-Fi。"
+      }
+    },
+    "stage": {
+      "waiting": "等待 HymnFlow…",
+      "next": "下一节",
+      "settings": "连接设置",
+      "connection": "连接",
+      "close": "关闭",
+      "connectHint": "点击 ⚙ 连接 OBS。"
+    },
+    "hotkeys": {
+      "title": "全局快捷键，无需 Python",
+      "hint": "在 OBS 中添加一个隐藏场景，每个操作对应一个来源。然后在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
+      "setup": "设置快捷键",
+      "remove": "移除",
+      "working": "设置中…",
+      "needConnection": "请先连接 OBS。",
+      "failed": "无法设置快捷键场景。",
+      "ready": "已就绪。在 OBS → 设置 → 热键 中为每个“Show HymnFlow: …”指定按键。",
+      "removed": "已移除。"
     }
   }
 };

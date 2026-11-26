@@ -261,3 +261,12 @@ If you find issues, report with:
 
 Test in this order for maximum efficiency.
 
+
+## Automated browser tests (`tests/e2e`)
+
+`npm test` also runs real-browser tests with no extra dependencies: a small harness (`tests/e2e/harness.js`) starts a static server, launches headless Chrome or Edge and drives it over the DevTools protocol.
+
+- `dock.e2e.test.js` — loading, display and usage log, adding a hymn, drop-anywhere routing, services, backup round trip (including a tampered file), CSV export, language detection and the Bible guide.
+- `remote.e2e.test.js` — the dock, a phone remote (Spanish) and the stage view in three separate browsers talking to `mock-obs.js`, a mock OBS WebSocket server with password authentication. It also covers hotkeys without Python and the old script-style broadcast.
+- Without a browser the tests skip (exit 0). CI sets `HYMNFLOW_REQUIRE_BROWSER=1`, so a missing browser fails there instead of skipping silently.
+- The mock OBS lets these tests run without touching a live OBS session.
