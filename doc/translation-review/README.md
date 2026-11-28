@@ -8,7 +8,7 @@ The Swahili, Tagalog and Yoruba text has not been reviewed by a native speaker. 
 | Tagalog | [tl.csv](tl.csv) |
 | Yoruba | [yo.csv](yo.csv) |
 
-Each has 440 strings. The 71 added since 2.11.1 come first, so start there if time is short.
+Each has 458 strings. The 89 added since 2.11.1 come first, so start there if time is short.
 
 ## For the reviewer
 

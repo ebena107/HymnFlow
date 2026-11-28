@@ -16,6 +16,7 @@
 
   <section id="connectPanel" class="panel">
     <p class="hint" data-i18n="remote.hint">Enter the address of the computer running OBS and the OBS WebSocket password (OBS → Tools → WebSocket Server Settings).</p>
+    <button id="btnScan" class="btn scan" type="button" data-i18n="remote.scan" hidden>Scan OBS QR code</button>
     <label class="field">
       <span data-i18n="remote.host">Computer address</span>
       <input id="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20">
@@ -34,9 +35,11 @@
     </label>
     <p id="connectError" class="error" role="alert" hidden></p>
     <button id="btnConnect" class="btn primary" type="button" data-i18n="remote.connect">Connect</button>
+    <button id="btnDemo" class="link" type="button" data-i18n="remote.demo" hidden>Try the demo (no OBS needed)</button>
   </section>
 
   <main id="controlPanel" hidden>
+    <p id="demoNote" class="drawer-note" data-i18n="remote.demoNote" hidden>Demo: sample content only. Nothing is sent to OBS.</p>
     <section class="now" aria-live="polite">
       <div id="nowTitle" class="now-title"></div>
       <div id="nowMeta" class="now-meta"></div>
@@ -61,9 +64,31 @@
       <button class="btn danger" type="button" data-action="clear" data-i18n="remote.btn.clear">Emergency Clear</button>
     </section>
 
-    <details id="servicePanel" class="drawer" hidden>
-      <summary data-i18n="remote.serviceList">Service items</summary>
-      <ol id="serviceList" class="items"></ol>
+    <details id="songPanel" class="drawer">
+      <summary data-i18n="remote.songs">Songs</summary>
+      <form id="songForm" autocomplete="off">
+        <label class="field">
+          <span data-i18n="remote.songSearch">Search by title, number or author</span>
+          <input id="songQuery" type="search" maxlength="100" spellcheck="false" enterkeyhint="search">
+        </label>
+      </form>
+      <p class="drawer-note" data-i18n="remote.songHint">Tap a song to load it. If Display is on, it goes on screen at once.</p>
+      <p id="songError" class="error" role="alert" hidden></p>
+      <p id="songStatus" class="drawer-note" role="status" hidden></p>
+      <ul id="songList" class="items"></ul>
+    </details>
+
+    <details id="servicePanel" class="drawer">
+      <summary data-i18n="remote.service">Service</summary>
+      <section id="serviceItems" hidden>
+        <h2 class="drawer-title" data-i18n="remote.serviceList">Service items</h2>
+        <ol id="serviceList" class="items"></ol>
+      </section>
+      <h2 class="drawer-title" data-i18n="remote.savedServices">Saved services</h2>
+      <p class="drawer-note" data-i18n="remote.serviceHint">Tap a service to load it. Nothing on screen changes until you tap one of its items.</p>
+      <p id="serviceError" class="error" role="alert" hidden></p>
+      <p id="serviceStatus" class="drawer-note" role="status" hidden></p>
+      <ul id="savedServices" class="items"></ul>
     </details>
 
     <details id="biblePanel" class="drawer">
@@ -84,8 +109,8 @@
         <p id="bibleResultText" class="bible-text"></p>
       </div>
       <div id="biblePages" class="grid pages" hidden>
-        <button class="btn" type="button" data-action="scripture_prev" data-i18n="remote.prevPage">◀ Page</button>
-        <button class="btn" type="button" data-action="scripture_next" data-i18n="remote.nextPage">Page ▶</button>
+        <button id="btnBiblePrev" class="btn" type="button">◀ Verse</button>
+        <button id="btnBibleNext" class="btn primary" type="button">Verse ▶</button>
         <div id="biblePageInfo" class="page-info wide"></div>
       </div>
     </details>
@@ -96,6 +121,7 @@
   <script src="../i18n/translations.js"></script>
   <script src="../i18n/i18n.js"></script>
   <script src="hfws.js"></script>
+  <script src="demo.js"></script>
   <script src="remote.js"></script>
 </body>
 </html>

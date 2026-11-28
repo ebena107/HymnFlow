@@ -74,7 +74,7 @@ are **data from outside the app** — only import files you trust.
 ## Known limitations
 
 - No access control: anyone who can use the dock can change hymns and settings.
-- The optional phone remote and stage view (`scripts/start-remote`) control OBS through its WebSocket server. Anyone on the same network with the OBS WebSocket password can use them, so always set a password and use a trusted network. Through the dock, the remote can also read any passage from the active Bible, see the item names in the loaded service and put either on screen. The dock checks every value it receives. The QR code printed by the server holds only the page address, never the password. The helper server only serves the `remote`, `stage` and `i18n` folders and nothing else, and the pages have a strict content-security policy.
+- The optional phone remote and stage view (`scripts/start-remote`) control OBS through its WebSocket server. Anyone on the same network with the OBS WebSocket password can use them, so always set a password and use a trusted network. Through the dock, the remote can also search your song titles and authors and load any song, read any passage from the active Bible, see the item names in the loaded service and put either on screen. The dock checks every value it receives. The QR code printed by the server holds only the page address, never the password. The helper server only serves the `remote`, `stage` and `i18n` folders and nothing else, and the pages have a strict content-security policy.
 - `localStorage` is limited (about 5–10 MB); very large hymn libraries may not
   fit. Back up regularly (Style → Data & Backup).
 - CI runs unit, static and real-browser tests; there is no dependency or code scanning (there are no dependencies).

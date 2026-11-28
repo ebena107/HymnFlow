@@ -133,7 +133,9 @@
         "editDivider": "Editar divisor",
         "editScripture": "Editar Escritura"
       }
-    }
+    },
+    "templateButton": "Plantilla",
+    "templateTitle": "Descargar una plantilla de servicio en blanco (.txt)"
   },
   "textSlide": {
     "title": "Diapositiva de Texto",
@@ -527,7 +529,23 @@
     "noReply": "El panel no responde. Comprueba que está abierto, conectado y actualizado.",
     "prevPage": "◀ Página",
     "nextPage": "Página ▶",
-    "page": "Página {page} de {pages}"
+    "page": "Página {page} de {pages}",
+    "songs": "Canciones",
+    "songSearch": "Buscar por título, número o autor",
+    "songHint": "Toca una canción para cargarla. Si la pantalla está activada, aparece enseguida.",
+    "noSongs": "No se encontraron canciones",
+    "moreSongs": "Se muestran {shown} de {total}. Escribe más para acotar.",
+    "scan": "Escanear código QR de OBS",
+    "scanInvalid": "Ese no es un código de conexión de OBS. En OBS, abre Herramientas → Ajustes del servidor WebSocket → Mostrar información de conexión.",
+    "scanFailed": "No se pudo abrir el escáner. Escribe la dirección y la contraseña.",
+    "service": "Servicio",
+    "savedServices": "Servicios guardados",
+    "serviceHint": "Toca un servicio para cargarlo. La pantalla no cambia hasta que toques uno de sus elementos.",
+    "noServices": "No hay servicios guardados en el panel",
+    "itemCount": "Elementos: {count}",
+    "demo": "Probar la demostración (sin OBS)",
+    "demoStatus": "Demo",
+    "demoNote": "Demostración: solo contenido de muestra. No se envía nada a OBS."
   },
   "stage": {
     "waiting": "Esperando a HymnFlow…",

@@ -128,8 +128,9 @@ Press a bound key while another OBS window has focus; the dock reacts. The dock 
 Two extra pages let people control or follow the service from a phone or a monitor. They are optional and use the same OBS WebSocket server as the hotkeys.
 
 1. Connect the dock to OBS (see above) so it can report what is on screen.
-2. On the computer running OBS, double-click `scripts\start-remote.bat` (it needs nothing installed on Windows). A window prints addresses such as `http://192.168.1.20:8765/remote/`, plus a **QR code**: point the phone camera at it to open the remote. (If the computer has several network adapters, the code uses the first one that has a router; if it does not open, type one of the other addresses. The code holds only the address, never the password.) If Windows asks, allow it on **private networks**.
-3. On the phone (same Wi-Fi) open the **remote** address, type the OBS WebSocket password once, and tick *Remember*. Buttons: previous/next verse, previous/next line, previous/next service item, display on/off, blank, chorus, restore, emergency clear. Two sections open below the buttons:
+2. On the computer running OBS, double-click `scripts\start-remote.bat` (it needs nothing installed on Windows). A window prints addresses such as `http://192.168.1.20:8765/remote/`, plus a **QR code**: point the phone camera at it to open the remote. (If the computer has several network adapters, the code uses the first one that has a router; if it does not open, type one of the other addresses. The code holds only the address, never the password.) If Windows asks, allow it on **private networks**. **Windows does not always ask:** if the phone cannot load the page, add the rule in [Troubleshooting → Let the phone through Windows Firewall](TROUBLESHOOTING.md#let-the-phone-through-windows-firewall).
+3. On the phone (same Wi-Fi) open the **remote** address, type the OBS WebSocket password once, and tick *Remember*. Buttons: previous/next verse, previous/next line, previous/next service item, display on/off, blank, chorus, restore, emergency clear. These sections open below the buttons:
+   - **Songs:** search your library by title, number, author or hymnbook, then tap a song to load it. No service is needed. If **Display** is on, the song goes on screen at once, as it does when you click it in the dock.
    - **Service items:** the loaded service as a list; tap an item to jump straight to it.
    - **Bible:** type a reference and press **Look up** to read it on the phone only. **Show on screen** puts it live, and **◀ Page / Page ▶** step through a long passage. The Bible is the one active in the dock.
 4. On a monitor or tablet open the **stage** address (press `F` for full screen). It shows the current verse in large text with the lines on screen highlighted, the next verse and the clock. Add `?host=192.168.1.20` to the address to pre-fill the OBS address.
@@ -274,6 +275,8 @@ Title,Author,Verse Number,Verse Text,Chorus,Source Abbr,Source,Hymn Number
 5. The service banner at the top shows the current item and "Next:" preview
 6. Press `]` or the banner `⟶` button to advance to the next item
 7. At the last verse of a hymn, `→` auto-advances to the next service item
+
+**Prefer to type the order of service?** **Service tab → Services → Template** downloads `hymnflow-service-template.txt`. The file explains itself: change the name, add your items, save, then **Import** it (or drop it on the dock). Item words such as `Hymn:` and `Scripture:` stay in English. A hymn number picks the first hymn with that number in any hymnbook, so check the hymns after importing. To start from a past service instead, use its **⋯ → Export .txt**.
 
 ---
 

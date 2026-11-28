@@ -48,7 +48,8 @@ if ($ips.Count -and (Test-Path $qr)) {
 }
 Write-Host ''
 Write-Host 'Then enter the OBS WebSocket password (OBS > Tools > WebSocket Server Settings).'
-Write-Host 'If the phone cannot connect, allow this window through the Windows firewall when asked.'
+Write-Host "Phone cannot load the page? Windows Firewall may be blocking ports $Port and 4455, even if it never asked."
+Write-Host 'See TROUBLESHOOTING.md > "Let the phone through Windows Firewall".'
 Write-Host 'Close this window to stop.'
 
 function Send-Reply($stream, [int]$code, [string]$status, [string]$type, [byte[]]$body) {

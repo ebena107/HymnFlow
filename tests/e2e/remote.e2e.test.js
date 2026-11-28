@@ -158,15 +158,64 @@ H.requireBrowserOrSkip();
     await dock.waitFor(slideIs("(s.reference || '').startsWith('John 3')"));
     await phone.waitFor("!document.getElementById('biblePages').hidden");
     const first = (await overlaySlide()).lines.join(' ');
-    await tap(phone, '[data-action="scripture_next"]');
+    await tap(phone, '#btnBibleNext');
     await phone.waitFor("/ 2 /.test(document.getElementById('biblePageInfo').textContent)");
     assert.notEqual((await overlaySlide()).lines.join(' '), first);
 
     // once blanked, a stray page tap must not bring the passage back
     await tap(phone, '[data-action="blank"]');
     await phone.waitFor("document.getElementById('biblePages').hidden");
-    await tap(phone, '[data-action="scripture_next"]');
+    await tap(phone, '#btnBibleNext');
+    obs.broadcast({ source: 'hymnflow', action: 'scripture_verse', step: 1 });
     await dock.sleep(500);
+    assert.equal((await overlaySlide()).type, 'hide');
+  });
+
+  suite.test('Bible: "Verse" steps through the passage and on to the neighbouring verses, across books', async () => {
+    const shown = (ref, start) => dock.waitFor(slideIs(`s.reference === ${JSON.stringify(ref)} && (s.lines || []).join(' ').startsWith(${JSON.stringify(start)})`));
+    const hymnCommand = () => dock.eval("localStorage.getItem('hymnflow-lowerthird-command')");
+    await typeRef('John 3:1-2');
+    await tap(phone, '#btnLookup');
+    await phone.waitFor("!document.getElementById('btnShowVerse').disabled");
+    await tap(phone, '#btnShowVerse');
+    await shown('John 3:1-2', '1 One');
+    await phone.waitFor("!document.getElementById('biblePages').hidden");
+    const hymnBefore = await hymnCommand();
+
+    // through the passage first, then past its end to the following verse
+    await tap(phone, '#btnBibleNext');
+    await shown('John 3:1-2', '2 Two');
+    await tap(phone, '#btnBibleNext');
+    await shown('John 3:3', 'Three');
+    await phone.waitFor("document.getElementById('nowTitle').textContent === 'John 3:3'");
+
+    // the end of this Bible: nothing changes
+    const last = (await overlaySlide()).timestamp;
+    await tap(phone, '#btnBibleNext');
+    await dock.sleep(500);
+    assert.equal((await overlaySlide()).timestamp, last);
+
+    // while scripture is on screen the big Verse buttons step it too, and the hymn stays away
+    await tap(phone, '[data-action="prev_verse"]');
+    await shown('John 3:2', 'Two');
+    await tap(phone, '#btnBiblePrev');
+    await shown('John 3:1', 'One');
+    await tap(phone, '#btnBiblePrev');          // back over two empty chapters into the book before
+    await shown('Genesis 1:1', 'In the beginning.');
+    await tap(phone, '[data-action="next_verse"]');
+    await shown('John 3:1', 'One');
+    assert.equal(await hymnCommand(), hymnBefore, 'the hymn was never sent over the scripture');
+
+    for (const step of [0, 2, '1', null]) obs.broadcast({ source: 'hymnflow', action: 'scripture_verse', step });
+    await dock.sleep(500);
+    assert.equal((await overlaySlide()).reference, 'John 3:1');
+
+    // with the scripture blanked, the big buttons belong to the hymn again
+    await tap(phone, '[data-action="blank"]');
+    await phone.waitFor("document.getElementById('biblePages').hidden");
+    const verse = await dock.eval("document.getElementById('verseInfo').textContent");
+    await tap(phone, '[data-action="prev_verse"]');
+    await dock.waitFor(`document.getElementById('verseInfo').textContent !== ${JSON.stringify(verse)}`);
     assert.equal((await overlaySlide()).type, 'hide');
   });
 
@@ -220,6 +269,92 @@ H.requireBrowserOrSkip();
     assert.notEqual((await overlaySlide()).type, 'textslide', 'stale or malformed requests change nothing');
     await phone.eval("document.querySelectorAll('#serviceList .item')[1].click()");
     await dock.waitFor(slideIs("(s.lines || []).join() === 'Welcome'"));
+  });
+
+  suite.test('saved services: the phone lists them and loads one without changing the screen', async () => {
+    await dock.eval(`(() => {
+      const services = JSON.parse(localStorage.getItem('hymnflow-services'));
+      services.push({ id: 'svc-2', name: 'Midweek <img src=x>', items: [{ type: 'announce', label: 'Prayer', text: 'Pray' }] });
+      localStorage.setItem('hymnflow-services', JSON.stringify(services));
+    })()`);
+    await dock.goto(dockUrl);
+    await dock.waitFor("document.getElementById('hotkeyChip').classList.contains('on')");
+    await phone.eval("(() => { const d = document.getElementById('servicePanel'); d.open = false; })()");
+    await dock.sleep(200);
+    await phone.eval("document.getElementById('servicePanel').open = true");
+    await phone.waitFor("document.querySelectorAll('#savedServices .item').length === 2");
+    assert.equal(await phone.eval("document.querySelectorAll('#savedServices img').length"), 0, 'names are text, not markup');
+    assert.match(await phone.eval("document.querySelector('#savedServices .item small').textContent"), /4/);
+
+    const screen = () => dock.eval("localStorage.getItem('hymnflow-lowerthird-command') + localStorage.getItem('hymnflow-textslide-command')");
+    const before = await screen();
+    await phone.eval("document.querySelectorAll('#savedServices .item')[1].click()");
+    await phone.waitFor("document.querySelectorAll('#serviceList .item').length === 1 && /Prayer/.test(document.getElementById('serviceList').textContent)");
+    await phone.waitFor("document.querySelectorAll('#savedServices .item')[1].getAttribute('aria-current') === 'true'");
+    assert.equal(await screen(), before, 'loading a service shows nothing');
+
+    // loading the loaded service again keeps the place in it
+    await phone.eval("document.querySelector('#serviceList .item').click()");
+    await phone.waitFor("document.querySelector('#serviceList .item').getAttribute('aria-current') === 'true'");
+    await phone.eval("document.querySelectorAll('#savedServices .item')[1].click()");
+    obs.broadcast({ source: 'hymnflow', action: 'service_select', id: 'no-such-service' });
+    obs.broadcast({ source: 'hymnflow', action: 'service_select', id: { toString: 'x' } });
+    await dock.sleep(500);
+    assert.equal(await phone.eval("document.querySelector('#serviceList .item').getAttribute('aria-current')"), 'true');
+  });
+
+  suite.test('songs: the phone searches the library and loads the song tapped, with no service needed', async () => {
+    // 25 extra songs, one with markup in its title, and no service loaded after the reload
+    await dock.eval(`(() => {
+      const hymns = JSON.parse(localStorage.getItem('hymnflow-hymns'));
+      for (let i = 1; i <= 25; i++) hymns.push({ id: 'extra_' + i, title: i === 12 ? 'Zion <img src=x> Song' : 'Zion Song ' + i, author: 'Tester', verses: ['Line ' + i], metadata: { number: i, sourceAbbr: 'TS' } });
+      localStorage.setItem('hymnflow-hymns', JSON.stringify(hymns));
+    })()`);
+    await dock.goto(dockUrl);
+    await dock.waitFor("document.getElementById('hotkeyChip').classList.contains('on')");
+    await dock.waitFor("document.querySelectorAll('#hymnList .list-item').length >= 28");
+    const search = (q) => phone.eval(`(() => { document.getElementById('songPanel').open = true; const i = document.getElementById('songQuery'); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event('input')); })()`);
+    const titles = () => phone.eval("[...document.querySelectorAll('#songList .item')].map(b => b.firstChild.textContent)");
+
+    // start with a dark screen: while something is live, the remote rightly keeps showing that instead
+    await tap(phone, '[data-action="blank"]');
+    await phone.waitFor("!document.getElementById('btnDisplay').classList.contains('on')");
+
+    await search('zion');
+    await phone.waitFor("document.querySelectorAll('#songList .item').length === 20");
+    assert.match(await phone.eval("document.getElementById('songStatus').textContent"), /20.*25|25.*20/);
+    assert.equal(await phone.eval("document.querySelectorAll('#songList img').length"), 0, 'titles are text, not markup');
+    assert.equal(await dock.eval("document.getElementById('search').value"), '', "the operator's search box is left alone");
+
+    await search('12');
+    await phone.waitFor("(document.querySelector('#songList .item')?.firstChild.textContent || '').startsWith('TS 12 ')");
+    await search('TS 7');
+    await phone.waitFor("(document.querySelector('#songList .item')?.firstChild.textContent || '').startsWith('TS 7 ')");
+    assert.deepEqual(await titles(), ['TS 7 · Zion Song 7']);
+    await tap(phone, '#songList .item');
+    await phone.waitFor("document.getElementById('nowTitle').textContent === 'Zion Song 7'");
+    await phone.waitFor("document.querySelector('#songList .item').getAttribute('aria-current') === 'true'");
+    assert.match(await dock.eval("document.getElementById('currentTitle').textContent"), /Zion Song 7/);
+
+    // with Display on, tapping a song puts it on screen
+    if (!(await phone.eval("document.getElementById('btnDisplay').classList.contains('on')"))) {
+      await tap(phone, '[data-action="toggle_display"]');
+      await phone.waitFor("document.getElementById('btnDisplay').classList.contains('on')");
+    }
+    await search('amazing');
+    await phone.waitFor("(document.querySelector('#songList .item')?.firstChild.textContent || '').includes('Amazing Grace')");
+    await tap(phone, '#songList .item');
+    await dock.waitFor("JSON.parse(localStorage.getItem('hymnflow-lowerthird-command')).title === 'Amazing Grace'");
+
+    obs.broadcast({ source: 'hymnflow', action: 'hymn_select', id: 'no-such-song' });
+    obs.broadcast({ source: 'hymnflow', action: 'hymn_select', id: { toString: 'x' } });
+    await dock.sleep(500);
+    assert.match(await dock.eval("document.getElementById('currentTitle').textContent"), /Amazing Grace/);
+
+    await search('qqqqzz');
+    await phone.waitFor("!document.getElementById('songStatus').hidden && document.querySelectorAll('#songList .item').length === 0");
+    await search('');
+    await phone.waitFor("document.getElementById('songStatus').hidden");
   });
 
   suite.test("stage: the operator's message and timers appear, survive a dock reload, and never reach the overlay", async () => {

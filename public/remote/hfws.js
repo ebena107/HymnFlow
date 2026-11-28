@@ -14,7 +14,10 @@
 
   const ACTIONS = ['next_verse', 'prev_verse', 'next_line', 'prev_line', 'next_item', 'prev_item',
     'toggle_display', 'blank', 'clear', 'jump_chorus', 'restore', 'sync',
-    // these carry data: goto_item {index, label}, scripture_lookup / scripture_show {ref, requestId}
+    // these carry data: goto_item {index, label}, scripture_lookup / scripture_show {ref, requestId},
+    // hymn_search {query, requestId}, hymn_select {id}, service_list {requestId}, service_select {id},
+    // scripture_verse {step: 1 | -1}
+    'hymn_search', 'hymn_select', 'service_list', 'service_select', 'scripture_verse',
     'goto_item', 'scripture_lookup', 'scripture_show', 'scripture_next', 'scripture_prev'];
 
   // ── SHA-256 (FIPS 180-4) ────────────────────────────────────────────────
@@ -75,6 +78,17 @@
       try { return b64(new Uint8Array(await root.crypto.subtle.digest('SHA-256', bytes))); } catch (e) { /* fall back */ }
     }
     return b64(sha256(bytes));
+  }
+
+  // ── OBS's "Show Connect Info" QR code ───────────────────────────────────
+  // obsws://<address>:<port>/<password>, without "/<password>" when authentication is off.
+  // The password is not escaped, so it is everything after the first "/" that follows the port.
+  function parseConnectUri(text) {
+    const m = /^obsws:\/\/(\[[0-9a-fA-F:.]+\]|[^\s:/?#@[\]]+):(\d{1,5})(?:\/([\s\S]*))?$/.exec(String(text || '').trim());
+    if (!m) return null;
+    const port = Number(m[2]);
+    if (port < 1 || port > 65535) return null;
+    return { host: m[1], port, password: m[3] || '' };
   }
 
   // ── obs-websocket v5 client ─────────────────────────────────────────────
@@ -156,7 +170,7 @@
     return client;
   }
 
-  const api = { ACTIONS, sha256, sha256b64, createClient };
+  const api = { ACTIONS, sha256, sha256b64, createClient, parseConnectUri };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.HymnFlowWs = api;
 })(typeof window !== 'undefined' ? window : globalThis);

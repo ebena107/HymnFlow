@@ -41,8 +41,36 @@ To test outside OBS, open the dock and the overlay in two tabs of Chrome or Edge
 - Phone and computer must be on the same Wi-Fi. Guest or "client isolation" networks block this.
 - Open the address with `http://`, not `https://`.
 - "Wrong password": it is the OBS WebSocket password (Tools → WebSocket Server Settings), not a HymnFlow one.
-- "Can't reach OBS": check the address and port 4455 (the pages ask OBS directly, so the computer's firewall must allow OBS on private networks).
+- "Can't reach OBS": check the address and port 4455. The pages talk to OBS directly, so the computer's firewall must [let that port through](#let-the-phone-through-windows-firewall).
 - The phone shows *Connected* but no verse: select a hymn in the dock; the dock tells the phone what is on screen.
+
+### Let the phone through Windows Firewall
+
+Typical sign: the address works in a browser on the computer, but the phone cannot load it. The phone needs two ports: **8765** (the pages from `start-remote`) and **4455** (OBS). Windows may block them **without asking**, for example when firewall notifications are turned off or the question was dismissed earlier.
+
+1. **Set an OBS WebSocket password first** (*Tools → WebSocket Server Settings* → enable authentication), and enter it in the dock under *Style → OBS Connection*. Once port 4455 is open, anyone on the network who can reach it can try to control OBS.
+2. Check that Windows treats your network as **Private** (*Settings → Network & internet*, then your connection). Only choose Private for a network you trust.
+3. Right-click Start, open **Terminal (Admin)** or **PowerShell (Admin)**, and run:
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "HymnFlow remote" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8765,4455 -Profile Private -RemoteAddress LocalSubnet
+   ```
+
+   It allows only those two ports (for any program using them), only on Private networks, and only from devices on the same local subnet. Run it once; running it again adds a duplicate, which is harmless. If you start the server on another port with `-Port`, use that number instead of 8765.
+4. Reload the page on the phone.
+
+To remove the rule (this removes any duplicates too):
+
+```powershell
+Remove-NetFirewallRule -DisplayName "HymnFlow remote"
+```
+
+**Still blocked?**
+
+- A **block** rule wins over an allow rule, and answering *Cancel* to a Windows firewall question can create one. In *Windows Defender Firewall with Advanced Security → Inbound Rules*, look for blocked entries for **Windows PowerShell** or **OBS Studio** and disable them if you did not create them on purpose.
+- Other security software may have its own firewall.
+- Guest Wi-Fi and "client isolation" stop devices from reaching each other; no rule on the computer can change that.
+- If the computer uses a **phone's hotspot**, that same phone can be the remote. Use the address `start-remote` prints for that connection.
 
 ## Importing files
 

@@ -130,6 +130,8 @@
   let activeSourceFilter = 'all';
   let currentSearchQuery = '';
   let qsChunks = [];
+  let qsPos = null;     // Bible position of the passage that was shown, for stepping verse by verse
+  let qsFound = null;   // { reference, position } from the last look-up
   let qsChunkIdx = 0;
   let cachedSettingsJson = null;
   let settingsCacheValid = false;
@@ -308,42 +310,38 @@
     }));
   }
 
+  // Hymns matching a search, in library order. Used by the library list and the phone remote.
+  function matchHymns(query) {
+    if (!query.trim()) return hymns; // No filter
+    const q = query.toLowerCase();
+    return hymns.filter((h, idx) => {
+      if (idx >= searchIndex.length) return false;
+
+      const idxEntry = searchIndex[idx];
+
+      // Build combined reference for search (e.g., "ch 123")
+      const combinedRef = idxEntry.sourceAbbrLower && idxEntry.number
+        ? `${idxEntry.sourceAbbrLower} ${idxEntry.number}`
+        : '';
+
+      // Search in pre-computed lowercase fields. Single-character queries
+      // match hymn numbers exactly (typing "5" finds hymn 5, not 15/50/...).
+      const numStr = idxEntry.number.toString();
+      return (
+        idxEntry.titleLower.includes(q) ||
+        idxEntry.authorLower.includes(q) ||
+        (q.length > 1 ? numStr.includes(q) : numStr === q) ||
+        idxEntry.sourceAbbrLower.includes(q) ||
+        idxEntry.sourceLower.includes(q) ||
+        combinedRef.includes(q)
+      );
+    });
+  }
+
   function performSearch(query, debounceMs = 150) {
     return new Promise((resolve) => {
       clearTimeout(searchTimeout);
-
-      searchTimeout = setTimeout(() => {
-        if (!query.trim()) {
-          resolve(hymns); // No filter
-          return;
-        }
-
-        const q = query.toLowerCase();
-        const results = hymns.filter((h, idx) => {
-          if (idx >= searchIndex.length) return false;
-
-          const idxEntry = searchIndex[idx];
-
-          // Build combined reference for search (e.g., "ch 123")
-          const combinedRef = idxEntry.sourceAbbrLower && idxEntry.number
-            ? `${idxEntry.sourceAbbrLower} ${idxEntry.number}`
-            : '';
-
-          // Search in pre-computed lowercase fields. Single-character queries
-          // match hymn numbers exactly (typing "5" finds hymn 5, not 15/50/...).
-          const numStr = idxEntry.number.toString();
-          return (
-            idxEntry.titleLower.includes(q) ||
-            idxEntry.authorLower.includes(q) ||
-            (q.length > 1 ? numStr.includes(q) : numStr === q) ||
-            idxEntry.sourceAbbrLower.includes(q) ||
-            idxEntry.sourceLower.includes(q) ||
-            combinedRef.includes(q)
-          );
-        });
-
-        resolve(results);
-      }, debounceMs);
+      searchTimeout = setTimeout(() => resolve(matchHymns(query)), debounceMs);
     });
   }
 
@@ -576,7 +574,7 @@
       offset: currentLineOffset,
       displaying: isDisplaying,
       serviceIdx: currentServiceItemIndex,
-      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, ref: refEl ? refEl.value.trim() : '' } : null
+      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, pos: qsPos, ref: refEl ? refEl.value.trim() : '' } : null
     };
     updateRestoreButton();
   }
@@ -609,6 +607,7 @@
     if (snap.qs) {
       qsChunks = snap.qs.chunks;
       qsChunkIdx = snap.qs.idx;
+      qsPos = snap.qs.pos;
       sendScriptureToOverlay(snap.qs.ref, qsChunks[qsChunkIdx]);
       previewScripture(snap.qs.ref, qsChunks[qsChunkIdx]);
       updateQsControls();
@@ -982,6 +981,7 @@
     if (currentHymn) {
       const nextText = (!isShowingChorus && currentVerse + 1 < currentHymn.verses.length) ? currentHymn.verses[currentVerse + 1] : '';
       hymn = {
+        id: currentHymn.id,
         title: currentHymn.title || '',
         author: currentHymn.author || '',
         verse: currentVerse + 1,
@@ -1000,6 +1000,7 @@
       const items = currentService.items;
       const idx = currentServiceItemIndex;
       service = {
+        id: currentService.id,
         name: currentService.name || '',
         items: items.map((it) => ({ type: it.type, label: itemDisplayLabel(it) })),
         index: idx,
@@ -1008,8 +1009,9 @@
         next: idx + 1 < items.length ? itemDisplayLabel(items[idx + 1]) : '',
       };
     }
-    // Position within a multi-page scripture passage, so the remote can offer page buttons
-    const scripture = live && live.kind === 'scripture' && qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length } : null;
+    // Position within the scripture on screen, so the remote can offer page and verse buttons.
+    // `verses` tells the remote this dock can step on to the neighbouring verse.
+    const scripture = live && live.kind === 'scripture' && qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length, verses: !!qsPos } : null;
     // `now` is this computer's clock: the stage device uses it to correct for its own
     const { note, timer } = getStageExtras();
     const stage = { note, timer };
@@ -1036,6 +1038,53 @@
     // The label must still match: the operator may have changed the service since the phone drew its list.
     if (!item || itemDisplayLabel(item) !== data.label) { broadcastState(); return; }
     activateServiceItem(index);
+  }
+
+  const REMOTE_SONG_LIMIT = 20;
+
+  // The phone has no copy of the library: it asks, and gets back a short list.
+  function remoteSongSearch(data) {
+    const query = typeof data.query === 'string' ? data.query.trim().slice(0, 100) : '';
+    if (!query) return;
+    const matches = matchHymns(query);
+    // an exact hymn number comes first, so "12" does not hide hymn 12 behind 112 and 120
+    const exact = (h) => String(h.metadata?.number || '') === query;
+    const ordered = [...matches.filter(exact), ...matches.filter((h) => !exact(h))];
+    broadcastEvent({
+      source: 'hymnflow-reply', type: 'songs', requestId: String(data.requestId || '').slice(0, 40), total: ordered.length,
+      songs: ordered.slice(0, REMOTE_SONG_LIMIT).map((h) => ({
+        id: h.id,
+        ref: [h.metadata?.sourceAbbr, h.metadata?.number].filter(Boolean).join(' '),
+        title: String(h.title ?? ''),
+        author: String(h.author || ''),
+      })),
+    });
+  }
+
+  // Same as clicking the song in the dock: with Display on, it goes straight on screen.
+  function remoteSelectSong(data) {
+    if (typeof data.id !== 'string' || !hymns.some((h) => h.id === data.id)) { broadcastState(); return; }
+    selectHymn(data.id);
+    scheduleBroadcast();
+  }
+
+  const REMOTE_SERVICE_LIMIT = 100;
+
+  // The saved services, so the phone can load one without anyone going to the computer.
+  function remoteServiceList(data) {
+    broadcastEvent({
+      source: 'hymnflow-reply', type: 'services', requestId: String(data.requestId || '').slice(0, 40), total: services.length,
+      services: services.slice(0, REMOTE_SERVICE_LIMIT).map((s) => ({ id: s.id, name: String(s.name || ''), count: s.items.length })),
+    });
+  }
+
+  // Same as loading it in the dock: nothing changes on screen until an item is chosen.
+  function remoteSelectService(data) {
+    const known = typeof data.id === 'string' && services.some((s) => s.id === data.id);
+    // loading the service that is already loaded would lose the place in it
+    if (!known || (currentService && currentService.id === data.id)) { broadcastState(); return; }
+    selectService(data.id);
+    scheduleBroadcast();
   }
 
   const REMOTE_TEXT_LIMIT = 4000;
@@ -1069,8 +1118,33 @@
     if (step > 0) qsNext(); else qsPrev();
   }
 
+  // One step forward or back in the scripture on screen: through the pages of the passage,
+  // then on to the neighbouring verse of the Bible. Like paging, only while it is on screen.
+  function remoteScriptureVerse(data) {
+    const step = data.step;
+    if ((step !== 1 && step !== -1) || !buildState().scripture) { broadcastState(); return; }
+    if (step > 0 && qsChunkIdx < qsChunks.length - 1) { qsNext(); return; }
+    if (step < 0 && qsChunkIdx > 0) { qsPrev(); return; }
+    const next = window.HymnFlowBibleLookup?.adjacent(qsPos, step);
+    const refInput = document.getElementById('qsRef');
+    const textArea = document.getElementById('qsText');
+    if (!next || !refInput || !textArea) { broadcastState(); return; }
+    const { reference } = splitReferenceTranslation(next.reference);
+    refInput.value = reference;
+    textArea.value = next.text;
+    qsFound = { reference, position: next.position };
+    displayQuickScripture();
+    // going back into a long verse starts at its end, so the next tap back reads on naturally
+    if (step < 0) while (qsChunkIdx < qsChunks.length - 1) qsNext();
+  }
+
   function dispatchHotkeyAction(action, data = {}) {
     switch (action) {
+      case 'service_list':     remoteServiceList(data);       break;
+      case 'service_select':   remoteSelectService(data);     break;
+      case 'scripture_verse':  remoteScriptureVerse(data);    break;
+      case 'hymn_search':      remoteSongSearch(data);        break;
+      case 'hymn_select':      remoteSelectSong(data);        break;
       case 'goto_item':        remoteGotoItem(data);          break;
       case 'scripture_lookup': remoteScripture(data, false);  break;
       case 'scripture_show':   remoteScripture(data, true);   break;
@@ -1863,7 +1937,9 @@
     if (result.found) {
       // Write back the bare reference (no "(KJV)" suffix) so re-searching or
       // editing the verse number in place still parses.
-      if (refInput) refInput.value = splitReferenceTranslation(result.reference).reference;
+      const bare = splitReferenceTranslation(result.reference).reference;
+      qsFound = { reference: bare, position: window.HymnFlowBibleLookup.parse(ref) };
+      if (refInput) refInput.value = bare;
       if (textArea) textArea.value = result.text;
       // Confidence preview: show a faithful render of the first page before the
       // operator pushes it live (also fires when activating a planned scripture item).
@@ -1887,6 +1963,7 @@
     qsChunks = parseScriptureChunks(rawText);
     if (!qsChunks.length) return;
     qsChunkIdx = 0;
+    qsPos = qsFound && qsFound.reference === ref ? qsFound.position : (window.HymnFlowBibleLookup?.parse(ref) || null);
     sendScriptureToOverlay(ref, qsChunks[0]);
     previewScripture(ref, qsChunks[0]);
     updateQsControls();
@@ -2836,6 +2913,48 @@
     statusEl.textContent = exportStatusMessage(result);
   }
 
+  // A blank schedule to fill in. Imported as it is, it gives an outline of section dividers.
+  // Examples sit directly after the "#": deleting it leaves a line parseServiceText reads as meant
+  // (a leading space would turn it into a note on the item above).
+  function serviceTemplateText() {
+    return [
+      '# HymnFlow service template',
+      '#',
+      '# 1. Change the name after "Service:".',
+      '# 2. Add your items, one per line, in the order of your service.',
+      '# 3. Save the file, then in the dock use Services > Import (or drop the file on the dock).',
+      '#',
+      '# Lines starting with # are ignored. Keep the words Hymn:, Scripture:, Announce:,',
+      '# Divider: and Notes: in English; what follows them can be in any language.',
+      '#',
+      '# Hymn: takes a number or a title from your library. A number picks the first hymn',
+      '# that has it, whatever the hymnbook, so check the hymns after importing.',
+      '# A divider is a section heading; choosing it clears the screen.',
+      '# An indented line continues an announcement, or adds Notes: that only you see.',
+      '#',
+      '# To use an example, delete only the # at the start of its line:',
+      '#Hymn: 12',
+      '#Scripture: John 3:16-18',
+      '#Announce: Welcome to our service',
+      '#   Please silence your phone',
+      '#   Notes: Wait for the music to stop',
+      '',
+      'Service: Sunday Service',
+      '',
+      'Divider: Welcome',
+      '',
+      'Divider: Sermon',
+      '',
+      'Divider: Closing',
+      '',
+    ].join('\n');
+  }
+
+  async function exportServiceTemplate() {
+    const result = await saveTextFile('hymnflow-service-template.txt', serviceTemplateText());
+    statusEl.textContent = exportStatusMessage(result);
+  }
+
   // Finds a hymn from "234 - Amazing Grace", "234" or "Amazing Grace".
   // Number match wins, then exact title, then title-contains.
   function resolveHymnFromText(content) {
@@ -3336,6 +3455,7 @@
     // Service controls
     document.getElementById('btnNewService').onclick = () => openServiceEditor();
     document.getElementById('btnImportService').onclick = () => document.getElementById('serviceFileInput').click();
+    document.getElementById('btnServiceTemplate').onclick = exportServiceTemplate;
     document.getElementById('serviceFileInput').addEventListener('change', handleServiceImport);
     document.getElementById('btnAddToService').onclick = () => {
       if (!editingService) return;

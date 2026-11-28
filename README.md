@@ -69,7 +69,7 @@ Prefer the old way? `scripts/hymnflow-obs-hotkeys.py` still works and can be use
 
 Run `scripts\start-remote.bat` (Windows) and open the printed address on a phone on the same Wi-Fi:
 
-- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown. It can also jump to any service item and look up and show a Bible passage.
+- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown. It can also search your songs and load one, jump to any service item, and look up and show a Bible passage.
 - `/stage/` — a read-only big-text view for the worship team, with the lines on screen highlighted, the next verse and a clock, plus a message and a countdown or service timer sent from the dock (**Live → Stage view**).
 
 The server window also prints a QR code that opens the remote.

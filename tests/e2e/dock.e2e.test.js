@@ -117,6 +117,46 @@ H.requireBrowserOrSkip();
     clean(page);
   });
 
+  suite.test('service template: downloads, imports unchanged, and its examples work when uncommented', async () => {
+    const page = await fresh();
+    await page.eval(`(() => {
+      const hymns = JSON.parse(localStorage.getItem('hymnflow-hymns'));
+      hymns[0].metadata = { ...hymns[0].metadata, number: 12 };
+      localStorage.setItem('hymnflow-hymns', JSON.stringify(hymns));
+    })()`);
+    await page.goto(URL_());
+    await page.waitFor("document.querySelectorAll('#hymnList .list-item').length >= 3");
+    await page.eval(`(() => {
+      window.showSaveFilePicker = async (options) => {
+        window.__name = options.suggestedName;
+        let text = '';
+        return { name: options.suggestedName, createWritable: async () => ({ write: async (blob) => { text = await blob.text(); window.__saved = text; }, close: async () => {} }), getFile: async () => ({ size: text.length }) };
+      };
+      document.getElementById('btnServiceTemplate').click();
+    })()`);
+    await page.waitFor('!!window.__saved');
+    assert.equal(await page.eval('window.__name'), 'hymnflow-service-template.txt');
+    const template = await page.eval('window.__saved');
+    const services = async () => JSON.parse(await page.eval("localStorage.getItem('hymnflow-services') || '[]'"));
+    const modalText = () => page.eval("[...document.querySelectorAll('[role=dialog], .modal')].filter(m => m.offsetParent).map(m => m.textContent).join(' ')");
+
+    await dropFiles(page, [{ name: 'hymnflow-service-template.txt', text: template }]);
+    let [service] = await services();
+    assert.equal(service.name, 'Sunday Service');
+    assert.deepEqual(service.items.map((i) => [i.type, i.label]), [['divider', 'Welcome'], ['divider', 'Sermon'], ['divider', 'Closing']]);
+
+    // delete only the "#" in front of each example, as the file says
+    const filled = template.replace(/^#(?=(Hymn:|Scripture:|Announce:| {3}))/gm, '');
+    await dropFiles(page, [{ name: 'filled.txt', text: filled }]);
+    service = (await services())[1];
+    assert.deepEqual(service.items.slice(0, 3).map((i) => i.type), ['hymn', 'scripture', 'announce']);
+    assert.equal(service.items.length, 6);
+    assert.equal(service.items[2].text, 'Welcome to our service\nPlease silence your phone');
+    assert.equal(service.items[2].notes, 'Wait for the music to stop');
+    assert.doesNotMatch(await modalText(), /not found|warning/i);
+    clean(page);
+  });
+
   suite.test('backup export carries the usage log, and restoring a tampered backup is sanitized', async () => {
     const page = await fresh();
     await page.eval("document.querySelector('#hymnList .list-item').click(); document.querySelector('[data-tab=\"live\"]').click(); document.getElementById('displayToggle').click()");

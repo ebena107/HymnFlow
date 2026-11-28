@@ -137,7 +137,9 @@ window.HymnFlowTranslations = {
           "addDivider": "Add Divider",
           "save": "Save"
         }
-      }
+      },
+      "templateButton": "Template",
+      "templateTitle": "Download a blank service template (.txt)"
     },
     "textSlide": {
       "title": "Text Slide",
@@ -531,7 +533,23 @@ window.HymnFlowTranslations = {
       "noReply": "No answer from the dock. Check that it is open, connected and up to date.",
       "prevPage": "◀ Page",
       "nextPage": "Page ▶",
-      "page": "Page {page} of {pages}"
+      "page": "Page {page} of {pages}",
+      "songs": "Songs",
+      "songSearch": "Search by title, number or author",
+      "songHint": "Tap a song to load it. If Display is on, it goes on screen at once.",
+      "noSongs": "No songs found",
+      "moreSongs": "Showing {shown} of {total}. Type more to narrow it down.",
+      "scan": "Scan OBS QR code",
+      "scanInvalid": "That is not an OBS connect code. In OBS, open Tools → WebSocket Server Settings → Show Connect Info.",
+      "scanFailed": "Could not open the scanner. Type the address and password instead.",
+      "service": "Service",
+      "savedServices": "Saved services",
+      "serviceHint": "Tap a service to load it. Nothing on screen changes until you tap one of its items.",
+      "noServices": "No services saved in the dock",
+      "itemCount": "Items: {count}",
+      "demo": "Try the demo (no OBS needed)",
+      "demoStatus": "Demo",
+      "demoNote": "Demo: sample content only. Nothing is sent to OBS."
     },
     "stage": {
       "waiting": "Waiting for HymnFlow…",
@@ -703,7 +721,9 @@ window.HymnFlowTranslations = {
           "editDivider": "Editar divisor",
           "editScripture": "Editar Escritura"
         }
-      }
+      },
+      "templateButton": "Plantilla",
+      "templateTitle": "Descargar una plantilla de servicio en blanco (.txt)"
     },
     "textSlide": {
       "title": "Diapositiva de Texto",
@@ -1097,7 +1117,23 @@ window.HymnFlowTranslations = {
       "noReply": "El panel no responde. Comprueba que está abierto, conectado y actualizado.",
       "prevPage": "◀ Página",
       "nextPage": "Página ▶",
-      "page": "Página {page} de {pages}"
+      "page": "Página {page} de {pages}",
+      "songs": "Canciones",
+      "songSearch": "Buscar por título, número o autor",
+      "songHint": "Toca una canción para cargarla. Si la pantalla está activada, aparece enseguida.",
+      "noSongs": "No se encontraron canciones",
+      "moreSongs": "Se muestran {shown} de {total}. Escribe más para acotar.",
+      "scan": "Escanear código QR de OBS",
+      "scanInvalid": "Ese no es un código de conexión de OBS. En OBS, abre Herramientas → Ajustes del servidor WebSocket → Mostrar información de conexión.",
+      "scanFailed": "No se pudo abrir el escáner. Escribe la dirección y la contraseña.",
+      "service": "Servicio",
+      "savedServices": "Servicios guardados",
+      "serviceHint": "Toca un servicio para cargarlo. La pantalla no cambia hasta que toques uno de sus elementos.",
+      "noServices": "No hay servicios guardados en el panel",
+      "itemCount": "Elementos: {count}",
+      "demo": "Probar la demostración (sin OBS)",
+      "demoStatus": "Demo",
+      "demoNote": "Demostración: solo contenido de muestra. No se envía nada a OBS."
     },
     "stage": {
       "waiting": "Esperando a HymnFlow…",
@@ -1269,7 +1305,9 @@ window.HymnFlowTranslations = {
           "editDivider": "Modifier le séparateur",
           "editScripture": "Modifier l’Écriture"
         }
-      }
+      },
+      "templateButton": "Modèle",
+      "templateTitle": "Télécharger un modèle de culte vierge (.txt)"
     },
     "textSlide": {
       "title": "Diapositive Texte",
@@ -1663,7 +1701,23 @@ window.HymnFlowTranslations = {
       "noReply": "Pas de réponse du dock. Vérifiez qu’il est ouvert, connecté et à jour.",
       "prevPage": "◀ Page",
       "nextPage": "Page ▶",
-      "page": "Page {page} sur {pages}"
+      "page": "Page {page} sur {pages}",
+      "songs": "Chants",
+      "songSearch": "Rechercher par titre, numéro ou auteur",
+      "songHint": "Touchez un chant pour le charger. Si l’affichage est activé, il apparaît aussitôt.",
+      "noSongs": "Aucun chant trouvé",
+      "moreSongs": "{shown} sur {total} affichés. Précisez votre recherche.",
+      "scan": "Scanner le QR code d’OBS",
+      "scanInvalid": "Ce n’est pas un code de connexion OBS. Dans OBS, ouvrez Outils → Paramètres du serveur WebSocket → Afficher les infos de connexion.",
+      "scanFailed": "Impossible d’ouvrir le scanner. Saisissez l’adresse et le mot de passe.",
+      "service": "Culte",
+      "savedServices": "Cultes enregistrés",
+      "serviceHint": "Touchez un culte pour le charger. Rien ne change à l’écran tant que vous n’avez pas touché un de ses éléments.",
+      "noServices": "Aucun culte enregistré dans le panneau",
+      "itemCount": "Éléments : {count}",
+      "demo": "Essayer la démo (sans OBS)",
+      "demoStatus": "Démo",
+      "demoNote": "Démo : contenu d’exemple uniquement. Rien n’est envoyé à OBS."
     },
     "stage": {
       "waiting": "En attente de HymnFlow…",
@@ -1835,7 +1889,9 @@ window.HymnFlowTranslations = {
           "editDivider": "구분선 편집",
           "editScripture": "성구 편집"
         }
-      }
+      },
+      "templateButton": "템플릿",
+      "templateTitle": "빈 예배 순서 템플릿 내려받기 (.txt)"
     },
     "textSlide": {
       "title": "텍스트 슬라이드",
@@ -2229,7 +2285,23 @@ window.HymnFlowTranslations = {
       "noReply": "도크에서 응답이 없습니다. 도크가 열려 있고 연결되어 있으며 최신 버전인지 확인하세요.",
       "prevPage": "◀ 이전 쪽",
       "nextPage": "다음 쪽 ▶",
-      "page": "{pages}쪽 중 {page}쪽"
+      "page": "{pages}쪽 중 {page}쪽",
+      "songs": "찬양",
+      "songSearch": "제목, 번호 또는 작사자로 검색",
+      "songHint": "찬양을 누르면 불러옵니다. 표시가 켜져 있으면 바로 화면에 나옵니다.",
+      "noSongs": "검색된 찬양이 없습니다",
+      "moreSongs": "{total}개 중 {shown}개를 표시합니다. 더 입력해 범위를 좁히세요.",
+      "scan": "OBS QR 코드 스캔",
+      "scanInvalid": "OBS 연결 코드가 아닙니다. OBS에서 도구 → WebSocket 서버 설정 → 연결 정보 표시를 여세요.",
+      "scanFailed": "스캐너를 열 수 없습니다. 주소와 비밀번호를 직접 입력하세요.",
+      "service": "예배 순서",
+      "savedServices": "저장된 예배 순서",
+      "serviceHint": "예배 순서를 탭하면 불러옵니다. 그 안의 항목을 탭하기 전에는 화면이 바뀌지 않습니다.",
+      "noServices": "도크에 저장된 예배 순서가 없습니다",
+      "itemCount": "항목 수: {count}",
+      "demo": "데모 체험하기 (OBS 불필요)",
+      "demoStatus": "데모",
+      "demoNote": "데모: 예시 콘텐츠만 표시됩니다. OBS로 아무것도 전송되지 않습니다."
     },
     "stage": {
       "waiting": "HymnFlow를 기다리는 중…",
@@ -2401,7 +2473,9 @@ window.HymnFlowTranslations = {
           "editDivider": "Editar divisor",
           "editScripture": "Editar Escritura"
         }
-      }
+      },
+      "templateButton": "Modelo",
+      "templateTitle": "Baixar um modelo de culto em branco (.txt)"
     },
     "textSlide": {
       "title": "Slide de Texto",
@@ -2795,7 +2869,23 @@ window.HymnFlowTranslations = {
       "noReply": "O painel não respondeu. Verifique se está aberto, conectado e atualizado.",
       "prevPage": "◀ Página",
       "nextPage": "Página ▶",
-      "page": "Página {page} de {pages}"
+      "page": "Página {page} de {pages}",
+      "songs": "Cânticos",
+      "songSearch": "Procurar por título, número ou autor",
+      "songHint": "Toque num cântico para carregá-lo. Com a exibição ligada, ele aparece na hora.",
+      "noSongs": "Nenhum cântico encontrado",
+      "moreSongs": "Mostrando {shown} de {total}. Escreva mais para filtrar.",
+      "scan": "Ler o código QR do OBS",
+      "scanInvalid": "Esse não é um código de conexão do OBS. No OBS, abra Ferramentas → Configurações do servidor WebSocket → Mostrar informações de conexão.",
+      "scanFailed": "Não foi possível abrir o leitor. Digite o endereço e a senha.",
+      "service": "Culto",
+      "savedServices": "Cultos salvos",
+      "serviceHint": "Toque num culto para carregá-lo. Nada muda na tela até você tocar num dos itens dele.",
+      "noServices": "Nenhum culto salvo no painel",
+      "itemCount": "Itens: {count}",
+      "demo": "Experimentar a demonstração (sem OBS)",
+      "demoStatus": "Demo",
+      "demoNote": "Demonstração: apenas conteúdo de exemplo. Nada é enviado ao OBS."
     },
     "stage": {
       "waiting": "Aguardando o HymnFlow…",
@@ -2967,7 +3057,9 @@ window.HymnFlowTranslations = {
           "editDivider": "Hariri kigawanyo",
           "editScripture": "Hariri Maandiko"
         }
-      }
+      },
+      "templateButton": "Kiolezo",
+      "templateTitle": "Pakua kiolezo tupu cha ibada (.txt)"
     },
     "textSlide": {
       "title": "Slaidi ya Maandishi",
@@ -3361,7 +3453,23 @@ window.HymnFlowTranslations = {
       "noReply": "Hakuna jibu kutoka kwa dock. Hakikisha imefunguliwa, imeunganishwa na ni toleo jipya.",
       "prevPage": "◀ Ukurasa",
       "nextPage": "Ukurasa ▶",
-      "page": "Ukurasa {page} kati ya {pages}"
+      "page": "Ukurasa {page} kati ya {pages}",
+      "songs": "Nyimbo",
+      "songSearch": "Tafuta kwa kichwa, namba au mtunzi",
+      "songHint": "Gusa wimbo ili kuupakia. Ikiwa Onyesho limewashwa, unaonekana mara moja kwenye skrini.",
+      "noSongs": "Hakuna nyimbo zilizopatikana",
+      "moreSongs": "Inaonyesha {shown} kati ya {total}. Andika zaidi ili kupunguza.",
+      "scan": "Changanua msimbo wa QR wa OBS",
+      "scanInvalid": "Huo si msimbo wa kuunganisha wa OBS. Katika OBS, fungua Tools → WebSocket Server Settings → Show Connect Info.",
+      "scanFailed": "Imeshindwa kufungua kichanganuzi. Andika anwani na nenosiri.",
+      "service": "Ibada",
+      "savedServices": "Ibada zilizohifadhiwa",
+      "serviceHint": "Gusa ibada ili kuipakia. Hakuna kinachobadilika kwenye skrini hadi uguse kipengele chake kimoja.",
+      "noServices": "Hakuna ibada zilizohifadhiwa kwenye paneli",
+      "itemCount": "Vipengele: {count}",
+      "demo": "Jaribu onyesho la mfano (bila OBS)",
+      "demoStatus": "Mfano",
+      "demoNote": "Onyesho la mfano: maudhui ya mfano tu. Hakuna kinachotumwa kwa OBS."
     },
     "stage": {
       "waiting": "Inasubiri HymnFlow…",
@@ -3533,7 +3641,9 @@ window.HymnFlowTranslations = {
           "editDivider": "I-edit ang divider",
           "editScripture": "I-edit ang Kasulatan"
         }
-      }
+      },
+      "templateButton": "Template",
+      "templateTitle": "I-download ang blangkong template ng serbisyo (.txt)"
     },
     "textSlide": {
       "title": "Slide ng Teksto",
@@ -3927,7 +4037,23 @@ window.HymnFlowTranslations = {
       "noReply": "Walang sagot mula sa dock. Tiyaking bukas, nakakonekta at updated ito.",
       "prevPage": "◀ Pahina",
       "nextPage": "Pahina ▶",
-      "page": "Pahina {page} sa {pages}"
+      "page": "Pahina {page} sa {pages}",
+      "songs": "Mga awit",
+      "songSearch": "Maghanap ayon sa pamagat, numero o may-akda",
+      "songHint": "I-tap ang awit para i-load. Kung naka-on ang Display, lalabas agad ito sa screen.",
+      "noSongs": "Walang nahanap na awit",
+      "moreSongs": "Ipinapakita ang {shown} sa {total}. Magdagdag ng letra para paliitin.",
+      "scan": "I-scan ang QR code ng OBS",
+      "scanInvalid": "Hindi iyan connect code ng OBS. Sa OBS, buksan ang Tools → WebSocket Server Settings → Show Connect Info.",
+      "scanFailed": "Hindi mabuksan ang scanner. I-type na lang ang address at password.",
+      "service": "Serbisyo",
+      "savedServices": "Mga naka-save na serbisyo",
+      "serviceHint": "I-tap ang isang serbisyo para i-load ito. Walang magbabago sa screen hangga’t hindi mo tina-tap ang isa sa mga item nito.",
+      "noServices": "Walang naka-save na serbisyo sa dock",
+      "itemCount": "Mga item: {count}",
+      "demo": "Subukan ang demo (hindi kailangan ang OBS)",
+      "demoStatus": "Demo",
+      "demoNote": "Demo: halimbawang nilalaman lang. Walang ipinapadala sa OBS."
     },
     "stage": {
       "waiting": "Naghihintay sa HymnFlow…",
@@ -4099,7 +4225,9 @@ window.HymnFlowTranslations = {
           "editDivider": "Ṣàtúnṣe ìpín",
           "editScripture": "Ṣàtúnṣe Ìwé Mímọ́"
         }
-      }
+      },
+      "templateButton": "Àwòṣe",
+      "templateTitle": "Gba àwòṣe ìsìn tó ṣófo sílẹ̀ (.txt)"
     },
     "textSlide": {
       "title": "Ìfáwọlé Ọ̀rọ̀",
@@ -4493,7 +4621,23 @@ window.HymnFlowTranslations = {
       "noReply": "Dock kò dáhùn. Rí i dájú pé ó ṣí sílẹ̀, ó so pọ̀, ó sì jẹ́ ẹ̀yà tuntun.",
       "prevPage": "◀ Ojú-ìwé",
       "nextPage": "Ojú-ìwé ▶",
-      "page": "Ojú-ìwé {page} nínú {pages}"
+      "page": "Ojú-ìwé {page} nínú {pages}",
+      "songs": "Àwọn orin",
+      "songSearch": "Wá nípa àkọlé, nọ́mbà tàbí òǹkọ̀wé",
+      "songHint": "Tẹ orin kan láti gbé e wá. Tí ìfihàn bá wà ní títàn, yóò hàn lójú ìbòjú lẹ́sẹ̀kẹsẹ̀.",
+      "noSongs": "A kò rí orin kankan",
+      "moreSongs": "Ó ń fi {shown} hàn nínú {total}. Tẹ̀ sí i láti dín in kù.",
+      "scan": "Ṣàyẹ̀wò kóòdù QR OBS",
+      "scanInvalid": "Èyí kìí ṣe kóòdù ìsopọ̀ OBS. Nínú OBS, ṣí Tools → WebSocket Server Settings → Show Connect Info.",
+      "scanFailed": "A kò lè ṣí ẹ̀rọ ayẹ̀wò. Tẹ àdírẹ́sì àti ọ̀rọ̀ aṣínà dípò rẹ̀.",
+      "service": "Ìsìn",
+      "savedServices": "Àwọn ìsìn tí a fipamọ́",
+      "serviceHint": "Fọwọ́ kan ìsìn kan láti gbé e wọlé. Kò sí ohun tí yóò yípadà lójú ìbòjú títí o fi fọwọ́ kan ọ̀kan nínú àwọn ohun inú rẹ̀.",
+      "noServices": "Kò sí ìsìn tí a fipamọ́ nínú pánẹ́ẹ̀lì",
+      "itemCount": "Àwọn ohun: {count}",
+      "demo": "Dán àpẹẹrẹ wò (kò nílò OBS)",
+      "demoStatus": "Àpẹẹrẹ",
+      "demoNote": "Àpẹẹrẹ: àkóónú àpẹẹrẹ nìkan. Kò sí ohun tí a fi ránṣẹ́ sí OBS."
     },
     "stage": {
       "waiting": "Ń dúró de HymnFlow…",
@@ -4665,7 +4809,9 @@ window.HymnFlowTranslations = {
           "editDivider": "编辑分隔",
           "editScripture": "编辑经文"
         }
-      }
+      },
+      "templateButton": "模板",
+      "templateTitle": "下载空白聚会流程模板（.txt）"
     },
     "textSlide": {
       "title": "文字幻灯片",
@@ -5059,7 +5205,23 @@ window.HymnFlowTranslations = {
       "noReply": "停靠面板没有回应。请确认它已打开、已连接并且是最新版本。",
       "prevPage": "◀ 上一页",
       "nextPage": "下一页 ▶",
-      "page": "第 {page} 页，共 {pages} 页"
+      "page": "第 {page} 页，共 {pages} 页",
+      "songs": "诗歌",
+      "songSearch": "按歌名、编号或作者搜索",
+      "songHint": "点按一首诗歌即可载入。如果显示已开启，会立即投到屏幕上。",
+      "noSongs": "没有找到诗歌",
+      "moreSongs": "显示 {total} 首中的 {shown} 首。多输入一些以缩小范围。",
+      "scan": "扫描 OBS 二维码",
+      "scanInvalid": "这不是 OBS 连接二维码。请在 OBS 中打开“工具 → WebSocket 服务器设置 → 显示连接信息”。",
+      "scanFailed": "无法打开扫描器。请改为手动输入地址和密码。",
+      "service": "聚会流程",
+      "savedServices": "已保存的聚会流程",
+      "serviceHint": "点按一个聚会流程即可载入。在点按其中的项目之前，屏幕不会有任何变化。",
+      "noServices": "停靠面板中没有已保存的聚会流程",
+      "itemCount": "项目数：{count}",
+      "demo": "试用演示（无需 OBS）",
+      "demoStatus": "演示",
+      "demoNote": "演示：仅为示例内容，不会向 OBS 发送任何内容。"
     },
     "stage": {
       "waiting": "等待 HymnFlow…",

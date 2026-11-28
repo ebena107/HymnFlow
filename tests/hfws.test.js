@@ -2,7 +2,17 @@
 // obs-websocket password handshake must produce the exact value OBS expects.
 const assert = require('node:assert');
 const crypto = require('node:crypto');
-const { sha256, sha256b64 } = require('../public/remote/hfws.js');
+const { sha256, sha256b64, parseConnectUri } = require('../public/remote/hfws.js');
+
+// OBS's "Show Connect Info" QR code: the password is not escaped
+assert.deepEqual(parseConnectUri('obsws://192.168.1.20:4455/abc123'), { host: '192.168.1.20', port: 4455, password: 'abc123' });
+assert.deepEqual(parseConnectUri(' obsws://10.0.0.5:4455 '), { host: '10.0.0.5', port: 4455, password: '' });
+assert.deepEqual(parseConnectUri('obsws://studio-pc:5000/a/b:c@d?e#f %2F'), { host: 'studio-pc', port: 5000, password: 'a/b:c@d?e#f %2F' });
+assert.deepEqual(parseConnectUri('obsws://[fe80::1]:4455/x'), { host: '[fe80::1]', port: 4455, password: 'x' });
+for (const bad of ['', null, 'http://192.168.1.20:4455/x', 'obsws://192.168.1.20/x', 'obsws://:4455/x', 'obsws://a@evil:4455/x',
+  'obsws://host:0/x', 'obsws://host:70000/x', 'obsws://ho st:4455/x', 'obsws://host:4455x']) {
+  assert.equal(parseConnectUri(bad), null, `accepted ${bad}`);
+}
 
 const hex = (u8) => Buffer.from(u8).toString('hex');
 const ref = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');

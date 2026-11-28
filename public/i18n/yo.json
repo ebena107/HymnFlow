@@ -133,7 +133,9 @@
         "editDivider": "Ṣàtúnṣe ìpín",
         "editScripture": "Ṣàtúnṣe Ìwé Mímọ́"
       }
-    }
+    },
+    "templateButton": "Àwòṣe",
+    "templateTitle": "Gba àwòṣe ìsìn tó ṣófo sílẹ̀ (.txt)"
   },
   "textSlide": {
     "title": "Ìfáwọlé Ọ̀rọ̀",
@@ -527,7 +529,23 @@
     "noReply": "Dock kò dáhùn. Rí i dájú pé ó ṣí sílẹ̀, ó so pọ̀, ó sì jẹ́ ẹ̀yà tuntun.",
     "prevPage": "◀ Ojú-ìwé",
     "nextPage": "Ojú-ìwé ▶",
-    "page": "Ojú-ìwé {page} nínú {pages}"
+    "page": "Ojú-ìwé {page} nínú {pages}",
+    "songs": "Àwọn orin",
+    "songSearch": "Wá nípa àkọlé, nọ́mbà tàbí òǹkọ̀wé",
+    "songHint": "Tẹ orin kan láti gbé e wá. Tí ìfihàn bá wà ní títàn, yóò hàn lójú ìbòjú lẹ́sẹ̀kẹsẹ̀.",
+    "noSongs": "A kò rí orin kankan",
+    "moreSongs": "Ó ń fi {shown} hàn nínú {total}. Tẹ̀ sí i láti dín in kù.",
+    "scan": "Ṣàyẹ̀wò kóòdù QR OBS",
+    "scanInvalid": "Èyí kìí ṣe kóòdù ìsopọ̀ OBS. Nínú OBS, ṣí Tools → WebSocket Server Settings → Show Connect Info.",
+    "scanFailed": "A kò lè ṣí ẹ̀rọ ayẹ̀wò. Tẹ àdírẹ́sì àti ọ̀rọ̀ aṣínà dípò rẹ̀.",
+    "service": "Ìsìn",
+    "savedServices": "Àwọn ìsìn tí a fipamọ́",
+    "serviceHint": "Fọwọ́ kan ìsìn kan láti gbé e wọlé. Kò sí ohun tí yóò yípadà lójú ìbòjú títí o fi fọwọ́ kan ọ̀kan nínú àwọn ohun inú rẹ̀.",
+    "noServices": "Kò sí ìsìn tí a fipamọ́ nínú pánẹ́ẹ̀lì",
+    "itemCount": "Àwọn ohun: {count}",
+    "demo": "Dán àpẹẹrẹ wò (kò nílò OBS)",
+    "demoStatus": "Àpẹẹrẹ",
+    "demoNote": "Àpẹẹrẹ: àkóónú àpẹẹrẹ nìkan. Kò sí ohun tí a fi ránṣẹ́ sí OBS."
   },
   "stage": {
     "waiting": "Ń dúró de HymnFlow…",

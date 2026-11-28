@@ -133,7 +133,9 @@
         "editDivider": "Editar divisor",
         "editScripture": "Editar Escritura"
       }
-    }
+    },
+    "templateButton": "Modelo",
+    "templateTitle": "Baixar um modelo de culto em branco (.txt)"
   },
   "textSlide": {
     "title": "Slide de Texto",
@@ -527,7 +529,23 @@
     "noReply": "O painel não respondeu. Verifique se está aberto, conectado e atualizado.",
     "prevPage": "◀ Página",
     "nextPage": "Página ▶",
-    "page": "Página {page} de {pages}"
+    "page": "Página {page} de {pages}",
+    "songs": "Cânticos",
+    "songSearch": "Procurar por título, número ou autor",
+    "songHint": "Toque num cântico para carregá-lo. Com a exibição ligada, ele aparece na hora.",
+    "noSongs": "Nenhum cântico encontrado",
+    "moreSongs": "Mostrando {shown} de {total}. Escreva mais para filtrar.",
+    "scan": "Ler o código QR do OBS",
+    "scanInvalid": "Esse não é um código de conexão do OBS. No OBS, abra Ferramentas → Configurações do servidor WebSocket → Mostrar informações de conexão.",
+    "scanFailed": "Não foi possível abrir o leitor. Digite o endereço e a senha.",
+    "service": "Culto",
+    "savedServices": "Cultos salvos",
+    "serviceHint": "Toque num culto para carregá-lo. Nada muda na tela até você tocar num dos itens dele.",
+    "noServices": "Nenhum culto salvo no painel",
+    "itemCount": "Itens: {count}",
+    "demo": "Experimentar a demonstração (sem OBS)",
+    "demoStatus": "Demo",
+    "demoNote": "Demonstração: apenas conteúdo de exemplo. Nada é enviado ao OBS."
   },
   "stage": {
     "waiting": "Aguardando o HymnFlow…",

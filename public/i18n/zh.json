@@ -133,7 +133,9 @@
         "editDivider": "编辑分隔",
         "editScripture": "编辑经文"
       }
-    }
+    },
+    "templateButton": "模板",
+    "templateTitle": "下载空白聚会流程模板（.txt）"
   },
   "textSlide": {
     "title": "文字幻灯片",
@@ -527,7 +529,23 @@
     "noReply": "停靠面板没有回应。请确认它已打开、已连接并且是最新版本。",
     "prevPage": "◀ 上一页",
     "nextPage": "下一页 ▶",
-    "page": "第 {page} 页，共 {pages} 页"
+    "page": "第 {page} 页，共 {pages} 页",
+    "songs": "诗歌",
+    "songSearch": "按歌名、编号或作者搜索",
+    "songHint": "点按一首诗歌即可载入。如果显示已开启，会立即投到屏幕上。",
+    "noSongs": "没有找到诗歌",
+    "moreSongs": "显示 {total} 首中的 {shown} 首。多输入一些以缩小范围。",
+    "scan": "扫描 OBS 二维码",
+    "scanInvalid": "这不是 OBS 连接二维码。请在 OBS 中打开“工具 → WebSocket 服务器设置 → 显示连接信息”。",
+    "scanFailed": "无法打开扫描器。请改为手动输入地址和密码。",
+    "service": "聚会流程",
+    "savedServices": "已保存的聚会流程",
+    "serviceHint": "点按一个聚会流程即可载入。在点按其中的项目之前，屏幕不会有任何变化。",
+    "noServices": "停靠面板中没有已保存的聚会流程",
+    "itemCount": "项目数：{count}",
+    "demo": "试用演示（无需 OBS）",
+    "demoStatus": "演示",
+    "demoNote": "演示：仅为示例内容，不会向 OBS 发送任何内容。"
   },
   "stage": {
     "waiting": "等待 HymnFlow…",

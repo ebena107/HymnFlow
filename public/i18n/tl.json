@@ -133,7 +133,9 @@
         "editDivider": "I-edit ang divider",
         "editScripture": "I-edit ang Kasulatan"
       }
-    }
+    },
+    "templateButton": "Template",
+    "templateTitle": "I-download ang blangkong template ng serbisyo (.txt)"
   },
   "textSlide": {
     "title": "Slide ng Teksto",
@@ -527,7 +529,23 @@
     "noReply": "Walang sagot mula sa dock. Tiyaking bukas, nakakonekta at updated ito.",
     "prevPage": "◀ Pahina",
     "nextPage": "Pahina ▶",
-    "page": "Pahina {page} sa {pages}"
+    "page": "Pahina {page} sa {pages}",
+    "songs": "Mga awit",
+    "songSearch": "Maghanap ayon sa pamagat, numero o may-akda",
+    "songHint": "I-tap ang awit para i-load. Kung naka-on ang Display, lalabas agad ito sa screen.",
+    "noSongs": "Walang nahanap na awit",
+    "moreSongs": "Ipinapakita ang {shown} sa {total}. Magdagdag ng letra para paliitin.",
+    "scan": "I-scan ang QR code ng OBS",
+    "scanInvalid": "Hindi iyan connect code ng OBS. Sa OBS, buksan ang Tools → WebSocket Server Settings → Show Connect Info.",
+    "scanFailed": "Hindi mabuksan ang scanner. I-type na lang ang address at password.",
+    "service": "Serbisyo",
+    "savedServices": "Mga naka-save na serbisyo",
+    "serviceHint": "I-tap ang isang serbisyo para i-load ito. Walang magbabago sa screen hangga’t hindi mo tina-tap ang isa sa mga item nito.",
+    "noServices": "Walang naka-save na serbisyo sa dock",
+    "itemCount": "Mga item: {count}",
+    "demo": "Subukan ang demo (hindi kailangan ang OBS)",
+    "demoStatus": "Demo",
+    "demoNote": "Demo: halimbawang nilalaman lang. Walang ipinapadala sa OBS."
   },
   "stage": {
     "waiting": "Naghihintay sa HymnFlow…",

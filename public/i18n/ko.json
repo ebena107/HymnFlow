@@ -133,7 +133,9 @@
         "editDivider": "구분선 편집",
         "editScripture": "성구 편집"
       }
-    }
+    },
+    "templateButton": "템플릿",
+    "templateTitle": "빈 예배 순서 템플릿 내려받기 (.txt)"
   },
   "textSlide": {
     "title": "텍스트 슬라이드",
@@ -527,7 +529,23 @@
     "noReply": "도크에서 응답이 없습니다. 도크가 열려 있고 연결되어 있으며 최신 버전인지 확인하세요.",
     "prevPage": "◀ 이전 쪽",
     "nextPage": "다음 쪽 ▶",
-    "page": "{pages}쪽 중 {page}쪽"
+    "page": "{pages}쪽 중 {page}쪽",
+    "songs": "찬양",
+    "songSearch": "제목, 번호 또는 작사자로 검색",
+    "songHint": "찬양을 누르면 불러옵니다. 표시가 켜져 있으면 바로 화면에 나옵니다.",
+    "noSongs": "검색된 찬양이 없습니다",
+    "moreSongs": "{total}개 중 {shown}개를 표시합니다. 더 입력해 범위를 좁히세요.",
+    "scan": "OBS QR 코드 스캔",
+    "scanInvalid": "OBS 연결 코드가 아닙니다. OBS에서 도구 → WebSocket 서버 설정 → 연결 정보 표시를 여세요.",
+    "scanFailed": "스캐너를 열 수 없습니다. 주소와 비밀번호를 직접 입력하세요.",
+    "service": "예배 순서",
+    "savedServices": "저장된 예배 순서",
+    "serviceHint": "예배 순서를 탭하면 불러옵니다. 그 안의 항목을 탭하기 전에는 화면이 바뀌지 않습니다.",
+    "noServices": "도크에 저장된 예배 순서가 없습니다",
+    "itemCount": "항목 수: {count}",
+    "demo": "데모 체험하기 (OBS 불필요)",
+    "demoStatus": "데모",
+    "demoNote": "데모: 예시 콘텐츠만 표시됩니다. OBS로 아무것도 전송되지 않습니다."
   },
   "stage": {
     "waiting": "HymnFlow를 기다리는 중…",

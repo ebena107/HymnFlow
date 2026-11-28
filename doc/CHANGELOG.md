@@ -7,10 +7,15 @@
 - `scripts/start-remote.ps1` / `.bat`: a no-install Windows server that serves only the remote, stage and i18n folders on your network.
 - The dock now reports what is on screen to OBS's WebSocket (state broadcast), which the remote and stage use.
 - **Automated browser tests of the dock** (`tests/e2e`) and a mock OBS WebSocket server; run by `npm test` and by CI.
+- **Phone remote: song search.** Search the library by title, number, author or hymnbook and tap a song to load it, with or without a service.
 - **Phone remote: service list and Bible look-up.** Tap any service item to jump to it. Type a Bible reference to preview it on the phone, then show it and page through it.
+- **Phone remote: saved services.** Load any service saved in the dock from the phone. Nothing on screen changes until an item is tapped.
+- **Android app (in development): demo mode** to try the remote without OBS.
+- **Phone remote: verse by verse.** With scripture on screen, the **Verse** buttons go through the passage and carry on to the neighbouring verses, across chapters and books.
+- **Service template.** *Services → Template* downloads a blank, commented `.txt` schedule to fill in and import.
 - **Stage view: message and timers.** *Live → Stage view* in the dock sends a message to the singers and runs a countdown or service timer. Neither appears on the stream.
 - `start-remote` prints a **QR code** that opens the phone remote.
-- 71 more translated strings in all nine languages.
+- 89 more translated strings in all nine languages.
 
 ### Fixed
 - **A hymn could cover a scripture or text slide.** With the display on, changing a setting or switching tab re-sent the current hymn a moment later, replacing a passage shown just before or still on screen. This could hit a planned scripture item with auto-display. This bug is also in 2.11.1.
