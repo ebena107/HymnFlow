@@ -38,10 +38,23 @@ function requireBrowserOrSkip() {
   process.exit(0);
 }
 
+// public/data/bible-kjv.js is generated and git-ignored, so a fresh checkout (CI) has none and the
+// dock's first-run KJV load would 404. Tests stand in a tiny KJV excerpt, so they behave the same
+// everywhere; set HYMNFLOW_STUB_KJV=1 to use it even where the real file exists.
+const KJV_STUB = 'window.HymnFlowBible = ' + JSON.stringify([
+  { abbrev: 'gn', chapters: [['In the beginning God created the heaven and the earth.']] },
+  { abbrev: 'jn', chapters: [['In the beginning was the Word.'], ['And the third day there was a marriage in Cana of Galilee.'], ['There was a man of the Pharisees, named Nicodemus.', 'The same came to Jesus by night.', 'Jesus answered and said unto him, Verily, verily, I say unto thee.'].concat(Array(12).fill('Verse text.'), ['For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.'])] },
+]) + ';' + String.fromCharCode(10);
+
 function startServer(root = PUBLIC) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+    if (p === '/data/bible-kjv.js' && (process.env.HYMNFLOW_STUB_KJV === '1' || !fs.existsSync(path.join(root, p)))) {
+      res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-store' });
+      res.end(KJV_STUB);
+      return;
+    }
     if (p.endsWith('/')) p += 'index.html';
     const file = path.join(root, p);
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
