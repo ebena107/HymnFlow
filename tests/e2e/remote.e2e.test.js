@@ -439,6 +439,41 @@ H.requireBrowserOrSkip();
     }
   });
 
+  suite.test('separate scripture overlay: the phone hides and shows it without touching the hymn', async () => {
+    const layerType = "JSON.parse(localStorage.getItem('hymnflow-scripture-command')).type";
+    const button = "document.getElementById('btnLayer')";
+    const hymnOn = "document.getElementById('displayToggle').checked";
+    // blanked by the test before: the dock still holds the passage, so the phone offers it
+    await phone.waitFor(`!${button}.hidden && /^Mostrar escritura · John 3/.test(${button}.textContent)`);
+    await tap(phone, '[data-action="toggle_display"]');
+    await dock.waitFor(hymnOn);
+    await tap(phone, '#btnLayer');
+    await dock.waitFor(`${layerType} === 'scripture'`);
+    await phone.waitFor(`/^Ocultar escritura/.test(${button}.textContent)`);
+    await tap(phone, '#btnLayer');
+    await dock.waitFor(`${layerType} === 'hide'`);
+    await phone.waitFor(`/^Mostrar escritura/.test(${button}.textContent)`);
+    assert.equal(await dock.eval(hymnOn), true);
+    assert.equal(await phone.eval("document.getElementById('nowTitle').textContent"), 'Amazing Grace');
+
+    // after Emergency Clear there is nothing to bring back, even for a stale tap
+    await tap(phone, '[data-action="clear"]');
+    await phone.waitFor(`${button}.hidden && getComputedStyle(${button}).display === 'none'`);
+    obs.broadcast({ source: 'hymnflow', action: 'layer_show' });
+    await dock.sleep(500);
+    assert.equal(await dock.eval(layerType), 'hide');
+
+    // with scripture on the main overlay the button never appears
+    await tap(phone, '#btnShowVerse');
+    await phone.waitFor(`!${button}.hidden`);
+    await dock.eval("(() => { const s = document.getElementById('scriptureTarget'); s.value = 'main'; s.dispatchEvent(new Event('change')); })()");
+    await phone.waitFor(`${button}.hidden`);
+    for (const page of [phone, dock]) {
+      assert.deepEqual(page.errors, [], page.errors.join(' | '));
+      assert.deepEqual(page.violations, [], page.violations.join(' | '));
+    }
+  });
+
   const failed = await suite.run();
   for (const b of [dockBrowser, phoneBrowser, stageBrowser]) await b.close();
   await obs.close(); await server.close();

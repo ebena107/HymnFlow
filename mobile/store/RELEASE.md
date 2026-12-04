@@ -5,8 +5,8 @@ Nothing here has been submitted. Related drafts: [privacy policy](PRIVACY.md), [
 ## Decide first
 
 1. **Licence (blocks distribution until settled).** HymnFlow is GPL-2.0-only. The app combines it with AndroidX libraries (Apache-2.0, which the Free Software Foundation considers incompatible with GPL version 2) and with Google's code scanner (Google's own terms). Replacing the scanner alone would therefore not settle it. A usual remedy is for every copyright holder of the code in the app (`public/remote`, `public/i18n`, `mobile/`) to grant an additional permission to combine it with those libraries, or to license those parts differently. The Git history shows commits by the project owner and `copilot-swe-agent[bot]` only; also consider contributions that arrived another way. **Get advice; this is not legal advice.**
-2. **App ID.** `org.hymnflow.remote` cannot be changed after the first upload. Confirm that you are happy to use that name.
-3. **Dock release.** Much of the app needs a dock newer than 2.11.1. Release a compatible dock before testers outside your own setup rely on it.
+2. **App ID.** `ng.com.ebena.hymnflow.remote` (chosen 4 December 2026). It cannot be changed after the first upload.
+3. **Dock release.** Much of the app needs a dock newer than 2.11.1; 2.12.0 is released. **Show / Hide scripture** needs the release after 2.12.0.
 
 ## Create the upload key (once)
 
@@ -17,6 +17,8 @@ You do this yourself: it asks for a password. Keep the file **outside the reposi
 ```
 
 The folder `C:\keys` must exist first.
+
+An upload key you already use for another app works too: pass its file with `-Keystore` and its alias with `-Alias`. If the key's password differs from the keystore's, set `HYMNFLOW_KEY_PASSWORD` in that window as well, and remove it afterwards.
 
 ## Build the bundle
 

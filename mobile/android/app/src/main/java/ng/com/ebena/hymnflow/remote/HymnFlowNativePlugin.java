@@ -1,4 +1,4 @@
-package org.hymnflow.remote;
+package ng.com.ebena.hymnflow.remote;
 
 import android.content.Context;
 import android.content.SharedPreferences;

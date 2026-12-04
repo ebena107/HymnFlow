@@ -77,6 +77,15 @@
     renderServiceList(sv);
     markCurrentSong();
     renderBibleSteps(bibleSteps(st));
+    renderLayerButton(st && st.scLayer);
+  }
+
+  // Only a dock with the separate scripture overlay in use sends `scLayer`.
+  function renderLayerButton(sc) {
+    const btn = $('btnLayer');
+    btn.hidden = !sc || !(sc.on || sc.ready);
+    if (btn.hidden) return;
+    btn.textContent = t(sc.on ? 'remote.hideScripture' : 'remote.showScripture') + (sc.reference ? ' · ' + sc.reference : '');
   }
 
   // ── stepping through the scripture on screen ──────────────────────────────
@@ -344,6 +353,11 @@
     if (client) client.send(action);
     buzz();
   }));
+  $('btnLayer').addEventListener('click', () => {
+    const sc = lastState && lastState.scLayer;
+    if (client && sc) client.send(sc.on ? 'layer_hide' : 'layer_show');
+    buzz();
+  });
   $('btnBiblePrev').addEventListener('click', () => stepBible(-1));
   $('btnBibleNext').addEventListener('click', () => stepBible(1));
 

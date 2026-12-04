@@ -1038,7 +1038,12 @@
     // `now` is this computer's clock: the stage device uses it to correct for its own
     const { note, timer } = getStageExtras();
     const stage = { note, timer };
-    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, layer, stage };
+    // For the remote's Show / Hide scripture button; null when scripture shares the main overlay.
+    const heldRef = (document.getElementById('qsRef')?.value || '').trim().slice(0, 100);
+    const scLayer = separateScripture()
+      ? { on: !!onLayer, ready: qsChunks.length > 0, reference: onLayer ? onLayer.reference : (qsChunks.length ? heldRef : '') }
+      : null;
+    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, layer, scLayer, stage };
   }
 
   function broadcastEvent(eventData) {
@@ -1178,6 +1183,8 @@
       case 'scripture_show':   remoteScripture(data, true);   break;
       case 'scripture_next':   remoteScripturePage(1);        break;
       case 'scripture_prev':   remoteScripturePage(-1);       break;
+      case 'layer_show':       remoteLayer(true);             break;
+      case 'layer_hide':       remoteLayer(false);            break;
       case 'next_verse':     nextVerse();        break;
       case 'prev_verse':     prevVerse();        break;
       case 'next_line':      nextLineWindow();   break;
@@ -1946,6 +1953,11 @@
     if (readScriptureLayer()) writeScriptureLayer({ type: 'hide' });
   }
 
+  function hideLayerOnRequest() {
+    hideScriptureLayer();
+    statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
+  }
+
   // Style changes reach the verse that is up; a hidden layer stays hidden.
   function restyleScriptureLayer() {
     const cmd = readScriptureLayer();
@@ -1983,6 +1995,7 @@
       sendOverlayTextSlide((slide.lines || []).join('\n'), { reference: slide.reference || '', translation: slide.translation || '', scripture: true });
     }
     updateScriptureLayerUI();
+    scheduleBroadcast();
   }
 
   // ── Logo or picture beside the verse ──────────────────────────────────────
@@ -2114,6 +2127,7 @@
     if (info) info.textContent = total > 0 ? `${qsChunkIdx + 1}/${total}` : '—';
     if (prev) prev.disabled = qsChunkIdx <= 0 || total === 0;
     if (next) next.disabled = total === 0 || qsChunkIdx >= total - 1;
+    scheduleBroadcast();   // the remote offers to show a passage only while the dock holds one
   }
 
   // Returns true when the reference resolved (used by auto-display).
@@ -2203,6 +2217,16 @@
     currentLineOffset = 0;
     updatePreview();
     sendCommand('show');
+  }
+
+  // The phone's Show / Hide for the separate layer; the hymn is left as it is. Showing only
+  // brings back a passage the dock still holds, so it cannot revive a cleared one.
+  function remoteLayer(show) {
+    if (separateScripture()) {
+      if (!show) hideLayerOnRequest();
+      else if (qsChunks.length && !readScriptureLayer()) showScriptureLayer();
+    }
+    broadcastState();
   }
 
   // Calm "take the screen down" — hides both overlay channels but keeps the
@@ -3589,10 +3613,7 @@
     };
     document.getElementById('btnLogoRemove').onclick = removeLogo;
     document.getElementById('btnScShow').onclick = showScriptureLayer;
-    document.getElementById('btnScHide').onclick = () => {
-      hideScriptureLayer();
-      statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
-    };
+    document.getElementById('btnScHide').onclick = hideLayerOnRequest;
     window.addEventListener('languageChanged', updateScriptureLayerUI);
     // The same setting is exposed in Style (full list) and Live (next to Display)
     ['scriptureAutoDisplay', 'qsAutoDisplay'].forEach(id => {

@@ -481,6 +481,8 @@
     "password": "Ce .zip est protégé par mot de passe"
   },
   "remote": {
+    "hideScripture": "Masquer le passage",
+    "showScripture": "Afficher le passage",
     "title": "Télécommande HymnFlow",
     "status": {
       "connected": "Connecté",

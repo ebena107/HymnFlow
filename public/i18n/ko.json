@@ -481,6 +481,8 @@
     "password": "이 .zip은 암호로 보호되어 있습니다"
   },
   "remote": {
+    "hideScripture": "성경 숨기기",
+    "showScripture": "성경 표시",
     "title": "HymnFlow 리모컨",
     "status": {
       "connected": "연결됨",

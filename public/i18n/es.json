@@ -481,6 +481,8 @@
     "password": "Este .zip está protegido con contraseña"
   },
   "remote": {
+    "hideScripture": "Ocultar escritura",
+    "showScripture": "Mostrar escritura",
     "title": "Control remoto de HymnFlow",
     "status": {
       "connected": "Conectado",
