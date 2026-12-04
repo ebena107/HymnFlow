@@ -124,9 +124,11 @@
     <div class="tab-panel" id="tab-service" role="tabpanel" aria-labelledby="tab-btn-service" hidden>
 
       <section class="section">
-        <div class="section-header">
+        <div class="section-header wrap-actions">
           <h3 data-i18n="services.title">Services</h3>
           <div class="action-group">
+            <button id="btnServiceTemplate" class="btn btn-secondary" style="margin: 0;"
+              title="Download a blank service template (.txt)" data-i18n="services.templateButton" data-i18n-title="services.templateTitle">Template</button>
             <button id="btnImportService" class="btn btn-secondary" style="margin: 0;"
               title="Import a service schedule from a text file" data-i18n="ui.import" data-i18n-title="ui.import_a_service_schedule_from_a">Import</button>
             <button id="btnNewService" class="btn btn-add" style="margin: 0;" data-i18n="services.newButton"
@@ -273,6 +275,11 @@
           <button id="btnQsDisplay" class="btn btn-add" data-i18n="quickScripture.displayButton">Display</button>
           <button id="btnQsClear" class="btn btn-secondary" data-i18n="quickScripture.clearButton">Clear</button>
         </div>
+        <div id="scLayerRow" class="sc-layer-row" hidden>
+          <span id="scLayerState" class="sc-layer-state" role="status">Scripture layer: hidden</span>
+          <button id="btnScShow" class="btn btn-secondary" type="button" data-i18n="scLayer.show">Show</button>
+          <button id="btnScHide" class="btn btn-secondary" type="button" data-i18n="scLayer.hide">Hide</button>
+        </div>
         <label class="checkbox-label qs-auto" title="Skip the confidence preview: planned scripture items go straight to the overlay when activated" data-i18n-title="ui.skip_the_confidence_preview_planned_scripture">
           <input type="checkbox" id="qsAutoDisplay"> <span data-i18n="ui.auto_display_planned_scripture">Auto-display planned scripture</span>
         </label>
@@ -290,6 +297,28 @@
           <button id="btnClearTextSlide" class="btn btn-secondary" data-i18n="textSlide.clearButton">Clear
             Slide</button>
         </div>
+      </details>
+
+      <details class="section collapsible-section" id="stageExtrasPanel">
+        <summary>
+          <h3 data-i18n="stagePanel.title">Stage view</h3>
+        </summary>
+        <label class="control-label" for="stageNoteInput" data-i18n="stagePanel.note">Message to singers</label>
+        <input id="stageNoteInput" type="text" class="search-input" maxlength="140" autocomplete="off">
+        <div class="text-slide-actions">
+          <button id="btnStageNoteSend" type="button" class="btn btn-add" data-i18n="stagePanel.send">Send</button>
+          <button id="btnStageNoteClear" type="button" class="btn btn-secondary" data-i18n="stagePanel.clear">Clear</button>
+        </div>
+        <div class="stage-timer-row">
+          <label class="control-label" for="stageTimerMinutes" data-i18n="stagePanel.minutes">Minutes</label>
+          <input id="stageTimerMinutes" type="number" class="form-input" min="1" max="600" value="5">
+        </div>
+        <div class="text-slide-actions stage-timer-actions">
+          <button id="btnStageCountdown" type="button" class="btn btn-secondary" data-i18n="stagePanel.countdown">Start countdown</button>
+          <button id="btnStageStopwatch" type="button" class="btn btn-secondary" data-i18n="stagePanel.stopwatch">Start service timer</button>
+          <button id="btnStageTimerStop" type="button" class="btn btn-secondary" data-i18n="stagePanel.stop">Stop timer</button>
+        </div>
+        <p id="stageExtrasStatus" class="stage-extras-status" role="status" aria-live="polite"></p>
       </details>
 
       <section class="section section-preview" id="previewSection">
@@ -410,6 +439,66 @@
         </summary>
         <div class="styles-form">
           <label class="form-label">
+            <span data-i18n="scLayer.target">Show scripture on</span>
+            <select id="scriptureTarget" class="form-select">
+              <option value="main" data-i18n="scLayer.targetMain">Main overlay (default)</option>
+              <option value="separate" data-i18n="scLayer.targetSeparate">Separate scripture overlay</option>
+            </select>
+          </label>
+
+          <div id="scriptureLayerOptions" class="sc-layer-options" hidden>
+            <p class="sc-layer-hint" data-i18n="scLayer.sourceHint">In OBS, add a second Browser source (1920 × 1080) with this address:</p>
+            <code id="scriptureLayerUrl" class="sc-layer-url"></code>
+            <label class="form-label">
+              <span data-i18n="scLayer.template">Template</span>
+              <select id="scriptureTemplate" class="form-select">
+                <option value="classic" data-i18n="scLayer.classic">Classic: reference bar above the verse</option>
+                <option value="full" data-i18n="scLayer.full">Full width bar</option>
+                <option value="compact" data-i18n="scLayer.compact">Compact: verse only</option>
+                <option value="split" data-i18n="scLayer.split">Split: separate boxes</option>
+              </select>
+            </label>
+            <label class="form-label">
+              <span data-i18n="scLayer.align">Alignment</span>
+              <select id="scriptureAlign" class="form-select">
+                <option value="left" data-i18n="scLayer.left">Left</option>
+                <option value="center" data-i18n="scLayer.center">Centred</option>
+              </select>
+            </label>
+            <label class="form-label">
+              <span data-i18n="scLayer.position">Position</span>
+              <select id="scriptureLayerPosition" class="form-select">
+                <option value="bottom" data-i18n="scLayer.bottom">Bottom</option>
+                <option value="middle" data-i18n="scLayer.middle">Middle</option>
+                <option value="top" data-i18n="scLayer.top">Top</option>
+              </select>
+            </label>
+
+            <div class="sc-logo">
+              <span class="sc-logo-title" data-i18n="scLayer.logoTitle">Logo or picture</span>
+              <div class="sc-logo-row">
+                <img id="scriptureLogoThumb" class="sc-logo-thumb" alt="" hidden>
+                <button id="btnLogoChoose" class="btn btn-secondary" type="button" data-i18n="scLayer.chooseLogo">Choose picture…</button>
+                <button id="btnLogoRemove" class="btn btn-secondary" type="button" data-i18n="scLayer.removeLogo">Remove</button>
+                <input type="file" id="scriptureLogoFile" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden aria-label="Choose a logo or picture" data-i18n-aria="scLayer.chooseLogo">
+              </div>
+              <label class="checkbox-label"><input type="checkbox" id="scriptureLogo"> <span data-i18n="scLayer.showLogo">Show it beside the verse</span></label>
+              <label class="form-label">
+                <span data-i18n="scLayer.logoSide">Side</span>
+                <select id="scriptureLogoSide" class="form-select">
+                  <option value="left" data-i18n="scLayer.left">Left</option>
+                  <option value="right" data-i18n="scLayer.right">Right</option>
+                </select>
+              </label>
+              <label class="form-label">
+                <span data-i18n="scLayer.logoSize">Width</span> <span id="scriptureLogoSizeValue">120px</span>
+                <input type="range" id="scriptureLogoSize" min="60" max="300" step="10" value="120" class="form-slider">
+              </label>
+              <p class="sc-layer-hint" data-i18n="scLayer.logoHint">PNG, JPG, GIF (animated), WebP or SVG, up to 1.5 MB. It stays on this computer and is not part of backups.</p>
+            </div>
+          </div>
+
+          <label class="form-label">
             <span data-i18n="ui.scripture_font">Scripture font</span>
             <select id="scriptureFontFamily" class="form-select">
               <option value="serif" data-i18n="ui.classic_serif_default">Classic Serif (default)</option>
@@ -460,6 +549,15 @@
           <div style="display: flex; gap: 6px; margin-top: 6px;">
             <button id="btnObsWsConnect"    class="btn btn-add"       style="flex: 1;" data-i18n="ui.connect">Connect</button>
             <button id="btnObsWsDisconnect" class="btn btn-secondary" style="flex: 1;" disabled data-i18n="ui.disconnect">Disconnect</button>
+          </div>
+          <div class="obs-ws-hotkey-ref">
+            <strong data-i18n="hotkeys.title">Global hotkeys, no Python</strong><br>
+            <span data-i18n="hotkeys.hint">Adds a hidden scene to OBS with one source per action. Then give each “Show HymnFlow: …” a key in OBS → Settings → Hotkeys.</span>
+            <div style="display: flex; gap: 6px; margin: 6px 0;">
+              <button id="btnHotkeySetup" class="btn btn-add" style="flex: 1;" data-i18n="hotkeys.setup">Set up hotkeys</button>
+              <button id="btnHotkeyRemove" class="btn btn-secondary" style="flex: 1;" data-i18n="hotkeys.remove">Remove</button>
+            </div>
+            <div id="hotkeySceneStatus" role="status" aria-live="polite"></div>
           </div>
           <div class="obs-ws-hotkey-ref">
             <strong data-i18n="ui.hotkeys_dock_focus">Hotkeys (dock focus)</strong><br>

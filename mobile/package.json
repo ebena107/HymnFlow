@@ -1,0 +1,22 @@
+{
+  "name": "hymnflow-remote-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper (Capacitor) for the HymnFlow phone remote. Web sources live in ../public.",
+  "license": "GPL-2.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "copy": "node scripts/copy-web.js",
+    "sync": "npm run copy && cap sync android",
+    "apk": "npm run sync && node scripts/gradle.js assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

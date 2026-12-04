@@ -21,14 +21,14 @@ for (const f of files.filter(f => f.endsWith('.js') && !f.includes('bible-yor'))
 }
 
 // 2. No inline event-handler attributes in the dock/overlay markup or generated templates
-for (const f of ['obs-dock/index.html', 'obs-overlay/index.html', 'obs-dock/obs-dock.js', 'obs-overlay/overlay.js']) {
+for (const f of ['obs-dock/index.html', 'obs-overlay/index.html', 'obs-overlay/scripture.html', 'remote/index.html', 'stage/index.html', 'obs-dock/obs-dock.js', 'obs-overlay/overlay.js', 'obs-overlay/scripture.js', 'remote/remote.js', 'stage/stage.js']) {
   const src = fs.readFileSync(path.join(pub, f), 'utf8');
   assert.ok(!/\son(click|change|input|keydown|keyup|submit|load|error)\s*=\s*["']/i.test(src), `inline handler in ${f}`);
   assert.ok(!/\beval\s*\(|new Function\s*\(/.test(src), `eval/new Function in ${f}`);
 }
 
 // 3. CSP is present, forbids inline script, and has no unsafe-eval
-for (const f of ['obs-dock/index.html', 'obs-overlay/index.html']) {
+for (const f of ['obs-dock/index.html', 'obs-overlay/index.html', 'obs-overlay/scripture.html', 'remote/index.html', 'stage/index.html']) {
   const html = fs.readFileSync(path.join(pub, f), 'utf8');
   const csp = (html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/) || [])[1];
   assert.ok(csp, `no CSP in ${f}`);

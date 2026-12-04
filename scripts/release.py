@@ -44,11 +44,14 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 
 # ── What ships in each bundle ──────────────────────────────────────────────
-PLUGIN_DIRS = ["public/obs-dock", "public/obs-overlay", "public/parsers", "public/i18n"]
+PLUGIN_DIRS = ["public/obs-dock", "public/obs-overlay", "public/remote", "public/stage", "public/parsers", "public/i18n"]
 PLUGIN_FILES = ["public/obs-setup.html", "public/validation.js"]
 PLUGIN_DATA = ["public/data/bible-lookup.js", "public/data/hymns-data.js"]
 PLUGIN_SCRIPTS = [
     "scripts/hymnflow-obs-hotkeys.py",
+    "scripts/start-remote.ps1",
+    "scripts/start-remote.bat",
+    "scripts/qrcode.ps1",
     "scripts/convert_bible_txt.py",
     "scripts/convert_yoruba_bible.py",
 ]
@@ -81,6 +84,10 @@ VERSIONED_FILES = [
 JS_SYNTAX_CHECK = [
     "public/obs-dock/obs-dock.js",
     "public/obs-overlay/overlay.js",
+    "public/obs-overlay/scripture.js",
+    "public/remote/hfws.js",
+    "public/remote/remote.js",
+    "public/stage/stage.js",
     "public/data/bible-lookup.js",
     "public/i18n/i18n.js",
     "public/i18n/translations.js",

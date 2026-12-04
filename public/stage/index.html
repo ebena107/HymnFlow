@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ws: wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HymnFlow Stage</title>
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <header class="top">
+    <div id="title" class="title" data-i18n="stage.waiting">Waiting for HymnFlow…</div>
+    <div id="meta" class="meta"></div>
+    <div id="timer" class="timer" role="timer" hidden></div>
+    <div id="clock" class="clock" aria-hidden="true"></div>
+  </header>
+
+  <div id="note" class="note" role="status" aria-live="assertive" hidden></div>
+
+  <div id="layer" class="layer" hidden>
+    <div id="layerRef" class="layer-ref"></div>
+    <div id="layerText" class="layer-text"></div>
+  </div>
+
+  <main id="stageMain" class="stage">
+    <div id="current" class="current" aria-live="polite"></div>
+  </main>
+
+  <footer class="bottom">
+    <div id="next" class="next"></div>
+    <div id="service" class="service"></div>
+  </footer>
+
+  <button id="btnSettings" class="gear" type="button" aria-label="Connection settings" data-i18n-aria="stage.settings">⚙</button>
+
+  <section id="settings" class="settings" hidden>
+    <h2 data-i18n="stage.connection">Connection</h2>
+    <label><span data-i18n="remote.host">Computer address</span><input id="host" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="127.0.0.1"></label>
+    <label><span data-i18n="remote.port">Port</span><input id="port" inputmode="numeric" value="4455"></label>
+    <label><span data-i18n="remote.password">OBS WebSocket password</span><input id="password" type="password" autocomplete="off"></label>
+    <p id="connStatus" class="status" role="status"></p>
+    <div class="row">
+      <button id="btnConnect" class="btn primary" type="button" data-i18n="remote.connect">Connect</button>
+      <button id="btnClose" class="btn" type="button" data-i18n="stage.close">Close</button>
+    </div>
+  </section>
+
+  <script src="../i18n/translations.js"></script>
+  <script src="../i18n/i18n.js"></script>
+  <script src="../remote/hfws.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

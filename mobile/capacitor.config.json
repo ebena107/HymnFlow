@@ -1,0 +1,9 @@
+{
+  "appId": "org.hymnflow.remote",
+  "appName": "HymnFlow Remote",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "http"
+  }
+}

@@ -35,4 +35,5 @@ Then add the key to `en.json` and every other language file.
 The Spanish, French, Portuguese, Chinese and Korean text was written carefully but
 has not been reviewed by native speakers. The Swahili, Tagalog and Yoruba text in
 particular benefits from a native review before wide release. Corrections are very
-welcome — edit the `.json` file and open a pull request.
+welcome — edit the `.json` file and open a pull request. Reviewers who do not
+edit JSON can use the [proof sheets](translation-review/README.md).

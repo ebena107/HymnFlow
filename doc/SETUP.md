@@ -50,6 +50,8 @@ The dock will appear in OBS (may take a moment to load).
    - ✅ **Refresh browser when scene becomes active**
 4. Click **OK**
 
+**Optional: a separate scripture overlay.** To keep Bible verses on screen independently of hymns and announcements, add a second Browser Source with the URL `file:///C:/HymnFlow/obs-overlay/scripture.html` (1920 × 1080), place it above the lyric source, then choose *Style → Scripture Display → Show scripture on → Separate scripture overlay* in the dock. The same panel picks the template, alignment and position, and can add a logo or picture (church logo, a cross) beside the verse. If both overlays are at the bottom they cover each other while both are up; move one to the top or middle.
+
 ---
 
 ### Step 4: Test It!
@@ -99,14 +101,16 @@ Global hotkeys work even when the dock doesn't have focus — essential when you
 3. Set a password if desired; note the port (default: `4455`)
 4. Click **OK**
 
-**Step 2: Load the hotkey script**
-1. OBS → **Tools → Scripts**
-2. Click `+` → select `scripts/hymnflow-obs-hotkeys.py`
-3. In the script panel: enter your obs-websocket host (`127.0.0.1`), port, and password
+**Step 2: Connect the dock and set up the hotkeys (no Python)**
+1. HymnFlow dock → **Style** tab → **OBS Connection**
+2. Enter the host (`127.0.0.1`), port and password → **Connect**
+3. Press **Set up hotkeys**. HymnFlow adds a scene called *HymnFlow Hotkeys* to OBS with 11 hidden sources. Leave the scene alone; it is never shown on your stream. **Remove** deletes it again.
+
+*Alternative:* instead of step 2 you can load `scripts/hymnflow-obs-hotkeys.py` under **Tools → Scripts** (needs Python configured in OBS).
 
 **Step 3: Bind keys in OBS**
 1. OBS → **Settings → Hotkeys**
-2. Search **"HymnFlow"** — 11 actions appear:
+2. Search **"HymnFlow"** — each action appears as **Show HymnFlow: …** (script users see the plain action names):
    - HymnFlow: Next Verse / Previous Verse
    - HymnFlow: Next Line / Previous Line
    - HymnFlow: Next Service Item / Previous Service Item
@@ -116,11 +120,27 @@ Global hotkeys work even when the dock doesn't have focus — essential when you
 3. Click the field next to each and press your desired key (e.g., `F5`, `F6`)
 4. Click **OK**
 
-**Step 4: Connect the dock**
-1. HymnFlow dock → **Style** tab → **OBS Connection** section
-2. Enter the same host, port, and password
-3. Click **Connect** — the badge turns green ●
-4. HymnFlow will auto-reconnect on OBS restarts
+**Step 4: Check it**
+Press a bound key while another OBS window has focus; the dock reacts. The dock reconnects by itself when OBS restarts.
+
+---
+
+## 📱 Phone Remote and Stage View
+
+Two extra pages let people control or follow the service from a phone or a monitor. They are optional and use the same OBS WebSocket server as the hotkeys.
+
+1. Connect the dock to OBS (see above) so it can report what is on screen.
+2. On the computer running OBS, double-click `scripts\start-remote.bat` (it needs nothing installed on Windows). A window prints addresses such as `http://192.168.1.20:8765/remote/`, plus a **QR code**: point the phone camera at it to open the remote. (If the computer has several network adapters, the code uses the first one that has a router; if it does not open, type one of the other addresses. The code holds only the address, never the password.) If Windows asks, allow it on **private networks**. **Windows does not always ask:** if the phone cannot load the page, add the rule in [Troubleshooting → Let the phone through Windows Firewall](TROUBLESHOOTING.md#let-the-phone-through-windows-firewall).
+3. On the phone (same Wi-Fi) open the **remote** address, type the OBS WebSocket password once, and tick *Remember*. Buttons: previous/next verse, previous/next line, previous/next service item, display on/off, blank, chorus, restore, emergency clear. These sections open below the buttons:
+   - **Songs:** search your library by title, number, author or hymnbook, then tap a song to load it. No service is needed. If **Display** is on, the song goes on screen at once, as it does when you click it in the dock.
+   - **Service items:** the loaded service as a list; tap an item to jump straight to it.
+   - **Bible:** type a reference and press **Look up** to read it on the phone only. **Show on screen** puts it live, and **◀ Page / Page ▶** step through a long passage. The Bible is the one active in the dock.
+4. On a monitor or tablet open the **stage** address (press `F` for full screen). It shows the current verse in large text with the lines on screen highlighted, the next verse and the clock. Add `?host=192.168.1.20` to the address to pre-fill the OBS address.
+5. To talk to the singers, open **Live → Stage view** in the dock. **Send** shows a message across the top of the stage view until you press **Clear**. **Start countdown** counts down the minutes you enter (then counts the overrun in red), and **Start service timer** counts up. These appear on the stage view only, never on the stream.
+
+No Windows? Any static web server works if it serves only the `remote`, `stage` and `i18n` folders, for example `python -m http.server 8765` run in the folder that contains them.
+
+**Safety:** the remote and stage pages talk straight to OBS, so anyone on your network who knows the OBS WebSocket password can do the same. Always set a password, use a network you trust (not public Wi-Fi), and stop the server window when you are done. The pages never send anything to the internet. They must be opened over plain `http://` (an `https://` page cannot reach OBS's `ws://` port).
 
 ---
 
@@ -257,6 +277,8 @@ Title,Author,Verse Number,Verse Text,Chorus,Source Abbr,Source,Hymn Number
 5. The service banner at the top shows the current item and "Next:" preview
 6. Press `]` or the banner `⟶` button to advance to the next item
 7. At the last verse of a hymn, `→` auto-advances to the next service item
+
+**Prefer to type the order of service?** **Service tab → Services → Template** downloads `hymnflow-service-template.txt`. The file explains itself: change the name, add your items, save, then **Import** it (or drop it on the dock). Item words such as `Hymn:` and `Scripture:` stay in English. A hymn number picks the first hymn with that number in any hymnbook, so check the hymns after importing. To start from a past service instead, use its **⋯ → Export .txt**.
 
 ---
 

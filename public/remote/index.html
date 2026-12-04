@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ws: wss:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HymnFlow Remote</title>
+  <link rel="stylesheet" href="remote.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 data-i18n="remote.title">HymnFlow Remote</h1>
+    <span id="statusChip" class="chip chip-off" role="status" data-i18n="remote.status.offline">Not connected</span>
+  </header>
+
+  <section id="connectPanel" class="panel">
+    <p class="hint" data-i18n="remote.hint">Enter the address of the computer running OBS and the OBS WebSocket password (OBS → Tools → WebSocket Server Settings).</p>
+    <button id="btnScan" class="btn scan" type="button" data-i18n="remote.scan" hidden>Scan OBS QR code</button>
+    <label class="field">
+      <span data-i18n="remote.host">Computer address</span>
+      <input id="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20">
+    </label>
+    <label class="field">
+      <span data-i18n="remote.port">Port</span>
+      <input id="port" inputmode="numeric" autocomplete="off" value="4455">
+    </label>
+    <label class="field">
+      <span data-i18n="remote.password">OBS WebSocket password</span>
+      <input id="password" type="password" autocomplete="off">
+    </label>
+    <label class="check">
+      <input id="remember" type="checkbox" checked>
+      <span data-i18n="remote.remember">Remember on this device</span>
+    </label>
+    <p id="connectError" class="error" role="alert" hidden></p>
+    <button id="btnConnect" class="btn primary" type="button" data-i18n="remote.connect">Connect</button>
+    <button id="btnDemo" class="link" type="button" data-i18n="remote.demo" hidden>Try the demo (no OBS needed)</button>
+  </section>
+
+  <main id="controlPanel" hidden>
+    <p id="demoNote" class="drawer-note" data-i18n="remote.demoNote" hidden>Demo: sample content only. Nothing is sent to OBS.</p>
+    <section class="now" aria-live="polite">
+      <div id="nowTitle" class="now-title"></div>
+      <div id="nowMeta" class="now-meta"></div>
+      <pre id="nowLines" class="now-lines"></pre>
+      <div id="nextLine" class="next"></div>
+      <div id="serviceLine" class="service"></div>
+    </section>
+
+    <section class="grid" aria-label="Controls" data-i18n-aria="remote.controls">
+      <button class="btn" type="button" data-action="prev_verse" data-i18n="remote.btn.prevVerse">◀ Verse</button>
+      <button class="btn primary" type="button" data-action="next_verse" data-i18n="remote.btn.nextVerse">Verse ▶</button>
+      <button class="btn" type="button" data-action="prev_line" data-i18n="remote.btn.prevLine">▲ Line</button>
+      <button class="btn" type="button" data-action="next_line" data-i18n="remote.btn.nextLine">Line ▼</button>
+      <button class="btn" type="button" data-action="prev_item" data-i18n="remote.btn.prevItem">◀ Item</button>
+      <button class="btn" type="button" data-action="next_item" data-i18n="remote.btn.nextItem">Item ▶</button>
+      <button id="btnDisplay" class="btn wide" type="button" data-action="toggle_display" aria-pressed="false">
+        <span data-i18n="remote.btn.display">Display</span>: <span id="displayState" data-i18n="remote.off">OFF</span>
+      </button>
+      <button class="btn" type="button" data-action="blank" data-i18n="remote.btn.blank">Blank</button>
+      <button class="btn" type="button" data-action="jump_chorus" data-i18n="remote.btn.chorus">Chorus</button>
+      <button class="btn" type="button" data-action="restore" data-i18n="remote.btn.restore">Restore</button>
+      <button class="btn danger" type="button" data-action="clear" data-i18n="remote.btn.clear">Emergency Clear</button>
+    </section>
+
+    <details id="songPanel" class="drawer">
+      <summary data-i18n="remote.songs">Songs</summary>
+      <form id="songForm" autocomplete="off">
+        <label class="field">
+          <span data-i18n="remote.songSearch">Search by title, number or author</span>
+          <input id="songQuery" type="search" maxlength="100" spellcheck="false" enterkeyhint="search">
+        </label>
+      </form>
+      <p class="drawer-note" data-i18n="remote.songHint">Tap a song to load it. If Display is on, it goes on screen at once.</p>
+      <p id="songError" class="error" role="alert" hidden></p>
+      <p id="songStatus" class="drawer-note" role="status" hidden></p>
+      <ul id="songList" class="items"></ul>
+    </details>
+
+    <details id="servicePanel" class="drawer">
+      <summary data-i18n="remote.service">Service</summary>
+      <section id="serviceItems" hidden>
+        <h2 class="drawer-title" data-i18n="remote.serviceList">Service items</h2>
+        <ol id="serviceList" class="items"></ol>
+      </section>
+      <h2 class="drawer-title" data-i18n="remote.savedServices">Saved services</h2>
+      <p class="drawer-note" data-i18n="remote.serviceHint">Tap a service to load it. Nothing on screen changes until you tap one of its items.</p>
+      <p id="serviceError" class="error" role="alert" hidden></p>
+      <p id="serviceStatus" class="drawer-note" role="status" hidden></p>
+      <ul id="savedServices" class="items"></ul>
+    </details>
+
+    <details id="biblePanel" class="drawer">
+      <summary data-i18n="remote.bible">Bible</summary>
+      <form id="bibleForm" class="bible-form" autocomplete="off">
+        <label class="field">
+          <span data-i18n="remote.bibleRef">Reference (e.g., John 3:16)</span>
+          <input id="bibleRef" maxlength="100" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="grid">
+          <button id="btnLookup" class="btn" type="submit" data-i18n="remote.lookup">Look up</button>
+          <button id="btnShowVerse" class="btn primary" type="button" data-i18n="remote.show" disabled>Show on screen</button>
+        </div>
+      </form>
+      <p id="bibleError" class="error" role="alert" hidden></p>
+      <div id="bibleResult" aria-live="polite" hidden>
+        <div id="bibleResultRef" class="now-title"></div>
+        <p id="bibleResultText" class="bible-text"></p>
+      </div>
+      <div id="biblePages" class="grid pages" hidden>
+        <button id="btnBiblePrev" class="btn" type="button">◀ Verse</button>
+        <button id="btnBibleNext" class="btn primary" type="button">Verse ▶</button>
+        <div id="biblePageInfo" class="page-info wide"></div>
+      </div>
+    </details>
+
+    <button id="btnDisconnect" class="link" type="button" data-i18n="remote.disconnect">Disconnect</button>
+  </main>
+
+  <script src="../i18n/translations.js"></script>
+  <script src="../i18n/i18n.js"></script>
+  <script src="hfws.js"></script>
+  <script src="demo.js"></script>
+  <script src="remote.js"></script>
+</body>
+</html>

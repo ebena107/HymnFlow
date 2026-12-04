@@ -1,0 +1,111 @@
+/* Scripture layer: its own OBS browser source, independent of the lyric overlay.
+   Four templates (classic, full, compact, split), each left-aligned or centred. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+.scripture {
+  --ref-bg: #8c0716;
+  --verse-bg: rgba(11, 17, 24, 0.94);
+  --text: #ffffff;
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 82vw;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  color: var(--text);
+}
+.scripture.logo-right { flex-direction: row-reverse; }
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* Logo or picture: a tile as tall as the reference and verse together */
+.logo {
+  flex: 0 0 auto;
+  width: var(--logo-size, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: var(--ref-bg);
+}
+.logo[hidden] { display: none; }
+.logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.compact .logo { border-radius: 10px 0 0 10px; }
+.compact.logo-right .logo { border-radius: 0 10px 10px 0; }
+.compact .logo + .body .verse { border-radius: 0 10px 10px 0; border-left: 0; }
+.compact.logo-right .logo + .body .verse { border-radius: 10px 0 0 10px; }
+.split .logo { border-radius: 10px; }
+.split:has(.logo:not([hidden])) { gap: 12px; }
+.scripture.bottom { bottom: 7vh; }
+.scripture.top { top: 7vh; }
+.scripture.middle { top: 50%; transform: translateY(-50%); }
+
+.scripture.align-left { text-align: left; }
+.scripture.align-center { text-align: center; }
+
+.ref-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 28px;
+  background: var(--ref-bg);
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.align-center .ref-bar { justify-content: center; }
+.ref-bar.empty { display: none; }
+.badge {
+  font-size: 0.55em;
+  letter-spacing: 1px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 4px;
+  padding: 1px 8px;
+}
+.badge:empty { display: none; }
+
+.verse {
+  padding: 18px 28px;
+  background: var(--verse-bg);
+  font-size: 40px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Full width: one bar from edge to edge, flush with the screen edge */
+.scripture.full { width: 100vw; }
+.scripture.full.bottom { bottom: 0; }
+.scripture.full.top { top: 0; }
+.full .ref-bar, .full .verse { padding-left: 5vw; padding-right: 5vw; }
+
+/* Compact: the verse alone, in a box no wider than it needs */
+.scripture.compact { width: fit-content; max-width: 76vw; }
+.compact .ref-bar { display: none; }
+.compact .verse { border-radius: 10px; border-left: 8px solid var(--ref-bg); }
+.compact.align-center .verse { border-left: 0; border-bottom: 6px solid var(--ref-bg); }
+
+/* Split: reference and verse in two separate boxes */
+.split .body { gap: 12px; }
+.split .ref-bar { align-self: flex-start; border-radius: 10px; }
+.split.align-center .ref-bar { align-self: center; }
+.split .verse { border-radius: 10px; }
+
+.scripture.hidden { opacity: 0; pointer-events: none; }
+.scripture.fade-in { animation: fadeIn 0.6s ease; }
+.scripture.fade-out { animation: fadeOut 0.6s ease forwards; }
+.scripture.slide-in { animation: slideIn 0.6s ease; }
+.scripture.slide-out { animation: slideOut 0.6s ease forwards; }
+
+/* The slide uses `translate`, so it does not fight the transform that centres .middle */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slideIn { from { translate: 0 100px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes slideOut { from { translate: 0 0; opacity: 1; } to { translate: 0 100px; opacity: 0; } }

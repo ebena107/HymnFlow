@@ -209,6 +209,13 @@ body {
   margin-bottom: 12px;
 }
 
+/* three buttons: in a narrow dock they move to a second line instead of sticking out */
+.section-header.wrap-actions,
+.section-header.wrap-actions .action-group {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
 .section-header h3 {
   font-size: 16px;
   font-weight: 600;
@@ -509,6 +516,30 @@ body {
   flex: 1;
 }
 
+/* Stage view message and timer (Live tab) */
+.stage-timer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.stage-timer-row .form-input {
+  width: 90px;
+  margin-top: 0;
+}
+
+.stage-timer-actions {
+  flex-wrap: wrap;
+}
+
+.stage-extras-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
 /* ========================================
    Bible Card (Library tab)
    ======================================== */
@@ -728,6 +759,20 @@ body {
 .qs-controls #btnQsClear {
   flex: 0 0 auto;
 }
+
+/* Separate scripture layer: its state and own Show / Hide */
+.sc-layer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-layer-row[hidden], .sc-layer-options[hidden] { display: none; }
+.sc-layer-state { flex: 1; font-size: 12px; opacity: 0.8; }
+.sc-layer-state.on { font-weight: 700; opacity: 1; }
+.sc-layer-options { display: flex; flex-direction: column; gap: 10px; }
+.sc-layer-hint { font-size: 12px; opacity: 0.8; }
+.sc-logo { display: flex; flex-direction: column; gap: 8px; }
+.sc-logo-title { font-weight: 700; font-size: 13px; }
+.sc-logo-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sc-logo-thumb { max-width: 56px; max-height: 40px; object-fit: contain; background: #8c0716; border-radius: 4px; padding: 3px; }
+.sc-logo-thumb[hidden] { display: none; }
+.sc-layer-url { font-size: 11px; overflow-wrap: anywhere; user-select: all; }
 
 /* ========================================
    Active Service Banner

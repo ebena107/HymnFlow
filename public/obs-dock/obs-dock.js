@@ -130,6 +130,8 @@
   let activeSourceFilter = 'all';
   let currentSearchQuery = '';
   let qsChunks = [];
+  let qsPos = null;     // Bible position of the passage that was shown, for stepping verse by verse
+  let qsFound = null;   // { reference, position } from the last look-up
   let qsChunkIdx = 0;
   let cachedSettingsJson = null;
   let settingsCacheValid = false;
@@ -160,6 +162,14 @@
     scriptureCustomSize: false,
     scriptureFontSize: 44,
     scriptureAutoDisplay: false,  // planned scripture items go live on activation
+    // Separate scripture layer (obs-overlay/scripture.html)
+    scriptureTarget: 'main',        // 'main' (lyric overlay) | 'separate' (own browser source)
+    scriptureTemplate: 'classic',   // 'classic' | 'full' | 'compact' | 'split'
+    scriptureAlign: 'left',         // 'left' | 'center'
+    scriptureLayerPosition: 'bottom',
+    scriptureLogo: false,           // picture beside the verse (stored apart, under storageKeys.scriptureLogo)
+    scriptureLogoSide: 'left',
+    scriptureLogoSize: 120,
     confirmItemAdvance: true,     // last verse + Next asks for a second press before changing item
     // Collapsible panel states
     scripturePanelOpen: false,
@@ -176,6 +186,8 @@
     hymns: 'hymnflow-hymns',
     cmd: 'hymnflow-lowerthird-command',
     textslide: 'hymnflow-textslide-command',
+    scripture: 'hymnflow-scripture-command',
+    scriptureLogo: 'hymnflow-scripture-logo',
     prefs: 'hymnflow-dock-settings',
     services: 'hymnflow-services'
   };
@@ -308,42 +320,38 @@
     }));
   }
 
+  // Hymns matching a search, in library order. Used by the library list and the phone remote.
+  function matchHymns(query) {
+    if (!query.trim()) return hymns; // No filter
+    const q = query.toLowerCase();
+    return hymns.filter((h, idx) => {
+      if (idx >= searchIndex.length) return false;
+
+      const idxEntry = searchIndex[idx];
+
+      // Build combined reference for search (e.g., "ch 123")
+      const combinedRef = idxEntry.sourceAbbrLower && idxEntry.number
+        ? `${idxEntry.sourceAbbrLower} ${idxEntry.number}`
+        : '';
+
+      // Search in pre-computed lowercase fields. Single-character queries
+      // match hymn numbers exactly (typing "5" finds hymn 5, not 15/50/...).
+      const numStr = idxEntry.number.toString();
+      return (
+        idxEntry.titleLower.includes(q) ||
+        idxEntry.authorLower.includes(q) ||
+        (q.length > 1 ? numStr.includes(q) : numStr === q) ||
+        idxEntry.sourceAbbrLower.includes(q) ||
+        idxEntry.sourceLower.includes(q) ||
+        combinedRef.includes(q)
+      );
+    });
+  }
+
   function performSearch(query, debounceMs = 150) {
     return new Promise((resolve) => {
       clearTimeout(searchTimeout);
-
-      searchTimeout = setTimeout(() => {
-        if (!query.trim()) {
-          resolve(hymns); // No filter
-          return;
-        }
-
-        const q = query.toLowerCase();
-        const results = hymns.filter((h, idx) => {
-          if (idx >= searchIndex.length) return false;
-
-          const idxEntry = searchIndex[idx];
-
-          // Build combined reference for search (e.g., "ch 123")
-          const combinedRef = idxEntry.sourceAbbrLower && idxEntry.number
-            ? `${idxEntry.sourceAbbrLower} ${idxEntry.number}`
-            : '';
-
-          // Search in pre-computed lowercase fields. Single-character queries
-          // match hymn numbers exactly (typing "5" finds hymn 5, not 15/50/...).
-          const numStr = idxEntry.number.toString();
-          return (
-            idxEntry.titleLower.includes(q) ||
-            idxEntry.authorLower.includes(q) ||
-            (q.length > 1 ? numStr.includes(q) : numStr === q) ||
-            idxEntry.sourceAbbrLower.includes(q) ||
-            idxEntry.sourceLower.includes(q) ||
-            combinedRef.includes(q)
-          );
-        });
-
-        resolve(results);
-      }, debounceMs);
+      searchTimeout = setTimeout(() => resolve(matchHymns(query)), debounceMs);
     });
   }
 
@@ -560,13 +568,15 @@
 
   // ── Live-state restore (after Blank / Emergency Clear) ────────────────────
   function updateRestoreButton() {
+    scheduleBroadcast();
     const btn = document.getElementById('btnRestore');
     if (btn) btn.hidden = !lastLive;
   }
 
   function captureLive() {
     if (!currentHymn && !qsChunks.length) return;
-    if (!isDisplaying && lastLive) return;   // don't overwrite a good capture with "nothing live"
+    const onLayer = !!readScriptureLayer();
+    if (!isDisplaying && !onLayer && lastLive) return;   // don't overwrite a good capture with "nothing live"
     const refEl = document.getElementById('qsRef');
     lastLive = {
       hymnId: currentHymn ? currentHymn.id : null,
@@ -575,7 +585,8 @@
       offset: currentLineOffset,
       displaying: isDisplaying,
       serviceIdx: currentServiceItemIndex,
-      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, ref: refEl ? refEl.value.trim() : '' } : null
+      // `hidden`: the separate layer was already down, so Restore must not put it up
+      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, pos: qsPos, ref: refEl ? refEl.value.trim() : '', hidden: separateScripture() && !onLayer } : null
     };
     updateRestoreButton();
   }
@@ -608,8 +619,11 @@
     if (snap.qs) {
       qsChunks = snap.qs.chunks;
       qsChunkIdx = snap.qs.idx;
-      sendScriptureToOverlay(snap.qs.ref, qsChunks[qsChunkIdx]);
-      previewScripture(snap.qs.ref, qsChunks[qsChunkIdx]);
+      qsPos = snap.qs.pos;
+      if (!snap.qs.hidden) {
+        sendScriptureToOverlay(snap.qs.ref, qsChunks[qsChunkIdx]);
+        previewScripture(snap.qs.ref, qsChunks[qsChunkIdx]);
+      }
       updateQsControls();
     }
     statusEl.textContent = t('operator.restored', 'Restored what was on screen');
@@ -830,6 +844,14 @@
     applySettingsUI();
   }
 
+  // True while a scripture or text slide is newer than the last hymn command.
+  function textSlideOnTop() {
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const slide = read(storageKeys.textslide);
+    const cmd = read(storageKeys.cmd);
+    return !!(slide && slide.type === 'textslide' && (!cmd || (slide.timestamp || 0) >= (cmd.timestamp || 0)));
+  }
+
   // Debounced settings save - prevents thrashing localStorage
   let settingsSaveTimeout = null;
   function saveSettings() {
@@ -841,9 +863,12 @@
       try {
         localStorage.setItem(storageKeys.prefs, JSON.stringify(settings));
         settingsCacheValid = false;
-        if (isDisplaying && currentHymn) {
+        // Re-send so the overlay picks up new styles, but never on top of a scripture
+        // or text slide: the overlay shows whatever arrived last.
+        if (isDisplaying && currentHymn && !textSlideOnTop()) {
           sendCommand('show');
         }
+        restyleScriptureLayer();
       } catch (err) {
         console.error('[Settings Save Error]', err);
         if (err.name === 'QuotaExceededError') {
@@ -878,12 +903,281 @@
       badge.title = { connecting:'Connecting…', connected:'Connected', disconnected:'Disconnected', error:'Error' }[state] || state;
     }
     setHotkeyChip(state);
+    renderStageExtras();
     if (btnConn) btnConn.disabled = (state === 'connecting' || state === 'connected');
     if (btnDisc) btnDisc.disabled = (state === 'disconnected');
   }
 
-  function dispatchHotkeyAction(action) {
+  // ── State broadcast for the phone remote and stage view ─────────────────────
+  // Whenever what is on screen (or the service position) changes, tell any connected
+  // remote/stage page through obs-websocket. They never read our storage; this is the
+  // only channel, so it works from another device.
+  let stateTimer = null;
+  let stateSeq = 0;
+
+  // ── Message and timer for the stage view ───────────────────────────────────
+  // Only the stage view shows these; they never reach the stream overlay.
+  const STAGE_EXTRAS_KEY = 'hymnflow-stage-extras';
+  let stageExtras = null;
+
+  function getStageExtras() {
+    if (stageExtras) return stageExtras;
+    try {
+      const v = JSON.parse(localStorage.getItem(STAGE_EXTRAS_KEY) || '{}') || {};
+      const timer = v.timer && (v.timer.mode === 'down' || v.timer.mode === 'up') && Number.isFinite(v.timer.at) ? v.timer : null;
+      stageExtras = { note: typeof v.note === 'string' ? v.note : '', timer };
+    } catch (e) { stageExtras = { note: '', timer: null }; }
+    return stageExtras;
+  }
+
+  function setStageExtras(patch) {
+    Object.assign(getStageExtras(), patch);
+    try { localStorage.setItem(STAGE_EXTRAS_KEY, JSON.stringify(stageExtras)); } catch (e) { /* still sent to the stage */ }
+    renderStageExtras();
+    scheduleBroadcast();
+  }
+
+  function renderStageExtras() {
+    const el = document.getElementById('stageExtrasStatus');
+    if (!el) return;
+    const extras = getStageExtras();
+    const parts = [extras.note
+      ? t('stagePanel.showing', 'Message on stage: {text}', { text: extras.note })
+      : t('stagePanel.noMessage', 'No message on stage')];
+    if (extras.timer) {
+      parts.push(extras.timer.mode === 'down'
+        ? t('stagePanel.countdownOn', 'Countdown running')
+        : t('stagePanel.stopwatchOn', 'Service timer running'));
+    }
+    if (!obsWs || obsWs.readyState !== 1) parts.push(t('stagePanel.needConnection', 'Connect to OBS (Style → OBS Connection) so the stage view receives this.'));
+    el.textContent = parts.join(' · ');
+  }
+
+  function attachStageExtrasEvents() {
+    const note = document.getElementById('stageNoteInput');
+    const send = () => { const text = (note?.value || '').trim(); if (text) setStageExtras({ note: text }); };
+    document.getElementById('btnStageNoteSend')?.addEventListener('click', send);
+    note?.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+    document.getElementById('btnStageNoteClear')?.addEventListener('click', () => { if (note) note.value = ''; setStageExtras({ note: '' }); });
+    document.getElementById('btnStageCountdown')?.addEventListener('click', () => {
+      const input = document.getElementById('stageTimerMinutes');
+      const minutes = Number(input?.value);
+      if (!(minutes > 0 && minutes <= 600)) { input?.focus(); return; }
+      setStageExtras({ timer: { mode: 'down', at: Date.now() + Math.round(minutes * 60000) } });
+    });
+    document.getElementById('btnStageStopwatch')?.addEventListener('click', () => setStageExtras({ timer: { mode: 'up', at: Date.now() } }));
+    document.getElementById('btnStageTimerStop')?.addEventListener('click', () => setStageExtras({ timer: null }));
+    document.getElementById('stageExtrasPanel')?.addEventListener('toggle', renderStageExtras);
+    window.addEventListener('languageChanged', renderStageExtras);
+    renderStageExtras();
+  }
+
+  function scheduleBroadcast() {
+    clearTimeout(stateTimer);
+    stateTimer = setTimeout(broadcastState, 80);
+  }
+
+  function buildState() {
+    const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const cmd = readJson(storageKeys.cmd);
+    const slide = readJson(storageKeys.textslide);
+    // Same rule as the overlay: whatever arrived last wins, and a newer "hide" means a dark screen.
+    const shows = (m) => !!m && (m.type === 'show' || m.type === 'textslide');
+    const latest = [cmd, slide].filter(Boolean)
+      .sort((a, b) => ((b.timestamp || 0) - (a.timestamp || 0)) || (shows(b) - shows(a)))[0];
+    let live = null;
+    if (latest && latest.type === 'show') {
+      live = { kind: 'hymn', title: latest.title || '', reference: '', lines: latest.lines || [], verse: latest.verseNumber, total: latest.totalVerses, chorus: !!latest.isChorus };
+    } else if (latest && latest.type === 'textslide') {
+      live = { kind: latest.scriptureMode ? 'scripture' : 'text', title: latest.title || '', reference: latest.reference || '', translation: latest.translation || '', lines: latest.lines || [], verse: 0, total: 0, chorus: false };
+    }
+
+    let hymn = null;
+    if (currentHymn) {
+      const nextText = (!isShowingChorus && currentVerse + 1 < currentHymn.verses.length) ? currentHymn.verses[currentVerse + 1] : '';
+      hymn = {
+        id: currentHymn.id,
+        title: currentHymn.title || '',
+        author: currentHymn.author || '',
+        verse: currentVerse + 1,
+        total: currentHymn.verses.length,
+        chorus: !!isShowingChorus,
+        hasChorus: !!currentHymn.chorus,
+        text: getCurrentLines().join('\n'),
+        next: nextText,
+        lineOffset: currentLineOffset,
+        linesPerPage: settings.linesPerPage || 2,
+      };
+    }
+
+    let service = null;
+    if (currentService && currentService.items.length) {
+      const items = currentService.items;
+      const idx = currentServiceItemIndex;
+      service = {
+        id: currentService.id,
+        name: currentService.name || '',
+        items: items.map((it) => ({ type: it.type, label: itemDisplayLabel(it) })),
+        index: idx,
+        total: items.length,
+        current: idx >= 0 ? itemDisplayLabel(items[idx]) : '',
+        next: idx + 1 < items.length ? itemDisplayLabel(items[idx + 1]) : '',
+      };
+    }
+    // The separate scripture layer. With the main overlay dark it is what is live; with
+    // something on both, it is reported beside it as `layer`.
+    const slideOnLayer = readScriptureLayer();
+    const onLayer = slideOnLayer ? { kind: 'scripture', title: '', reference: slideOnLayer.reference || '', translation: slideOnLayer.translation || '', lines: slideOnLayer.lines || [], verse: 0, total: 0, chorus: false } : null;
+    if (!live) live = onLayer;
+    // Position within the scripture on screen, so the remote can offer page and verse buttons.
+    // `verses` tells the remote this dock can step on to the neighbouring verse.
+    const stepping = qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length, verses: !!qsPos } : null;
+    const scripture = live && live.kind === 'scripture' ? stepping : null;
+    // Kept apart from `scripture`: while a hymn is up, the remote's Verse buttons stay with the hymn.
+    const layer = onLayer && live !== onLayer ? { reference: onLayer.reference, translation: onLayer.translation, lines: onLayer.lines, step: stepping } : null;
+    // `now` is this computer's clock: the stage device uses it to correct for its own
+    const { note, timer } = getStageExtras();
+    const stage = { note, timer };
+    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, layer, stage };
+  }
+
+  function broadcastEvent(eventData) {
+    if (!obsWs || obsWs.readyState !== 1) return;
+    try {
+      obsWs.send(JSON.stringify({ op: 6, d: { requestType: 'BroadcastCustomEvent', requestId: 'hf-state-' + (++stateSeq), requestData: { eventData } } }));
+    } catch (e) { /* socket closing: the next change will resend */ }
+  }
+
+  function broadcastState() {
+    if (!obsWs || obsWs.readyState !== 1) return;
+    broadcastEvent(buildState());
+  }
+
+  // ── Requests from the phone remote that carry data ─────────────────────────
+  // Everything in `data` comes over the network, so each field is checked.
+  function remoteGotoItem(data) {
+    const index = data.index;
+    const item = currentService && Number.isInteger(index) ? currentService.items[index] : null;
+    // The label must still match: the operator may have changed the service since the phone drew its list.
+    if (!item || itemDisplayLabel(item) !== data.label) { broadcastState(); return; }
+    activateServiceItem(index);
+  }
+
+  const REMOTE_SONG_LIMIT = 20;
+
+  // The phone has no copy of the library: it asks, and gets back a short list.
+  function remoteSongSearch(data) {
+    const query = typeof data.query === 'string' ? data.query.trim().slice(0, 100) : '';
+    if (!query) return;
+    const matches = matchHymns(query);
+    // an exact hymn number comes first, so "12" does not hide hymn 12 behind 112 and 120
+    const exact = (h) => String(h.metadata?.number || '') === query;
+    const ordered = [...matches.filter(exact), ...matches.filter((h) => !exact(h))];
+    broadcastEvent({
+      source: 'hymnflow-reply', type: 'songs', requestId: String(data.requestId || '').slice(0, 40), total: ordered.length,
+      songs: ordered.slice(0, REMOTE_SONG_LIMIT).map((h) => ({
+        id: h.id,
+        ref: [h.metadata?.sourceAbbr, h.metadata?.number].filter(Boolean).join(' '),
+        title: String(h.title ?? ''),
+        author: String(h.author || ''),
+      })),
+    });
+  }
+
+  // Same as clicking the song in the dock: with Display on, it goes straight on screen.
+  function remoteSelectSong(data) {
+    if (typeof data.id !== 'string' || !hymns.some((h) => h.id === data.id)) { broadcastState(); return; }
+    selectHymn(data.id);
+    scheduleBroadcast();
+  }
+
+  const REMOTE_SERVICE_LIMIT = 100;
+
+  // The saved services, so the phone can load one without anyone going to the computer.
+  function remoteServiceList(data) {
+    broadcastEvent({
+      source: 'hymnflow-reply', type: 'services', requestId: String(data.requestId || '').slice(0, 40), total: services.length,
+      services: services.slice(0, REMOTE_SERVICE_LIMIT).map((s) => ({ id: s.id, name: String(s.name || ''), count: s.items.length })),
+    });
+  }
+
+  // Same as loading it in the dock: nothing changes on screen until an item is chosen.
+  function remoteSelectService(data) {
+    const known = typeof data.id === 'string' && services.some((s) => s.id === data.id);
+    // loading the service that is already loaded would lose the place in it
+    if (!known || (currentService && currentService.id === data.id)) { broadcastState(); return; }
+    selectService(data.id);
+    scheduleBroadcast();
+  }
+
+  const REMOTE_TEXT_LIMIT = 4000;
+
+  function remoteScripture(data, show) {
+    const ref = typeof data.ref === 'string' ? data.ref.trim().slice(0, 100) : '';
+    if (!ref) return;
+    const lookup = window.HymnFlowBibleLookup;
+    const result = lookup ? lookup.lookup(ref) : { found: false, error: '' };
+    const reply = { source: 'hymnflow-reply', type: 'scripture', requestId: String(data.requestId || '').slice(0, 40), ref, found: !!result.found, shown: false };
+    if (result.found) {
+      Object.assign(reply, splitReferenceTranslation(result.reference), {
+        verseCount: result.verseCount,
+        text: result.text.length > REMOTE_TEXT_LIMIT ? result.text.slice(0, REMOTE_TEXT_LIMIT) + '…' : result.text,
+      });
+      // A look-up leaves the dock untouched; only "show" fills Quick Scripture and goes live.
+      const input = document.getElementById('qsRef');
+      if (show && input) {
+        input.value = ref;
+        if (qsLookup()) { displayQuickScripture(); reply.shown = true; }
+      }
+    } else {
+      reply.error = result.error || '';
+    }
+    broadcastEvent(reply);
+  }
+
+  // Page through a passage only while it is on screen, so a stray tap cannot bring back a blanked one.
+  function scriptureOnScreen() {
+    const state = buildState();
+    return !!(state.scripture || (state.layer && state.layer.step));
+  }
+
+  function remoteScripturePage(step) {
+    if (!scriptureOnScreen()) { broadcastState(); return; }
+    if (step > 0) qsNext(); else qsPrev();
+  }
+
+  // One step forward or back in the scripture on screen: through the pages of the passage,
+  // then on to the neighbouring verse of the Bible. Like paging, only while it is on screen.
+  function remoteScriptureVerse(data) {
+    const step = data.step;
+    if ((step !== 1 && step !== -1) || !scriptureOnScreen()) { broadcastState(); return; }
+    if (step > 0 && qsChunkIdx < qsChunks.length - 1) { qsNext(); return; }
+    if (step < 0 && qsChunkIdx > 0) { qsPrev(); return; }
+    const next = window.HymnFlowBibleLookup?.adjacent(qsPos, step);
+    const refInput = document.getElementById('qsRef');
+    const textArea = document.getElementById('qsText');
+    if (!next || !refInput || !textArea) { broadcastState(); return; }
+    const { reference } = splitReferenceTranslation(next.reference);
+    refInput.value = reference;
+    textArea.value = next.text;
+    qsFound = { reference, position: next.position };
+    displayQuickScripture();
+    // going back into a long verse starts at its end, so the next tap back reads on naturally
+    if (step < 0) while (qsChunkIdx < qsChunks.length - 1) qsNext();
+  }
+
+  function dispatchHotkeyAction(action, data = {}) {
     switch (action) {
+      case 'service_list':     remoteServiceList(data);       break;
+      case 'service_select':   remoteSelectService(data);     break;
+      case 'scripture_verse':  remoteScriptureVerse(data);    break;
+      case 'hymn_search':      remoteSongSearch(data);        break;
+      case 'hymn_select':      remoteSelectSong(data);        break;
+      case 'goto_item':        remoteGotoItem(data);          break;
+      case 'scripture_lookup': remoteScripture(data, false);  break;
+      case 'scripture_show':   remoteScripture(data, true);   break;
+      case 'scripture_next':   remoteScripturePage(1);        break;
+      case 'scripture_prev':   remoteScripturePage(-1);       break;
       case 'next_verse':     nextVerse();        break;
       case 'prev_verse':     prevVerse();        break;
       case 'next_line':      nextLineWindow();   break;
@@ -895,6 +1189,7 @@
       case 'clear':          emergencyClear();   break;
       case 'jump_chorus':    jumpToChorus();     break;
       case 'restore':        restoreLive();      break;
+      case 'sync':           broadcastState();   break;
     }
   }
 
@@ -924,7 +1219,8 @@
           const secret = await _sha256b64(settings.obsWsPassword + auth.salt);
           authStr = await _sha256b64(secret + auth.challenge);
         }
-        const identify = { op: 1, d: { rpcVersion: 1, eventSubscriptions: 1 } };
+        // General (1) for custom events + SceneItems (128) for the built-in hotkey scene
+        const identify = { op: 1, d: { rpcVersion: 1, eventSubscriptions: 1 | 128 } };
         if (authStr) identify.d.authentication = authStr;
         ws.send(JSON.stringify(identify));
       }
@@ -936,11 +1232,27 @@
         }
         obsWsRetryCount = 0;
         obsWsWasConnected = true;
+        scheduleBroadcast();
+        if (settings.obsHotkeyScene) hotkeySceneLoad();
+      }
+
+      if (msg.op === 7) {  // RequestResponse
+        const p = obsPending.get(msg.d.requestId);
+        if (p) { obsPending.delete(msg.d.requestId); p(msg.d); }
       }
 
       if (msg.op === 5 && msg.d.eventType === 'CustomEvent') {  // Event
         const data = msg.d.eventData || {};
-        if (data.source === 'hymnflow') dispatchHotkeyAction(data.action);
+        if (data.source === 'hymnflow') dispatchHotkeyAction(data.action, data);
+      }
+
+      if (msg.op === 5 && msg.d.eventType === 'SceneItemEnableStateChanged') {
+        const d = msg.d.eventData || {};
+        if (d.sceneName === HOTKEY_SCENE && d.sceneItemEnabled && hotkeyItems.has(d.sceneItemId)) {
+          dispatchHotkeyAction(hotkeyItems.get(d.sceneItemId));
+          // switch it straight back off so the next key press fires again
+          obsRequest('SetSceneItemEnabled', { sceneName: HOTKEY_SCENE, sceneItemId: d.sceneItemId, sceneItemEnabled: false });
+        }
       }
     };
 
@@ -961,6 +1273,79 @@
         obsWsRetryTimer = setTimeout(obsWsConnect, 5000);
       }
     };
+  }
+
+  // ── Hotkeys without the Python bridge ─────────────────────────────────────
+  // A scene "HymnFlow Hotkeys" holds one hidden colour source per action. In OBS
+  // the user binds a key to "Show <source>" (Settings → Hotkeys); when OBS shows
+  // it we run the action and hide it again. No scripting, no Python.
+  const HOTKEY_SCENE = 'HymnFlow Hotkeys';
+  const HOTKEY_ACTIONS = [
+    ['HymnFlow: Next Verse', 'next_verse'], ['HymnFlow: Previous Verse', 'prev_verse'],
+    ['HymnFlow: Next Line', 'next_line'], ['HymnFlow: Previous Line', 'prev_line'],
+    ['HymnFlow: Next Service Item', 'next_item'], ['HymnFlow: Previous Service Item', 'prev_item'],
+    ['HymnFlow: Toggle Display', 'toggle_display'], ['HymnFlow: Blank Screen', 'blank'],
+    ['HymnFlow: Emergency Clear', 'clear'], ['HymnFlow: Show Chorus', 'jump_chorus'],
+    ['HymnFlow: Restore Last Slide', 'restore'],
+  ];
+  const obsPending = new Map();
+  const hotkeyItems = new Map();   // sceneItemId -> action
+  let obsReqSeq = 0;
+
+  function obsRequest(type, data) {
+    return new Promise((resolve) => {
+      if (!obsWs || obsWs.readyState !== 1) { resolve({ requestStatus: { result: false, code: 0, comment: 'not connected' } }); return; }
+      const id = 'hf-req-' + (++obsReqSeq);
+      const timer = setTimeout(() => { obsPending.delete(id); resolve({ requestStatus: { result: false, code: 0, comment: 'timeout' } }); }, 6000);
+      obsPending.set(id, (r) => { clearTimeout(timer); resolve(r); });
+      obsWs.send(JSON.stringify({ op: 6, d: { requestType: type, requestId: id, requestData: data || {} } }));
+    });
+  }
+  const reqOk = (r) => !!(r && r.requestStatus && r.requestStatus.result);
+
+  function hotkeySceneStatus(key, fallback) {
+    const el = document.getElementById('hotkeySceneStatus');
+    if (el) el.textContent = t(key, fallback);
+  }
+
+  async function hotkeySceneLoad() {
+    const r = await obsRequest('GetSceneItemList', { sceneName: HOTKEY_SCENE });
+    hotkeyItems.clear();
+    if (!reqOk(r)) return false;
+    const byName = new Map(HOTKEY_ACTIONS);
+    ((r.responseData && r.responseData.sceneItems) || []).forEach((it) => {
+      if (byName.has(it.sourceName)) hotkeyItems.set(it.sceneItemId, byName.get(it.sourceName));
+    });
+    return hotkeyItems.size > 0;
+  }
+
+  async function hotkeySceneSetup() {
+    if (!obsWs || obsWs.readyState !== 1) { hotkeySceneStatus('hotkeys.needConnection', 'Connect to OBS first.'); return; }
+    hotkeySceneStatus('hotkeys.working', 'Setting up…');
+    const made = await obsRequest('CreateScene', { sceneName: HOTKEY_SCENE });
+    // 601 = already exists: fine, we top up the missing sources below
+    if (!reqOk(made) && !(made.requestStatus && made.requestStatus.code === 601)) { hotkeySceneStatus('hotkeys.failed', 'Could not set up the hotkey scene.'); return; }
+    for (const [name] of HOTKEY_ACTIONS) {
+      await obsRequest('CreateInput', {
+        sceneName: HOTKEY_SCENE, inputName: name, inputKind: 'color_source_v3',
+        inputSettings: { width: 8, height: 8 }, sceneItemEnabled: false,
+      });   // an "already exists" answer is expected on re-runs
+    }
+    const ready = await hotkeySceneLoad();
+    if (!ready) { hotkeySceneStatus('hotkeys.failed', 'Could not set up the hotkey scene.'); return; }
+    settings.obsHotkeyScene = true;
+    saveSettings();
+    hotkeySceneStatus('hotkeys.ready', 'Ready. In OBS: Settings → Hotkeys, give each “Show HymnFlow: …” a key.');
+  }
+
+  async function hotkeySceneRemove() {
+    if (!obsWs || obsWs.readyState !== 1) { hotkeySceneStatus('hotkeys.needConnection', 'Connect to OBS first.'); return; }
+    for (const [name] of HOTKEY_ACTIONS) await obsRequest('RemoveInput', { inputName: name });
+    await obsRequest('RemoveScene', { sceneName: HOTKEY_SCENE });
+    hotkeyItems.clear();
+    settings.obsHotkeyScene = false;
+    saveSettings();
+    hotkeySceneStatus('hotkeys.removed', 'Removed.');
   }
 
   function obsWsDisconnect() {
@@ -1176,6 +1561,7 @@
   }
 
   function updatePreview() {
+    scheduleBroadcast();
     if (!currentHymn) {
       if (window.HymnFlowI18n) {
         currentTitleEl.textContent = window.HymnFlowI18n.getTranslation('hymns.noHymnSelected');
@@ -1309,6 +1695,7 @@
   }
 
   function updateDisplayButton() {
+    scheduleBroadcast();
     const toggle = document.getElementById('displayToggle');
     const liveIndicator = document.getElementById('liveIndicator');
     const navSection = document.querySelector('.section .navigation-controls')?.closest('.section');
@@ -1453,12 +1840,26 @@
     if (statusEl) statusEl.textContent = window.HymnFlowI18n ? window.HymnFlowI18n.getTranslation('textSlide.sent') : 'Text slide sent';
   }
 
-  function clearTextSlide() {
+  function resetQuickScripture() {
     qsChunks = [];
     qsChunkIdx = 0;
     updateQsControls();
+  }
+
+  // Quick Scripture's own Clear. With a separate layer it leaves the main overlay alone.
+  function clearQuickScripture() {
+    if (!separateScripture()) { clearTextSlide(); return; }
+    resetQuickScripture();
+    hideScriptureLayer();
+    statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
+  }
+
+  function clearTextSlide() {
+    // a text slide shares the main overlay with scripture only when there is no separate layer
+    if (!separateScripture()) resetQuickScripture();
     try {
       localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
+      scheduleBroadcast();
       if (statusEl) statusEl.textContent = window.HymnFlowI18n ? window.HymnFlowI18n.getTranslation('textSlide.cleared') : 'Text slide cleared';
       if (isDisplaying && currentHymn) sendCommand('show');
     } catch (err) {
@@ -1471,6 +1872,7 @@
   function _clearTextSlideOnly() {
     try {
       localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
+      scheduleBroadcast();
     } catch (err) {}
   }
 
@@ -1501,6 +1903,7 @@
         timestamp: Date.now()
       };
       localStorage.setItem(storageKeys.textslide, JSON.stringify(payload));
+      scheduleBroadcast();
     } catch (err) {
       console.error('[Overlay TextSlide Error]', err);
     }
@@ -1510,7 +1913,153 @@
     lastLive = null;
     updateRestoreButton();
     const { reference, translation } = splitReferenceTranslation(rawRef);
-    sendOverlayTextSlide(text, { reference, translation, scripture: true });
+    if (separateScripture()) {
+      writeScriptureLayer({ type: 'scripture', v: 1, reference, translation, lines: String(text).split('\n') });
+    } else {
+      sendOverlayTextSlide(text, { reference, translation, scripture: true });
+    }
+  }
+
+  // ── Separate scripture layer ──────────────────────────────────────────────
+  function separateScripture() { return settings.scriptureTarget === 'separate'; }
+
+  // The command for the verse on the layer, or null while the layer is hidden.
+  function readScriptureLayer() {
+    try {
+      const cmd = JSON.parse(localStorage.getItem(storageKeys.scripture) || 'null');
+      return cmd && cmd.type === 'scripture' ? cmd : null;
+    } catch (e) { return null; }
+  }
+
+  function writeScriptureLayer(command) {
+    try {
+      localStorage.setItem(storageKeys.scripture, JSON.stringify(Object.assign({}, command, { settings: getSettingsSnapshot(), timestamp: Date.now() })));
+      scheduleBroadcast();
+      updateScriptureLayerUI();
+    } catch (err) {
+      console.error('[Scripture Layer Error]', err);
+      statusEl.textContent = t('scLayer.failed', 'Could not update the scripture layer: {error}', { error: err.message });
+    }
+  }
+
+  function hideScriptureLayer() {
+    if (readScriptureLayer()) writeScriptureLayer({ type: 'hide' });
+  }
+
+  // Style changes reach the verse that is up; a hidden layer stays hidden.
+  function restyleScriptureLayer() {
+    const cmd = readScriptureLayer();
+    if (cmd && JSON.stringify(cmd.settings) !== JSON.stringify(getSettingsSnapshot())) writeScriptureLayer(cmd);
+  }
+
+  // Puts the current page back up without losing the place in the passage.
+  function showScriptureLayer() {
+    if (!qsChunks.length) { displayQuickScripture(); return; }
+    const ref = (document.getElementById('qsRef')?.value || '').trim();
+    sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
+    previewScripture(ref, qsChunks[qsChunkIdx]);
+    statusEl.textContent = t('scLayer.onScreen', 'Scripture layer: on screen');
+  }
+
+  function setScriptureTarget(target) {
+    const next = target === 'separate' ? 'separate' : 'main';
+    if (next === settings.scriptureTarget) return;
+    // A verse that is up moves with the setting, so it is never left behind with no way to hide it.
+    let slide = null;
+    if (next === 'separate' && textSlideOnTop()) {
+      try { slide = JSON.parse(localStorage.getItem(storageKeys.textslide)); } catch (e) { /* nothing to move */ }
+      if (slide && !slide.scriptureMode) slide = null;
+    } else if (next === 'main') {
+      slide = readScriptureLayer();
+    }
+    settings.scriptureTarget = next;
+    saveSettings();
+    if (slide && next === 'separate') {
+      _clearTextSlideOnly();
+      writeScriptureLayer({ type: 'scripture', v: 1, reference: slide.reference || '', translation: slide.translation || '', lines: slide.lines || [] });
+      if (isDisplaying && currentHymn) sendCommand('show');
+    } else if (slide) {
+      hideScriptureLayer();
+      sendOverlayTextSlide((slide.lines || []).join('\n'), { reference: slide.reference || '', translation: slide.translation || '', scripture: true });
+    }
+    updateScriptureLayerUI();
+  }
+
+  // ── Logo or picture beside the verse ──────────────────────────────────────
+  const LOGO_TYPES = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
+  const LOGO_MAX_BYTES = 1500000;   // file size; the overlay keeps it in browser storage
+  const LOGO_MAX_SIDE = 600;        // larger pictures are scaled down: the tile is never that big on screen
+
+  const readAsDataUrl = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+  // Animated GIFs and SVGs are kept as they are; other pictures are scaled down to a sensible size.
+  async function logoDataUrl(file) {
+    const original = await readAsDataUrl(file);
+    if (file.type === 'image/gif' || file.type === 'image/svg+xml') return original;
+    const img = new Image();
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = original; });
+    const scale = Math.min(1, LOGO_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    if (scale === 1 && file.size <= 300000) return original;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', 0.9);
+  }
+
+  async function importLogo(file) {
+    if (!file) return;
+    if (!LOGO_TYPES.test(file.type)) { notify(t('scLayer.logoBadFile', 'Choose a PNG, JPG, GIF, WebP or SVG picture.')); return; }
+    if (file.size > LOGO_MAX_BYTES) { notify(t('scLayer.logoTooLarge', 'That picture is too large. Use one under 1.5 MB.')); return; }
+    try {
+      localStorage.setItem(storageKeys.scriptureLogo, await logoDataUrl(file));
+    } catch (err) {
+      console.error('[Logo Error]', err);
+      notify(err && err.name === 'QuotaExceededError'
+        ? t('scLayer.logoTooLarge', 'That picture is too large. Use one under 1.5 MB.')
+        : t('scLayer.logoBadFile', 'Choose a PNG, JPG, GIF, WebP or SVG picture.'));
+      return;
+    }
+    settings.scriptureLogo = true;
+    saveSettings();
+    updateScriptureLayerUI();
+    restyleScriptureLayer();
+  }
+
+  function removeLogo() {
+    localStorage.removeItem(storageKeys.scriptureLogo);
+    settings.scriptureLogo = false;
+    saveSettings();
+    updateScriptureLayerUI();
+    restyleScriptureLayer();
+  }
+
+  function updateScriptureLayerUI() {
+    const logo = localStorage.getItem(storageKeys.scriptureLogo) || '';
+    const thumb = document.getElementById('scriptureLogoThumb');
+    if (thumb) {
+      thumb.hidden = !logo;
+      if (logo) thumb.src = logo; else thumb.removeAttribute('src');
+      document.getElementById('btnLogoRemove').disabled = !logo;
+      const show = document.getElementById('scriptureLogo');
+      show.disabled = !logo;
+      show.checked = !!logo && !!settings.scriptureLogo;
+    }
+    const separate = separateScripture();
+    const row = document.getElementById('scLayerRow');
+    if (!row) return;
+    row.hidden = !separate;
+    document.getElementById('scriptureLayerOptions').hidden = !separate;
+    const on = !!readScriptureLayer();
+    const state = document.getElementById('scLayerState');
+    state.textContent = on ? t('scLayer.onScreen', 'Scripture layer: on screen') : t('scLayer.off', 'Scripture layer: hidden');
+    state.classList.toggle('on', on);
+    document.getElementById('btnScHide').disabled = !on;
   }
 
   // Approx. characters that read comfortably on one slide before the overlay
@@ -1543,9 +2092,17 @@
 
   // First honours operator-inserted blank lines, then auto-paginates any chunk
   // that is still too long for one readable slide.
+  // The separate layer is a lower third with its own text size, so it holds less per page.
+  function scriptureCharBudget() {
+    if (!separateScripture()) return slideCharBudget();
+    const size = settings.scriptureCustomSize ? settings.scriptureFontSize || 40 : 40;
+    const atDefault = settings.scriptureTemplate === 'full' ? 320 : 260;
+    return Math.max(100, Math.min(600, Math.round(atDefault * (40 / size))));
+  }
+
   function parseScriptureChunks(text) {
     const blocks = text.split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean);
-    const budget = slideCharBudget();
+    const budget = scriptureCharBudget();
     return blocks.flatMap(b => paginateLongChunk(b, budget));
   }
 
@@ -1575,7 +2132,9 @@
     if (result.found) {
       // Write back the bare reference (no "(KJV)" suffix) so re-searching or
       // editing the verse number in place still parses.
-      if (refInput) refInput.value = splitReferenceTranslation(result.reference).reference;
+      const bare = splitReferenceTranslation(result.reference).reference;
+      qsFound = { reference: bare, position: window.HymnFlowBibleLookup.parse(ref) };
+      if (refInput) refInput.value = bare;
       if (textArea) textArea.value = result.text;
       // Confidence preview: show a faithful render of the first page before the
       // operator pushes it live (also fires when activating a planned scripture item).
@@ -1599,6 +2158,7 @@
     qsChunks = parseScriptureChunks(rawText);
     if (!qsChunks.length) return;
     qsChunkIdx = 0;
+    qsPos = qsFound && qsFound.reference === ref ? qsFound.position : (window.HymnFlowBibleLookup?.parse(ref) || null);
     sendScriptureToOverlay(ref, qsChunks[0]);
     previewScripture(ref, qsChunks[0]);
     updateQsControls();
@@ -1652,6 +2212,7 @@
     captureLive();
     sendCommand('hide');
     _clearTextSlideOnly();
+    hideScriptureLayer();
     statusEl.textContent = window.HymnFlowI18n
       ? window.HymnFlowI18n.getTranslation('display.blanked')
       : 'Screen blanked — Display or Quick Scripture will bring it back';
@@ -1662,9 +2223,8 @@
     captureLive();
     sendCommand('hide');
     localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
-    qsChunks = [];
-    qsChunkIdx = 0;
-    updateQsControls();
+    hideScriptureLayer();
+    resetQuickScripture();
     currentHymn = null;
     currentVerse = 0;
     currentLineOffset = 0;
@@ -2292,6 +2852,7 @@
   }
 
   function updateServiceBanner() {
+    scheduleBroadcast();
     const banner     = document.getElementById('serviceBanner');
     const bannerName = document.getElementById('serviceBannerName');
     const bannerPos  = document.getElementById('serviceBannerPos');
@@ -2354,9 +2915,10 @@
       sendOverlayTextSlide(item.text || item.label || '', { scripture: false });
       statusEl.textContent = item.label || 'Announcement displayed';
     } else if (item.type === 'divider') {
-      // A section divider takes the whole screen down — both channels — so
+      // A section divider takes the whole screen down — every channel — so
       // the last hymn verse doesn't linger through "— SERMON —".
       _clearTextSlideOnly();
+      hideScriptureLayer();
       if (isDisplaying) sendCommand('hide');
       statusEl.textContent = window.HymnFlowI18n
         ? window.HymnFlowI18n.getTranslation('services.status.divider', { label: item.label || 'Section' })
@@ -2544,6 +3106,48 @@
     const slug = (service.name || 'service').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'service';
     const filename = `hymnflow-service-${slug}.txt`;
     const result = await saveTextFile(filename, serviceToText(service));
+    statusEl.textContent = exportStatusMessage(result);
+  }
+
+  // A blank schedule to fill in. Imported as it is, it gives an outline of section dividers.
+  // Examples sit directly after the "#": deleting it leaves a line parseServiceText reads as meant
+  // (a leading space would turn it into a note on the item above).
+  function serviceTemplateText() {
+    return [
+      '# HymnFlow service template',
+      '#',
+      '# 1. Change the name after "Service:".',
+      '# 2. Add your items, one per line, in the order of your service.',
+      '# 3. Save the file, then in the dock use Services > Import (or drop the file on the dock).',
+      '#',
+      '# Lines starting with # are ignored. Keep the words Hymn:, Scripture:, Announce:,',
+      '# Divider: and Notes: in English; what follows them can be in any language.',
+      '#',
+      '# Hymn: takes a number or a title from your library. A number picks the first hymn',
+      '# that has it, whatever the hymnbook, so check the hymns after importing.',
+      '# A divider is a section heading; choosing it clears the screen.',
+      '# An indented line continues an announcement, or adds Notes: that only you see.',
+      '#',
+      '# To use an example, delete only the # at the start of its line:',
+      '#Hymn: 12',
+      '#Scripture: John 3:16-18',
+      '#Announce: Welcome to our service',
+      '#   Please silence your phone',
+      '#   Notes: Wait for the music to stop',
+      '',
+      'Service: Sunday Service',
+      '',
+      'Divider: Welcome',
+      '',
+      'Divider: Sermon',
+      '',
+      'Divider: Closing',
+      '',
+    ].join('\n');
+  }
+
+  async function exportServiceTemplate() {
+    const result = await saveTextFile('hymnflow-service-template.txt', serviceTemplateText());
     statusEl.textContent = exportStatusMessage(result);
   }
 
@@ -2914,9 +3518,11 @@
     // Scripture display customization. Changes re-push the current scripture
     // slide (if one is live) so the operator sees the effect immediately.
     function refreshScriptureDisplay() {
+      // the separate layer is restyled in place, and stays hidden if it is hidden
+      if (separateScripture()) restyleScriptureLayer();
       if (!qsChunks.length) return;
       const ref = (document.getElementById('qsRef')?.value || '').trim();
-      sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
+      if (!separateScripture()) sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
       previewScripture(ref, qsChunks[qsChunkIdx]);
     }
     document.getElementById('scriptureFontFamily').onchange = (e) => {
@@ -2951,6 +3557,43 @@
       saveSettings();
       refreshScriptureDisplay();
     };
+    document.getElementById('scriptureTarget').onchange = (e) => setScriptureTarget(e.target.value);
+    ['scriptureTemplate', 'scriptureAlign', 'scriptureLayerPosition'].forEach(id => {
+      document.getElementById(id).onchange = (e) => {
+        settings[id] = e.target.value;
+        saveSettings();
+        restyleScriptureLayer();
+      };
+    });
+    document.getElementById('scriptureLogo').onchange = (e) => {
+      settings.scriptureLogo = e.target.checked;
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('scriptureLogoSide').onchange = (e) => {
+      settings.scriptureLogoSide = e.target.value === 'right' ? 'right' : 'left';
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('scriptureLogoSize').oninput = (e) => {
+      settings.scriptureLogoSize = parseInt(e.target.value, 10);
+      document.getElementById('scriptureLogoSizeValue').textContent = settings.scriptureLogoSize + 'px';
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('btnLogoChoose').onclick = () => document.getElementById('scriptureLogoFile').click();
+    document.getElementById('scriptureLogoFile').onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';   // choosing the same file again must still fire
+      await importLogo(file);
+    };
+    document.getElementById('btnLogoRemove').onclick = removeLogo;
+    document.getElementById('btnScShow').onclick = showScriptureLayer;
+    document.getElementById('btnScHide').onclick = () => {
+      hideScriptureLayer();
+      statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
+    };
+    window.addEventListener('languageChanged', updateScriptureLayerUI);
     // The same setting is exposed in Style (full list) and Live (next to Display)
     ['scriptureAutoDisplay', 'qsAutoDisplay'].forEach(id => {
       document.getElementById(id).onchange = (e) => {
@@ -3024,7 +3667,7 @@
     document.getElementById('btnQsDisplay').onclick = displayQuickScripture;
     document.getElementById('btnQsNext').onclick = qsNext;
     document.getElementById('btnQsPrev').onclick = qsPrev;
-    document.getElementById('btnQsClear').onclick = clearTextSlide;
+    document.getElementById('btnQsClear').onclick = clearQuickScripture;
     document.getElementById('qsTranslation').onchange = (e) => {
       window.HymnFlowBibleLookup?.setActiveTranslation(e.target.value);
       renderBibleList();
@@ -3047,6 +3690,7 @@
     // Service controls
     document.getElementById('btnNewService').onclick = () => openServiceEditor();
     document.getElementById('btnImportService').onclick = () => document.getElementById('serviceFileInput').click();
+    document.getElementById('btnServiceTemplate').onclick = exportServiceTemplate;
     document.getElementById('serviceFileInput').addEventListener('change', handleServiceImport);
     document.getElementById('btnAddToService').onclick = () => {
       if (!editingService) return;
@@ -3171,6 +3815,9 @@
       obsWsConnect();
     });
     document.getElementById('btnObsWsDisconnect')?.addEventListener('click', obsWsDisconnect);
+    document.getElementById('btnHotkeySetup')?.addEventListener('click', hotkeySceneSetup);
+    attachStageExtrasEvents();
+    document.getElementById('btnHotkeyRemove')?.addEventListener('click', hotkeySceneRemove);
 
     // Drag-and-drop reorder for service editor items
     const serviceHymns = document.getElementById('serviceHymns');
@@ -3827,6 +4474,20 @@
     document.getElementById('scriptureFontSize').value = settings.scriptureFontSize;
     document.getElementById('scriptureFontSizeValue').textContent = settings.scriptureFontSize + 'px';
     document.getElementById('scriptureSizeRow').style.display = settings.scriptureCustomSize ? '' : 'none';
+
+    // Separate scripture layer
+    [['scriptureTarget', 'main'], ['scriptureTemplate', 'classic'], ['scriptureAlign', 'left'], ['scriptureLayerPosition', 'bottom']].forEach(([id, fallback]) => {
+      const select = document.getElementById(id);
+      if (![...select.options].some(o => o.value === settings[id])) settings[id] = fallback;
+      select.value = settings[id];
+    });
+    document.getElementById('scriptureLogoSide').value = settings.scriptureLogoSide === 'right' ? 'right' : 'left';
+    const logoSize = typeof settings.scriptureLogoSize === 'number' ? Math.max(60, Math.min(300, settings.scriptureLogoSize)) : 120;
+    settings.scriptureLogoSize = logoSize;
+    document.getElementById('scriptureLogoSize').value = logoSize;
+    document.getElementById('scriptureLogoSizeValue').textContent = logoSize + 'px';
+    document.getElementById('scriptureLayerUrl').textContent = new URL('../obs-overlay/scripture.html', location.href).href;
+    updateScriptureLayerUI();
 
     // Collapsible panel states
     document.getElementById('scriptureStylePanel').open = !!settings.scripturePanelOpen;

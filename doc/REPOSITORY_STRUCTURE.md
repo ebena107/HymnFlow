@@ -7,6 +7,8 @@ HymnFlow/
 ├── public/                     App source. In a release zip these folders sit at the top level
 │   ├── obs-dock/               OBS custom dock (control panel): index.html, obs-dock.css, obs-dock.js
 │   ├── obs-overlay/            OBS browser source (on-screen display): index.html, overlay.css, overlay.js
+│   ├── remote/                 phone remote (index.html, remote.js) + hfws.js, the OBS WebSocket client it shares with stage/
+│   ├── stage/                  read-only big-text stage view for the worship team
 │   ├── data/                   bible-lookup.js, hymns-data.js (+ generated Bible bundles, git-ignored)
 │   ├── parsers/                txtParser, csvParser, jsonParser (hymn files),
 │   │                           songParsers (plain lyrics, ChordPro, CCLI .usr),
@@ -15,9 +17,10 @@ HymnFlow/
 │   ├── validation.js           hymn / service data validation
 │   └── obs-setup.html          interactive setup page
 │
-├── scripts/                    release.py (+ release.sh / release.bat), hymnflow-obs-hotkeys.py,
+├── scripts/                    release.py (+ release.sh / release.bat), hymnflow-obs-hotkeys.py, start-remote.ps1/.bat + qrcode.ps1,
 │                               Bible converters and scrapers, translation combiner
-├── tests/                      Node tests, run with `npm test`
+├── tests/                      Node tests, run with `npm test`; tests/e2e drives real headless Chrome/Edge
+│                               against the dock, the remote and a mock OBS (mock-obs.js)
 ├── doc/                        documentation (see below); doc/archive holds historical notes
 ├── .github/                    workflows (tests, release), issue templates, contributing guide
 ├── hymn-bundle/                local-only hymn collections (git-ignored, never distributed)

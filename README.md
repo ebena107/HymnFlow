@@ -10,6 +10,7 @@ HymnFlow is a browser-based OBS Studio plugin for displaying hymns and scripture
 - 📅 **Full Service Planning** — Build and save service orders with Hymns, Scripture, Announcements, and Dividers; drag-and-drop reorder, duplicate services, notes/cues per item
 - 📖 **Multi-Translation Bible Lookup** — Plug-and-play: KJV auto-loads on first run; drop in any Bible you have the right to use; Quick Scripture panel for live verse lookup (flexible references: `John 3:16`, `Rom 8:28-30`, `Rom 8 28 30`, `Juan 3:16`); persistent via IndexedDB
 - 📜 **Scripture Display Styling** — Dedicated serif look for scripture with reference header + translation badge, all customizable: font, italics, header/badge visibility, independent size
+- 🪧 **Separate Scripture Overlay** — Optional second browser source for Bible verses, independent of hymns, with four templates (classic, full width, compact, split) and an optional logo or picture
 - ⌨️ **Keyboard Navigation** — Arrow keys for verse/line navigation; `[` / `]` for service items; configurable global hotkeys via OBS (11 actions incl. Blank, Clear, Chorus, Restore)
 - 🎛️ **Global OBS Hotkeys** — Control HymnFlow from any OBS window via obs-websocket + included Python script; hotkeys registered natively in OBS Settings → Hotkeys
 - 🎨 **Customizable Styling** — Fonts, colors, text effects, backgrounds, animations, position
@@ -52,16 +53,31 @@ Width  : 1920   Height : 1080
 ✅ Refresh browser when scene becomes active
 ```
 
+Optional: for Bible verses that stay up independently of hymns, add a second Browser Source for `obs-overlay/scripture.html` and choose *Style → Scripture Display → Show scripture on → Separate scripture overlay*.
+
 ### Step 3: Import Hymns
 
 HymnFlow ships with a few public-domain sample hymns and **no hymn collections** (many hymnals contain copyrighted songs, and the provenance of community hymnals could not be verified). Get hymns from the sources listed under *Where to get more hymns* in the setup page and import them via Library → Import. See [doc/CONTENT_LICENSING.md](doc/CONTENT_LICENSING.md).
 
 ### Step 4 (Optional): Enable Global Hotkeys
 
-1. OBS → **Tools → WebSocket Server Settings** (older OBS: *obs-websocket Settings*) → Enable WebSocket server
-2. OBS → **Tools → Scripts** → `+` → select `scripts/hymnflow-obs-hotkeys.py`
-3. OBS → **Settings → Hotkeys** → search "HymnFlow" → bind your keys
-4. HymnFlow dock → **Style** tab → **OBS Connection** → Connect
+1. OBS → **Tools → WebSocket Server Settings** (older OBS: *obs-websocket Settings*) → Enable WebSocket server (set a password)
+2. HymnFlow dock → **Style** tab → **OBS Connection** → enter the password → **Connect**
+3. Press **Set up hotkeys** (no Python needed). OBS gets a hidden scene with one source per action.
+4. OBS → **Settings → Hotkeys** → search "HymnFlow" → give each **Show HymnFlow: …** a key
+
+Prefer the old way? `scripts/hymnflow-obs-hotkeys.py` still works and can be used instead.
+
+### Phone remote and stage view (optional)
+
+Run `scripts\start-remote.bat` (Windows) and open the printed address on a phone on the same Wi-Fi:
+
+- `/remote/` — a phone remote: next/previous verse, display on/off, blank, restore, with the current verse shown. It can also search your songs and load one, jump to any service item, and look up and show a Bible passage.
+- `/stage/` — a read-only big-text view for the worship team, with the lines on screen highlighted, the next verse and a clock, plus a message and a countdown or service timer sent from the dock (**Live → Stage view**).
+
+The server window also prints a QR code that opens the remote.
+
+Both connect to OBS's WebSocket server with its password; nothing leaves your network. See [doc/SETUP.md](doc/SETUP.md#-phone-remote-and-stage-view).
 
 Open `obs-setup.html` from your extracted folder (`public/obs-setup.html` in a source checkout) for the full interactive guide.
 
@@ -153,7 +169,8 @@ public/                 # in a release zip these folders are at the top level
 └── obs-setup.html      # Interactive setup wizard
 
 scripts/
-├── hymnflow-obs-hotkeys.py   # OBS Script — global hotkey bridge
+├── hymnflow-obs-hotkeys.py   # OBS Script — global hotkey bridge (optional)
+├── start-remote.ps1 / .bat   # serves the phone remote + stage view (prints a QR code)
 ├── release.py                # Release automation (bump, build, tag, publish)
 ├── convert_bible_txt.py      # Plain-text Bible converter (advanced)
 ├── convert_yoruba_bible.py   # Yoruba Bible converter

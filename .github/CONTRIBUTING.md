@@ -12,7 +12,7 @@ Be respectful, inclusive, and professional. We're a community focused on enablin
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/HymnFlow.git
+git clone https://github.com/ebena107/HymnFlow.git
 cd HymnFlow
 ```
 
@@ -28,7 +28,7 @@ python -m http.server 8000
 
 ### Reporting Bugs
 
-1. Check [existing issues](https://github.com/yourusername/HymnFlow/issues)
+1. Check [existing issues](https://github.com/ebena107/HymnFlow/issues)
 2. Create a new issue with:
    - **Title**: Clear, descriptive summary
    - **Description**: What happened vs. what you expected
@@ -38,7 +38,7 @@ python -m http.server 8000
 
 ### Suggesting Features
 
-1. Check [open issues](https://github.com/yourusername/HymnFlow/issues?q=label%3Afeature)
+1. Check [open issues](https://github.com/ebena107/HymnFlow/issues?q=label%3Afeature)
 2. Create a new issue with:
    - **Title**: "Feature: [brief description]"
    - **Use case**: Why is this needed?
@@ -69,7 +69,7 @@ public/
 - Use ES6+ JavaScript
 - Add comments for complex logic
 - Keep functions small and focused
-- Test manually in OBS before submitting
+- Run `npm test`, then try the change in OBS before submitting
 - No external dependencies
 
 ### Making Changes
@@ -103,11 +103,36 @@ git push origin feature/your-feature-name
    - Include test results
    - Request review if needed
 
+## Automated Tests
+
+`npm test` needs [Node.js](https://nodejs.org) 22 or newer and nothing else (no `npm install`). It runs every `tests/*.test.js`, then the browser tests in `tests/e2e`.
+
+| Where | What it checks |
+|---|---|
+| `tests/*.test.js` | parsers, Bible import, translations, documentation links, security rules (CSP, no inline handlers), the SHA-256 used by the remote, and the QR code (needs PowerShell, otherwise skipped) |
+| `tests/e2e/dock.e2e.test.js` | the dock in a real headless browser |
+| `tests/e2e/remote.e2e.test.js` | dock, phone remote and stage view in three separate browsers, talking through the mock OBS |
+
+**Browser.** The browser tests use an installed Chrome, Chromium or Edge. Without one they are skipped. Set `HYMNFLOW_BROWSER` to the program's path if it is somewhere unusual, and `HYMNFLOW_REQUIRE_BROWSER=1` (as CI does) to fail instead of skipping. Run a single file with `node tests/e2e/remote.e2e.test.js`.
+
+**Harness** (`tests/e2e/harness.js`). It serves `public/` and drives the browser through the DevTools protocol. A page offers `goto`, `eval`, `waitFor` and `sleep`, and collects `errors` and `violations` (Content-Security-Policy). Assert that both are empty for new pages. Wait for a condition with `waitFor`; use `sleep` only to show that something does **not** happen.
+
+**Mock OBS** (`tests/e2e/mock-obs.js`). A small stand-in for OBS's WebSocket server: the password handshake, custom events, and the scene and source requests behind the built-in hotkeys.
+
+- `startMockObs({ password })` returns the port to put in the dock's settings.
+- `obs.broadcast({ source: 'hymnflow', action })` sends an action as the remote or the Python script would.
+- `obs.pressHotkey('HymnFlow: Next Verse')` imitates the OBS hotkey.
+- `obs.requests` and `obs.scenes` show what the dock asked for.
+
+If the dock starts using another OBS request, add it to the mock. The mock follows our understanding of OBS, so a passing test is not proof that real OBS agrees: also try such changes in OBS itself.
+
+**Remote protocol.** The remote sends `{ source: 'hymnflow', action, ...data }` as an OBS custom event. The dock replies with `hymnflow-state` (what is on screen, the service list, the stage message and timer) and `hymnflow-reply` (Bible look-ups). Everything in a request comes from the network, so the dock must check each value, and pages must show received text with `textContent`.
+
 ## Areas for Contribution
 
 ### High Priority
 
-- 🐛 Bug fixes (see [open issues](https://github.com/yourusername/HymnFlow/issues))
+- 🐛 Bug fixes (see [open issues](https://github.com/ebena107/HymnFlow/issues))
 - 📚 Documentation improvements
 - 🎨 UI/UX enhancements
 - ⌨️ Keyboard shortcut additions
@@ -152,6 +177,8 @@ When contributing code, also update:
 
 Before submitting a PR:
 
+- [ ] `npm test` passes
+
 - [ ] Feature works in OBS dock
 - [ ] Feature works in OBS overlay
 - [ ] No console errors (F12)
@@ -173,9 +200,7 @@ Releases are managed by maintainers. When your PR is merged:
 
 ## Questions?
 
-- 📧 Email: [contact info]
-- 💬 Discussions: [GitHub Discussions]
-- 🐛 Issues: [GitHub Issues]
+Open an [issue](https://github.com/ebena107/HymnFlow/issues).
 
 ## License
 

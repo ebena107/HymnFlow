@@ -624,6 +624,57 @@
       return { found: true, reference, text, verseCount: verses.length };
     },
 
+    // The place a reference points to, for stepping from it with adjacent(). null if unreadable.
+    parse(refStr) {
+      return parseRef(refStr);
+    },
+
+    // The single verse just before (step < 0) or after (step > 0) a passage in the active
+    // translation, crossing chapters and books. Verses a translation leaves empty are skipped.
+    // Takes a position from parse() or from an earlier adjacent(); null at either end of the Bible.
+    adjacent(position, step) {
+      const bible = window.HymnFlowBibles[activeTranslation];
+      if (!bible || !position || !bible[position.bookCode]) return null;
+      const dir = step < 0 ? -1 : 1;
+      const lastIn = (arr) => arr.length - 1;
+      let bookCode = position.bookCode;
+      let chapter = position.chapter;
+      const here = bible[bookCode].chapters[chapter];
+      if (!here) return null;
+      // a whole chapter (no verse given) is left from its first or last verse
+      let verse = position.verseStart === null
+        ? (dir > 0 ? lastIn(here) : 1)
+        : (dir > 0 ? position.verseEnd : position.verseStart);
+
+      for (;;) {
+        verse += dir;
+        let arr = bible[bookCode].chapters[chapter];
+        if (verse < 1 || verse > lastIn(arr)) {
+          chapter += dir;
+          if (!bible[bookCode].chapters[chapter]) {
+            let i = BOOK_CODES.indexOf(bookCode);
+            do { i += dir; } while (i >= 0 && i < BOOK_CODES.length && !bible[BOOK_CODES[i]]);
+            if (i < 0 || i >= BOOK_CODES.length) return null;
+            bookCode = BOOK_CODES[i];
+            chapter = dir > 0 ? 1 : lastIn(bible[bookCode].chapters);
+          }
+          arr = bible[bookCode].chapters[chapter];
+          if (!arr) return null;
+          verse = dir > 0 ? 0 : arr.length;
+          continue;
+        }
+        if (arr[verse]) {
+          return {
+            found: true,
+            position: { bookCode, chapter, verseStart: verse, verseEnd: verse },
+            reference: `${bible[bookCode].name} ${chapter}:${verse} (${activeTranslation})`,
+            text: arr[verse],
+            verseCount: 1,
+          };
+        }
+      }
+    },
+
     // Helper: canParse without needing data loaded
     canParse(refStr) {
       return parseRef(refStr) !== null;
