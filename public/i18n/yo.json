@@ -603,6 +603,16 @@
     "onScreen": "Ìpele ìwé mímọ́: wà lójú ìwòran",
     "off": "Ìpele ìwé mímọ́: ti pamọ́",
     "hidden": "A ti fi ìpele ìwé mímọ́ pamọ́",
-    "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}"
+    "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}",
+    "logoTitle": "Àmì tàbí àwòrán",
+    "chooseLogo": "Yan àwòrán…",
+    "removeLogo": "Yọ kúrò",
+    "showLogo": "Fi hàn lẹ́gbẹ̀ẹ́ ẹsẹ",
+    "logoSide": "Ẹ̀gbẹ́",
+    "logoSize": "Ìbú",
+    "logoHint": "PNG, JPG, GIF (alárinrin), WebP tàbí SVG, títí dé 1.5 MB. Ó wà lórí kọ̀ǹpútà yìí, kò sì sí nínú àwọn ẹ̀dà ìpamọ́.",
+    "logoBadFile": "Yan àwòrán PNG, JPG, GIF, WebP tàbí SVG.",
+    "logoTooLarge": "Àwòrán yìí tóbi jù. Lo èyí tó kéré sí 1.5 MB.",
+    "right": "Ọ̀tún"
   }
 }

@@ -603,6 +603,16 @@
     "onScreen": "经文图层：正在显示",
     "off": "经文图层：已隐藏",
     "hidden": "已隐藏经文图层",
-    "failed": "无法更新经文图层：{error}"
+    "failed": "无法更新经文图层：{error}",
+    "logoTitle": "标志或图片",
+    "chooseLogo": "选择图片…",
+    "removeLogo": "移除",
+    "showLogo": "显示在经文旁边",
+    "logoSide": "位置",
+    "logoSize": "宽度",
+    "logoHint": "PNG、JPG、GIF（动画）、WebP 或 SVG，最大 1.5 MB。仅保存在这台电脑上，不包含在备份中。",
+    "logoBadFile": "请选择 PNG、JPG、GIF、WebP 或 SVG 图片。",
+    "logoTooLarge": "图片太大。请使用小于 1.5 MB 的图片。",
+    "right": "靠右"
   }
 }

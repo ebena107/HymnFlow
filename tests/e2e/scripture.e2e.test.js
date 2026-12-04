@@ -153,6 +153,82 @@ H.requireBrowserOrSkip();
     clean(dock, layer);
   });
 
+  // Gives the dock's picture chooser a file, the way a click on it would.
+  const chooseLogo = (dock, { name = 'logo.png', type = 'image/png', size = 0 } = {}) => dock.eval(`(async () => {
+    const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 300;
+    const g = canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 300); g.fillStyle = '#c00'; g.fillRect(300, 50, 300, 200);
+    const blob = ${size ? `new Blob([new Uint8Array(${size})], { type: ${JSON.stringify(type)} })` : "await new Promise((r) => canvas.toBlob(r, 'image/png'))"};
+    const dt = new DataTransfer(); dt.items.add(new File([blob], ${JSON.stringify(name)}, { type: ${JSON.stringify(type)} }));
+    const input = document.getElementById('scriptureLogoFile'); input.files = dt.files; input.dispatchEvent(new Event('change'));
+  })()`);
+  const logoStored = (dock) => dock.eval("localStorage.getItem('hymnflow-scripture-logo')");
+  const logoBox = "(() => { const l = document.getElementById('logo'); const r = l.getBoundingClientRect(); const b = document.getElementById('scripture').getBoundingClientRect(); return { hidden: l.hidden, w: Math.round(r.width), h: Math.round(r.height), sh: Math.round(b.height), left: r.left, sleft: b.left }; })()";
+
+  suite.test('a logo or picture sits beside the verse, in every template, and can be moved, resized and removed', async () => {
+    const { dock, layer } = await fresh();
+    await quick(dock, 'John 3:16', 'For God so loved the world');
+    await layer.waitFor(layerUp);
+    assert.equal((await layer.eval(logoBox)).hidden, true, 'no logo until one is chosen');
+
+    await chooseLogo(dock);
+    await layer.waitFor("!document.getElementById('logo').hidden");
+    const stored = await logoStored(dock);
+    assert.match(stored, /^data:image\/png;base64,/);
+    assert.ok(stored.length < 400000, 'a large picture is scaled down before it is stored');
+    assert.equal(await dock.eval("document.getElementById('scriptureLogo').checked"), true);
+    await layer.waitFor("document.getElementById('logoImg').complete && document.getElementById('logoImg').naturalWidth > 0");
+    assert.ok(await layer.eval("Math.max(document.getElementById('logoImg').naturalWidth, document.getElementById('logoImg').naturalHeight) <= 600"), 'scaled to at most 600 px');
+
+    for (const template of ['classic', 'full', 'compact', 'split']) {
+      await choose(dock, 'scriptureTemplate', template);
+      await layer.waitFor(`document.getElementById('scripture').classList.contains('${template}')`);
+      const box = await layer.eval(logoBox);
+      assert.equal(box.hidden, false, template);
+      assert.equal(box.w, 120, template);
+      assert.ok(box.h >= 60, template + ' logo tile has height');
+      assert.ok(box.left - box.sleft < 5, template + ': logo on the left edge');
+    }
+
+    await choose(dock, 'scriptureTemplate', 'classic');
+    await choose(dock, 'scriptureLogoSide', 'right');
+    await dock.eval("(() => { const r = document.getElementById('scriptureLogoSize'); r.value = '200'; r.dispatchEvent(new Event('input')); })()");
+    await layer.waitFor("document.getElementById('scripture').classList.contains('logo-right') && document.getElementById('logo').getBoundingClientRect().width === 200");
+    assert.ok((await layer.eval(logoBox)).left > 400, 'now on the right');
+
+    // switching it off keeps the picture; the verse stays up
+    await dock.eval("document.getElementById('scriptureLogo').click()");
+    await layer.waitFor("document.getElementById('logo').hidden");
+    assert.equal(await layer.eval(layerUp), true);
+    await dock.eval("document.getElementById('scriptureLogo').click()");
+    await layer.waitFor("!document.getElementById('logo').hidden");
+
+    await layer.goto(server.url + '/obs-overlay/scripture.html');
+    await layer.waitFor("!document.getElementById('logo').hidden");   // OBS reloading the source keeps it
+
+    await click(dock, 'btnLogoRemove');
+    await layer.waitFor("document.getElementById('logo').hidden");
+    assert.equal(await logoStored(dock), null);
+    clean(dock, layer);
+  });
+
+  suite.test('a logo that is not a picture, or is too large, is refused and nothing is stored', async () => {
+    const { dock, layer } = await fresh();
+    await chooseLogo(dock, { name: 'notes.txt', type: 'text/plain', size: 10 });
+    await dock.waitFor("/PNG, JPG/.test(document.body.innerText)");
+    assert.equal(await logoStored(dock), null);
+    await chooseLogo(dock, { name: 'huge.png', type: 'image/png', size: 1600000 });
+    await dock.waitFor("/too large/.test(document.body.innerText)");
+    assert.equal(await logoStored(dock), null);
+    // something that only claims to be a picture never reaches the overlay
+    await dock.eval("localStorage.setItem('hymnflow-scripture-logo', 'data:text/html;base64,PHNjcmlwdD4=')");
+    await quick(dock, 'John 3:16', 'For God so loved the world');
+    await dock.eval("(() => { const c = document.getElementById('scriptureLogo'); c.disabled = false; c.checked = true; c.dispatchEvent(new Event('change')); })()");
+    await layer.waitFor(layerUp);
+    await dock.sleep(400);
+    assert.equal((await layer.eval(logoBox)).hidden, true);
+    clean(dock, layer);
+  });
+
   const failed = await suite.run();
   await browser.close();
   await server.close();

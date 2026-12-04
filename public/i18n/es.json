@@ -603,6 +603,16 @@
     "onScreen": "Capa de Escrituras: en pantalla",
     "off": "Capa de Escrituras: oculta",
     "hidden": "Capa de Escrituras ocultada",
-    "failed": "No se pudo actualizar la capa de Escrituras: {error}"
+    "failed": "No se pudo actualizar la capa de Escrituras: {error}",
+    "logoTitle": "Logotipo o imagen",
+    "chooseLogo": "Elegir imagen…",
+    "removeLogo": "Quitar",
+    "showLogo": "Mostrarla junto al versículo",
+    "logoSide": "Lado",
+    "logoSize": "Ancho",
+    "logoHint": "PNG, JPG, GIF (animado), WebP o SVG, hasta 1,5 MB. Se queda en este equipo y no entra en las copias de seguridad.",
+    "logoBadFile": "Elige una imagen PNG, JPG, GIF, WebP o SVG.",
+    "logoTooLarge": "La imagen es demasiado grande. Usa una de menos de 1,5 MB.",
+    "right": "Derecha"
   }
 }

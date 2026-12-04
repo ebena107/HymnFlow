@@ -767,6 +767,11 @@ body {
 .sc-layer-state.on { font-weight: 700; opacity: 1; }
 .sc-layer-options { display: flex; flex-direction: column; gap: 10px; }
 .sc-layer-hint { font-size: 12px; opacity: 0.8; }
+.sc-logo { display: flex; flex-direction: column; gap: 8px; }
+.sc-logo-title { font-weight: 700; font-size: 13px; }
+.sc-logo-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sc-logo-thumb { max-width: 56px; max-height: 40px; object-fit: contain; background: #8c0716; border-radius: 4px; padding: 3px; }
+.sc-logo-thumb[hidden] { display: none; }
 .sc-layer-url { font-size: 11px; overflow-wrap: anywhere; user-select: all; }
 
 /* ========================================

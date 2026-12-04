@@ -603,6 +603,16 @@
     "onScreen": "Calque des Écritures : à l’écran",
     "off": "Calque des Écritures : masqué",
     "hidden": "Calque des Écritures masqué",
-    "failed": "Impossible de mettre à jour le calque des Écritures : {error}"
+    "failed": "Impossible de mettre à jour le calque des Écritures : {error}",
+    "logoTitle": "Logo ou image",
+    "chooseLogo": "Choisir une image…",
+    "removeLogo": "Retirer",
+    "showLogo": "L’afficher à côté du verset",
+    "logoSide": "Côté",
+    "logoSize": "Largeur",
+    "logoHint": "PNG, JPG, GIF (animé), WebP ou SVG, jusqu’à 1,5 Mo. Elle reste sur cet ordinateur et n’est pas incluse dans les sauvegardes.",
+    "logoBadFile": "Choisissez une image PNG, JPG, GIF, WebP ou SVG.",
+    "logoTooLarge": "Cette image est trop grande. Utilisez-en une de moins de 1,5 Mo.",
+    "right": "Droite"
   }
 }

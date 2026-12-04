@@ -473,6 +473,29 @@
                 <option value="top" data-i18n="scLayer.top">Top</option>
               </select>
             </label>
+
+            <div class="sc-logo">
+              <span class="sc-logo-title" data-i18n="scLayer.logoTitle">Logo or picture</span>
+              <div class="sc-logo-row">
+                <img id="scriptureLogoThumb" class="sc-logo-thumb" alt="" hidden>
+                <button id="btnLogoChoose" class="btn btn-secondary" type="button" data-i18n="scLayer.chooseLogo">Choose picture…</button>
+                <button id="btnLogoRemove" class="btn btn-secondary" type="button" data-i18n="scLayer.removeLogo">Remove</button>
+                <input type="file" id="scriptureLogoFile" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden aria-label="Choose a logo or picture" data-i18n-aria="scLayer.chooseLogo">
+              </div>
+              <label class="checkbox-label"><input type="checkbox" id="scriptureLogo"> <span data-i18n="scLayer.showLogo">Show it beside the verse</span></label>
+              <label class="form-label">
+                <span data-i18n="scLayer.logoSide">Side</span>
+                <select id="scriptureLogoSide" class="form-select">
+                  <option value="left" data-i18n="scLayer.left">Left</option>
+                  <option value="right" data-i18n="scLayer.right">Right</option>
+                </select>
+              </label>
+              <label class="form-label">
+                <span data-i18n="scLayer.logoSize">Width</span> <span id="scriptureLogoSizeValue">120px</span>
+                <input type="range" id="scriptureLogoSize" min="60" max="300" step="10" value="120" class="form-slider">
+              </label>
+              <p class="sc-layer-hint" data-i18n="scLayer.logoHint">PNG, JPG, GIF (animated), WebP or SVG, up to 1.5 MB. It stays on this computer and is not part of backups.</p>
+            </div>
           </div>
 
           <label class="form-label">

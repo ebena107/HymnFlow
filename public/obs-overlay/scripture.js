@@ -7,6 +7,9 @@
   const refEl = document.getElementById('reference');
   const badgeEl = document.getElementById('translation');
   const verseEl = document.getElementById('verse');
+  const logoEl = document.getElementById('logo');
+  const logoImg = document.getElementById('logoImg');
+  const LOGO_KEY = 'hymnflow-scripture-logo';
 
   // Nothing from the stored command is used as a class name or font without being listed here.
   const TEMPLATES = ['classic', 'full', 'compact', 'split'];
@@ -44,12 +47,26 @@
     }
   }
 
+  // The picture is stored by the dock as an image data URL; anything else is ignored.
+  function applyLogo(s) {
+    const data = localStorage.getItem(LOGO_KEY) || '';
+    const on = s.scriptureLogo === true && /^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,/.test(data);
+    logoEl.hidden = !on;
+    if (on && logoImg.getAttribute('src') !== data) logoImg.src = data;
+    if (!on) logoImg.removeAttribute('src');
+    const size = typeof s.scriptureLogoSize === 'number' ? Math.max(60, Math.min(300, s.scriptureLogoSize)) : 120;
+    root.style.setProperty('--logo-size', size + 'px');
+    root.classList.toggle('logo-right', on && s.scriptureLogoSide === 'right');
+  }
+
   function show(cmd) {
     const s = cmd.settings || {};
     clearTimeout(hideTimer);
     const wasVisible = visible;
     const template = oneOf(TEMPLATES, s.scriptureTemplate);
     root.className = `scripture ${template} align-${oneOf(ALIGNS, s.scriptureAlign)} ${oneOf(POSITIONS, s.scriptureLayerPosition)}`;
+
+    applyLogo(s);
 
     const showRef = s.scriptureShowReference !== false;
     refEl.textContent = showRef ? String(cmd.reference || '') : '';
@@ -64,6 +81,8 @@
     verseEl.style.fontSize = size + 'px';
     verseEl.textContent = Array.isArray(cmd.lines) ? cmd.lines.join('\n') : String(cmd.lines || '');
     fit();
+    // a picture that is still loading changes the height once it arrives
+    if (logoImg.src && !logoImg.complete) logoImg.addEventListener('load', fit, { once: true });
 
     visible = true;
     // Animate only on the way in: turning a page or restyling must not make the box jump.
@@ -103,6 +122,8 @@
 
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY) apply(e.newValue);
+    // a new or removed picture reaches the verse that is on screen
+    if (e.key === LOGO_KEY && visible) apply(localStorage.getItem(STORAGE_KEY));
   });
   window.addEventListener('resize', () => { if (visible) apply(localStorage.getItem(STORAGE_KEY)); });
 

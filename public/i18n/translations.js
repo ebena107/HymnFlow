@@ -607,7 +607,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Scripture layer: on screen",
       "off": "Scripture layer: hidden",
       "hidden": "Scripture layer hidden",
-      "failed": "Could not update the scripture layer: {error}"
+      "failed": "Could not update the scripture layer: {error}",
+      "logoTitle": "Logo or picture",
+      "chooseLogo": "Choose picture…",
+      "removeLogo": "Remove",
+      "showLogo": "Show it beside the verse",
+      "logoSide": "Side",
+      "logoSize": "Width",
+      "logoHint": "PNG, JPG, GIF (animated), WebP or SVG, up to 1.5 MB. It stays on this computer and is not part of backups.",
+      "logoBadFile": "Choose a PNG, JPG, GIF, WebP or SVG picture.",
+      "logoTooLarge": "That picture is too large. Use one under 1.5 MB.",
+      "right": "Right"
     }
   },
   "es": {
@@ -1215,7 +1225,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Capa de Escrituras: en pantalla",
       "off": "Capa de Escrituras: oculta",
       "hidden": "Capa de Escrituras ocultada",
-      "failed": "No se pudo actualizar la capa de Escrituras: {error}"
+      "failed": "No se pudo actualizar la capa de Escrituras: {error}",
+      "logoTitle": "Logotipo o imagen",
+      "chooseLogo": "Elegir imagen…",
+      "removeLogo": "Quitar",
+      "showLogo": "Mostrarla junto al versículo",
+      "logoSide": "Lado",
+      "logoSize": "Ancho",
+      "logoHint": "PNG, JPG, GIF (animado), WebP o SVG, hasta 1,5 MB. Se queda en este equipo y no entra en las copias de seguridad.",
+      "logoBadFile": "Elige una imagen PNG, JPG, GIF, WebP o SVG.",
+      "logoTooLarge": "La imagen es demasiado grande. Usa una de menos de 1,5 MB.",
+      "right": "Derecha"
     }
   },
   "fr": {
@@ -1823,7 +1843,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Calque des Écritures : à l’écran",
       "off": "Calque des Écritures : masqué",
       "hidden": "Calque des Écritures masqué",
-      "failed": "Impossible de mettre à jour le calque des Écritures : {error}"
+      "failed": "Impossible de mettre à jour le calque des Écritures : {error}",
+      "logoTitle": "Logo ou image",
+      "chooseLogo": "Choisir une image…",
+      "removeLogo": "Retirer",
+      "showLogo": "L’afficher à côté du verset",
+      "logoSide": "Côté",
+      "logoSize": "Largeur",
+      "logoHint": "PNG, JPG, GIF (animé), WebP ou SVG, jusqu’à 1,5 Mo. Elle reste sur cet ordinateur et n’est pas incluse dans les sauvegardes.",
+      "logoBadFile": "Choisissez une image PNG, JPG, GIF, WebP ou SVG.",
+      "logoTooLarge": "Cette image est trop grande. Utilisez-en une de moins de 1,5 Mo.",
+      "right": "Droite"
     }
   },
   "ko": {
@@ -2431,7 +2461,17 @@ window.HymnFlowTranslations = {
       "onScreen": "성경 레이어: 화면에 표시 중",
       "off": "성경 레이어: 숨김",
       "hidden": "성경 레이어를 숨겼습니다",
-      "failed": "성경 레이어를 업데이트할 수 없습니다: {error}"
+      "failed": "성경 레이어를 업데이트할 수 없습니다: {error}",
+      "logoTitle": "로고 또는 이미지",
+      "chooseLogo": "이미지 선택…",
+      "removeLogo": "제거",
+      "showLogo": "구절 옆에 표시",
+      "logoSide": "위치",
+      "logoSize": "너비",
+      "logoHint": "PNG, JPG, GIF(애니메이션), WebP 또는 SVG, 최대 1.5MB. 이 컴퓨터에만 저장되며 백업에는 포함되지 않습니다.",
+      "logoBadFile": "PNG, JPG, GIF, WebP 또는 SVG 이미지를 선택하세요.",
+      "logoTooLarge": "이미지가 너무 큽니다. 1.5MB 미만의 이미지를 사용하세요.",
+      "right": "오른쪽"
     }
   },
   "pt": {
@@ -3039,7 +3079,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Camada da Escritura: na tela",
       "off": "Camada da Escritura: oculta",
       "hidden": "Camada da Escritura ocultada",
-      "failed": "Não foi possível atualizar a camada da Escritura: {error}"
+      "failed": "Não foi possível atualizar a camada da Escritura: {error}",
+      "logoTitle": "Logotipo ou imagem",
+      "chooseLogo": "Escolher imagem…",
+      "removeLogo": "Remover",
+      "showLogo": "Mostrar ao lado do versículo",
+      "logoSide": "Lado",
+      "logoSize": "Largura",
+      "logoHint": "PNG, JPG, GIF (animado), WebP ou SVG, até 1,5 MB. Fica neste computador e não entra nas cópias de segurança.",
+      "logoBadFile": "Escolha uma imagem PNG, JPG, GIF, WebP ou SVG.",
+      "logoTooLarge": "A imagem é grande demais. Use uma com menos de 1,5 MB.",
+      "right": "Direita"
     }
   },
   "sw": {
@@ -3647,7 +3697,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Tabaka la maandiko: liko kwenye skrini",
       "off": "Tabaka la maandiko: limefichwa",
       "hidden": "Tabaka la maandiko limefichwa",
-      "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}"
+      "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}",
+      "logoTitle": "Nembo au picha",
+      "chooseLogo": "Chagua picha…",
+      "removeLogo": "Ondoa",
+      "showLogo": "Ionyeshe kando ya mstari",
+      "logoSide": "Upande",
+      "logoSize": "Upana",
+      "logoHint": "PNG, JPG, GIF (yenye mwendo), WebP au SVG, hadi MB 1.5. Inabaki kwenye kompyuta hii na haimo kwenye nakala rudufu.",
+      "logoBadFile": "Chagua picha ya PNG, JPG, GIF, WebP au SVG.",
+      "logoTooLarge": "Picha ni kubwa mno. Tumia ya chini ya MB 1.5.",
+      "right": "Kulia"
     }
   },
   "tl": {
@@ -4255,7 +4315,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Layer ng Kasulatan: nasa screen",
       "off": "Layer ng Kasulatan: nakatago",
       "hidden": "Itinago ang layer ng Kasulatan",
-      "failed": "Hindi ma-update ang layer ng Kasulatan: {error}"
+      "failed": "Hindi ma-update ang layer ng Kasulatan: {error}",
+      "logoTitle": "Logo o larawan",
+      "chooseLogo": "Pumili ng larawan…",
+      "removeLogo": "Alisin",
+      "showLogo": "Ipakita sa tabi ng talata",
+      "logoSide": "Gilid",
+      "logoSize": "Lapad",
+      "logoHint": "PNG, JPG, GIF (animated), WebP o SVG, hanggang 1.5 MB. Nananatili ito sa computer na ito at hindi kasama sa mga backup.",
+      "logoBadFile": "Pumili ng larawang PNG, JPG, GIF, WebP o SVG.",
+      "logoTooLarge": "Masyadong malaki ang larawan. Gumamit ng wala pang 1.5 MB.",
+      "right": "Kanan"
     }
   },
   "yo": {
@@ -4863,7 +4933,17 @@ window.HymnFlowTranslations = {
       "onScreen": "Ìpele ìwé mímọ́: wà lójú ìwòran",
       "off": "Ìpele ìwé mímọ́: ti pamọ́",
       "hidden": "A ti fi ìpele ìwé mímọ́ pamọ́",
-      "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}"
+      "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}",
+      "logoTitle": "Àmì tàbí àwòrán",
+      "chooseLogo": "Yan àwòrán…",
+      "removeLogo": "Yọ kúrò",
+      "showLogo": "Fi hàn lẹ́gbẹ̀ẹ́ ẹsẹ",
+      "logoSide": "Ẹ̀gbẹ́",
+      "logoSize": "Ìbú",
+      "logoHint": "PNG, JPG, GIF (alárinrin), WebP tàbí SVG, títí dé 1.5 MB. Ó wà lórí kọ̀ǹpútà yìí, kò sì sí nínú àwọn ẹ̀dà ìpamọ́.",
+      "logoBadFile": "Yan àwòrán PNG, JPG, GIF, WebP tàbí SVG.",
+      "logoTooLarge": "Àwòrán yìí tóbi jù. Lo èyí tó kéré sí 1.5 MB.",
+      "right": "Ọ̀tún"
     }
   },
   "zh": {
@@ -5471,7 +5551,17 @@ window.HymnFlowTranslations = {
       "onScreen": "经文图层：正在显示",
       "off": "经文图层：已隐藏",
       "hidden": "已隐藏经文图层",
-      "failed": "无法更新经文图层：{error}"
+      "failed": "无法更新经文图层：{error}",
+      "logoTitle": "标志或图片",
+      "chooseLogo": "选择图片…",
+      "removeLogo": "移除",
+      "showLogo": "显示在经文旁边",
+      "logoSide": "位置",
+      "logoSize": "宽度",
+      "logoHint": "PNG、JPG、GIF（动画）、WebP 或 SVG，最大 1.5 MB。仅保存在这台电脑上，不包含在备份中。",
+      "logoBadFile": "请选择 PNG、JPG、GIF、WebP 或 SVG 图片。",
+      "logoTooLarge": "图片太大。请使用小于 1.5 MB 的图片。",
+      "right": "靠右"
     }
   }
 };

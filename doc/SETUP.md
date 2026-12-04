@@ -50,7 +50,7 @@ The dock will appear in OBS (may take a moment to load).
    - ✅ **Refresh browser when scene becomes active**
 4. Click **OK**
 
-**Optional: a separate scripture overlay.** To keep Bible verses on screen independently of hymns and announcements, add a second Browser Source with the URL `file:///C:/HymnFlow/obs-overlay/scripture.html` (1920 × 1080), place it above the lyric source, then choose *Style → Scripture Display → Show scripture on → Separate scripture overlay* in the dock. The same panel picks the template, alignment and position. If both overlays are at the bottom they cover each other while both are up; move one to the top or middle.
+**Optional: a separate scripture overlay.** To keep Bible verses on screen independently of hymns and announcements, add a second Browser Source with the URL `file:///C:/HymnFlow/obs-overlay/scripture.html` (1920 × 1080), place it above the lyric source, then choose *Style → Scripture Display → Show scripture on → Separate scripture overlay* in the dock. The same panel picks the template, alignment and position, and can add a logo or picture (church logo, a cross) beside the verse. If both overlays are at the bottom they cover each other while both are up; move one to the top or middle.
 
 ---
 

@@ -603,6 +603,16 @@
     "onScreen": "Layer ng Kasulatan: nasa screen",
     "off": "Layer ng Kasulatan: nakatago",
     "hidden": "Itinago ang layer ng Kasulatan",
-    "failed": "Hindi ma-update ang layer ng Kasulatan: {error}"
+    "failed": "Hindi ma-update ang layer ng Kasulatan: {error}",
+    "logoTitle": "Logo o larawan",
+    "chooseLogo": "Pumili ng larawan…",
+    "removeLogo": "Alisin",
+    "showLogo": "Ipakita sa tabi ng talata",
+    "logoSide": "Gilid",
+    "logoSize": "Lapad",
+    "logoHint": "PNG, JPG, GIF (animated), WebP o SVG, hanggang 1.5 MB. Nananatili ito sa computer na ito at hindi kasama sa mga backup.",
+    "logoBadFile": "Pumili ng larawang PNG, JPG, GIF, WebP o SVG.",
+    "logoTooLarge": "Masyadong malaki ang larawan. Gumamit ng wala pang 1.5 MB.",
+    "right": "Kanan"
   }
 }

@@ -603,6 +603,16 @@
     "onScreen": "Camada da Escritura: na tela",
     "off": "Camada da Escritura: oculta",
     "hidden": "Camada da Escritura ocultada",
-    "failed": "Não foi possível atualizar a camada da Escritura: {error}"
+    "failed": "Não foi possível atualizar a camada da Escritura: {error}",
+    "logoTitle": "Logotipo ou imagem",
+    "chooseLogo": "Escolher imagem…",
+    "removeLogo": "Remover",
+    "showLogo": "Mostrar ao lado do versículo",
+    "logoSide": "Lado",
+    "logoSize": "Largura",
+    "logoHint": "PNG, JPG, GIF (animado), WebP ou SVG, até 1,5 MB. Fica neste computador e não entra nas cópias de segurança.",
+    "logoBadFile": "Escolha uma imagem PNG, JPG, GIF, WebP ou SVG.",
+    "logoTooLarge": "A imagem é grande demais. Use uma com menos de 1,5 MB.",
+    "right": "Direita"
   }
 }

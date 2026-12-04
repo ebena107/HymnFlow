@@ -167,6 +167,9 @@
     scriptureTemplate: 'classic',   // 'classic' | 'full' | 'compact' | 'split'
     scriptureAlign: 'left',         // 'left' | 'center'
     scriptureLayerPosition: 'bottom',
+    scriptureLogo: false,           // picture beside the verse (stored apart, under storageKeys.scriptureLogo)
+    scriptureLogoSide: 'left',
+    scriptureLogoSize: 120,
     confirmItemAdvance: true,     // last verse + Next asks for a second press before changing item
     // Collapsible panel states
     scripturePanelOpen: false,
@@ -184,6 +187,7 @@
     cmd: 'hymnflow-lowerthird-command',
     textslide: 'hymnflow-textslide-command',
     scripture: 'hymnflow-scripture-command',
+    scriptureLogo: 'hymnflow-scripture-logo',
     prefs: 'hymnflow-dock-settings',
     services: 'hymnflow-services'
   };
@@ -1980,7 +1984,71 @@
     updateScriptureLayerUI();
   }
 
+  // ── Logo or picture beside the verse ──────────────────────────────────────
+  const LOGO_TYPES = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
+  const LOGO_MAX_BYTES = 1500000;   // file size; the overlay keeps it in browser storage
+  const LOGO_MAX_SIDE = 600;        // larger pictures are scaled down: the tile is never that big on screen
+
+  const readAsDataUrl = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+  // Animated GIFs and SVGs are kept as they are; other pictures are scaled down to a sensible size.
+  async function logoDataUrl(file) {
+    const original = await readAsDataUrl(file);
+    if (file.type === 'image/gif' || file.type === 'image/svg+xml') return original;
+    const img = new Image();
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = original; });
+    const scale = Math.min(1, LOGO_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    if (scale === 1 && file.size <= 300000) return original;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', 0.9);
+  }
+
+  async function importLogo(file) {
+    if (!file) return;
+    if (!LOGO_TYPES.test(file.type)) { notify(t('scLayer.logoBadFile', 'Choose a PNG, JPG, GIF, WebP or SVG picture.')); return; }
+    if (file.size > LOGO_MAX_BYTES) { notify(t('scLayer.logoTooLarge', 'That picture is too large. Use one under 1.5 MB.')); return; }
+    try {
+      localStorage.setItem(storageKeys.scriptureLogo, await logoDataUrl(file));
+    } catch (err) {
+      console.error('[Logo Error]', err);
+      notify(err && err.name === 'QuotaExceededError'
+        ? t('scLayer.logoTooLarge', 'That picture is too large. Use one under 1.5 MB.')
+        : t('scLayer.logoBadFile', 'Choose a PNG, JPG, GIF, WebP or SVG picture.'));
+      return;
+    }
+    settings.scriptureLogo = true;
+    saveSettings();
+    updateScriptureLayerUI();
+    restyleScriptureLayer();
+  }
+
+  function removeLogo() {
+    localStorage.removeItem(storageKeys.scriptureLogo);
+    settings.scriptureLogo = false;
+    saveSettings();
+    updateScriptureLayerUI();
+    restyleScriptureLayer();
+  }
+
   function updateScriptureLayerUI() {
+    const logo = localStorage.getItem(storageKeys.scriptureLogo) || '';
+    const thumb = document.getElementById('scriptureLogoThumb');
+    if (thumb) {
+      thumb.hidden = !logo;
+      if (logo) thumb.src = logo; else thumb.removeAttribute('src');
+      document.getElementById('btnLogoRemove').disabled = !logo;
+      const show = document.getElementById('scriptureLogo');
+      show.disabled = !logo;
+      show.checked = !!logo && !!settings.scriptureLogo;
+    }
     const separate = separateScripture();
     const row = document.getElementById('scLayerRow');
     if (!row) return;
@@ -3496,6 +3564,29 @@
         restyleScriptureLayer();
       };
     });
+    document.getElementById('scriptureLogo').onchange = (e) => {
+      settings.scriptureLogo = e.target.checked;
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('scriptureLogoSide').onchange = (e) => {
+      settings.scriptureLogoSide = e.target.value === 'right' ? 'right' : 'left';
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('scriptureLogoSize').oninput = (e) => {
+      settings.scriptureLogoSize = parseInt(e.target.value, 10);
+      document.getElementById('scriptureLogoSizeValue').textContent = settings.scriptureLogoSize + 'px';
+      saveSettings();
+      restyleScriptureLayer();
+    };
+    document.getElementById('btnLogoChoose').onclick = () => document.getElementById('scriptureLogoFile').click();
+    document.getElementById('scriptureLogoFile').onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';   // choosing the same file again must still fire
+      await importLogo(file);
+    };
+    document.getElementById('btnLogoRemove').onclick = removeLogo;
     document.getElementById('btnScShow').onclick = showScriptureLayer;
     document.getElementById('btnScHide').onclick = () => {
       hideScriptureLayer();
@@ -4389,6 +4480,11 @@
       if (![...select.options].some(o => o.value === settings[id])) settings[id] = fallback;
       select.value = settings[id];
     });
+    document.getElementById('scriptureLogoSide').value = settings.scriptureLogoSide === 'right' ? 'right' : 'left';
+    const logoSize = typeof settings.scriptureLogoSize === 'number' ? Math.max(60, Math.min(300, settings.scriptureLogoSize)) : 120;
+    settings.scriptureLogoSize = logoSize;
+    document.getElementById('scriptureLogoSize').value = logoSize;
+    document.getElementById('scriptureLogoSizeValue').textContent = logoSize + 'px';
     document.getElementById('scriptureLayerUrl').textContent = new URL('../obs-overlay/scripture.html', location.href).href;
     updateScriptureLayerUI();
 

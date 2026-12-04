@@ -603,6 +603,16 @@
     "onScreen": "Scripture layer: on screen",
     "off": "Scripture layer: hidden",
     "hidden": "Scripture layer hidden",
-    "failed": "Could not update the scripture layer: {error}"
+    "failed": "Could not update the scripture layer: {error}",
+    "logoTitle": "Logo or picture",
+    "chooseLogo": "Choose picture…",
+    "removeLogo": "Remove",
+    "showLogo": "Show it beside the verse",
+    "logoSide": "Side",
+    "logoSize": "Width",
+    "logoHint": "PNG, JPG, GIF (animated), WebP or SVG, up to 1.5 MB. It stays on this computer and is not part of backups.",
+    "logoBadFile": "Choose a PNG, JPG, GIF, WebP or SVG picture.",
+    "logoTooLarge": "That picture is too large. Use one under 1.5 MB.",
+    "right": "Right"
   }
 }

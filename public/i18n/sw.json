@@ -603,6 +603,16 @@
     "onScreen": "Tabaka la maandiko: liko kwenye skrini",
     "off": "Tabaka la maandiko: limefichwa",
     "hidden": "Tabaka la maandiko limefichwa",
-    "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}"
+    "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}",
+    "logoTitle": "Nembo au picha",
+    "chooseLogo": "Chagua picha…",
+    "removeLogo": "Ondoa",
+    "showLogo": "Ionyeshe kando ya mstari",
+    "logoSide": "Upande",
+    "logoSize": "Upana",
+    "logoHint": "PNG, JPG, GIF (yenye mwendo), WebP au SVG, hadi MB 1.5. Inabaki kwenye kompyuta hii na haimo kwenye nakala rudufu.",
+    "logoBadFile": "Chagua picha ya PNG, JPG, GIF, WebP au SVG.",
+    "logoTooLarge": "Picha ni kubwa mno. Tumia ya chini ya MB 1.5.",
+    "right": "Kulia"
   }
 }
