@@ -580,5 +580,29 @@
     "countdownOn": "Ìkàsẹ́yìn ń lọ lọ́wọ́",
     "stopwatchOn": "Aago ìsìn ń lọ lọ́wọ́",
     "needConnection": "So pọ̀ mọ́ OBS (Style → OBS Connection) kí ìwò orí pèpéle lè gbà á."
+  },
+  "scLayer": {
+    "target": "Fi ìwé mímọ́ hàn lórí",
+    "targetMain": "Àtẹ àkọ́kọ́ (àtilẹ̀wá)",
+    "targetSeparate": "Àtẹ ìwé mímọ́ ọ̀tọ̀",
+    "sourceHint": "Nínú OBS, fi orísun Browser kejì kún un (1920 × 1080) pẹ̀lú àdírẹ́ẹ̀sì yìí:",
+    "template": "Àwòṣe",
+    "classic": "Àtijọ́: pẹpẹ ìtọ́kasí lórí ẹsẹ",
+    "full": "Pẹpẹ ìbú kíkún",
+    "compact": "Kékeré: ẹsẹ nìkan",
+    "split": "Pínpín: àpótí ọ̀tọ̀ọ̀tọ̀",
+    "align": "Ìtòsílẹ̀",
+    "left": "Òsì",
+    "center": "Àárín",
+    "position": "Ipò",
+    "bottom": "Ìsàlẹ̀",
+    "middle": "Àárín",
+    "top": "Òkè",
+    "show": "Fi hàn",
+    "hide": "Fi pamọ́",
+    "onScreen": "Ìpele ìwé mímọ́: wà lójú ìwòran",
+    "off": "Ìpele ìwé mímọ́: ti pamọ́",
+    "hidden": "A ti fi ìpele ìwé mímọ́ pamọ́",
+    "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}"
   }
 }

@@ -580,5 +580,29 @@
     "countdownOn": "Countdown running",
     "stopwatchOn": "Service timer running",
     "needConnection": "Connect to OBS (Style → OBS Connection) so the stage view receives this."
+  },
+  "scLayer": {
+    "target": "Show scripture on",
+    "targetMain": "Main overlay (default)",
+    "targetSeparate": "Separate scripture overlay",
+    "sourceHint": "In OBS, add a second Browser source (1920 × 1080) with this address:",
+    "template": "Template",
+    "classic": "Classic: reference bar above the verse",
+    "full": "Full width bar",
+    "compact": "Compact: verse only",
+    "split": "Split: separate boxes",
+    "align": "Alignment",
+    "left": "Left",
+    "center": "Centred",
+    "position": "Position",
+    "bottom": "Bottom",
+    "middle": "Middle",
+    "top": "Top",
+    "show": "Show",
+    "hide": "Hide",
+    "onScreen": "Scripture layer: on screen",
+    "off": "Scripture layer: hidden",
+    "hidden": "Scripture layer hidden",
+    "failed": "Could not update the scripture layer: {error}"
   }
 }

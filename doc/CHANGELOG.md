@@ -1,3 +1,12 @@
+## [Unreleased: after 2.12.0]
+
+### Added
+- **Separate scripture overlay.** *Style → Scripture Display → Show scripture on* can send Bible verses to their own Browser source (`obs-overlay/scripture.html`), independent of hymns, text slides and announcements. It has its own **Show** and **Hide** buttons under Quick Scripture; **Blank Screen**, **Emergency Clear** and service dividers still take everything down. The default stays the main overlay.
+- **Scripture templates** for that overlay: classic (reference bar above the verse), full width, compact (verse only) and split, each left-aligned or centred, at the bottom, middle or top.
+- The stage view shows a passage on the separate overlay next to the hymn, and the phone remote's Bible panel keeps stepping through it. The remote's big **Verse** buttons stay with the hymn while one is on screen.
+
+---
+
 ## [Unreleased]
 
 ### Added

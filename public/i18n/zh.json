@@ -580,5 +580,29 @@
     "countdownOn": "倒计时进行中",
     "stopwatchOn": "聚会计时进行中",
     "needConnection": "请连接到 OBS（样式 → OBS 连接），舞台视图才能收到。"
+  },
+  "scLayer": {
+    "target": "经文显示位置",
+    "targetMain": "主叠加层（默认）",
+    "targetSeparate": "独立的经文叠加层",
+    "sourceHint": "在 OBS 中添加第二个浏览器源（1920 × 1080），地址如下：",
+    "template": "模板",
+    "classic": "经典：经文上方为出处栏",
+    "full": "全宽横栏",
+    "compact": "简洁：仅经文",
+    "split": "分栏：独立方框",
+    "align": "对齐方式",
+    "left": "靠左",
+    "center": "居中",
+    "position": "位置",
+    "bottom": "底部",
+    "middle": "中间",
+    "top": "顶部",
+    "show": "显示",
+    "hide": "隐藏",
+    "onScreen": "经文图层：正在显示",
+    "off": "经文图层：已隐藏",
+    "hidden": "已隐藏经文图层",
+    "failed": "无法更新经文图层：{error}"
   }
 }

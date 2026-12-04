@@ -5,7 +5,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 
 body {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   font: 20px/1.3 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   cursor: default;
@@ -16,8 +16,12 @@ body.idle { cursor: none; }
 .top { grid-row: 1; }
 .note { grid-row: 2; background: #ffd166; color: #111; font-weight: 800; font-size: clamp(24px, 4vw, 52px); line-height: 1.2; text-align: center; padding: 12px 28px; overflow-wrap: anywhere; }
 .note[hidden], .timer[hidden] { display: none; }
-.stage { grid-row: 3; }
-.bottom { grid-row: 4; }
+.layer { grid-row: 3; padding: 10px 28px; border-bottom: 1px solid #222; }
+.layer[hidden] { display: none; }
+.layer-ref { color: var(--accent); font-size: 20px; font-weight: 800; }
+.layer-text { font-size: clamp(18px, 2.6vw, 34px); max-height: 3.9em; overflow: hidden; overflow-wrap: anywhere; }
+.stage { grid-row: 4; }
+.bottom { grid-row: 5; }
 .timer { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
 .timer.over { color: #ff8080; }
 

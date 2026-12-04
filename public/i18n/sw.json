@@ -580,5 +580,29 @@
     "countdownOn": "Kuhesabu kunaendelea",
     "stopwatchOn": "Kipima muda cha ibada kinaendelea",
     "needConnection": "Unganisha na OBS (Mtindo → Muunganisho wa OBS) ili mwonekano wa jukwaa upokee hili."
+  },
+  "scLayer": {
+    "target": "Onyesha maandiko kwenye",
+    "targetMain": "Mwekeleo mkuu (chaguo-msingi)",
+    "targetSeparate": "Mwekeleo tofauti wa maandiko",
+    "sourceHint": "Katika OBS, ongeza chanzo cha pili cha Kivinjari (1920 × 1080) chenye anwani hii:",
+    "template": "Kiolezo",
+    "classic": "Cha kawaida: upau wa rejeleo juu ya mstari",
+    "full": "Upau wa upana wote",
+    "compact": "Kifupi: mstari pekee",
+    "split": "Kilichogawanywa: visanduku tofauti",
+    "align": "Mpangilio",
+    "left": "Kushoto",
+    "center": "Katikati",
+    "position": "Mahali",
+    "bottom": "Chini",
+    "middle": "Katikati",
+    "top": "Juu",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "onScreen": "Tabaka la maandiko: liko kwenye skrini",
+    "off": "Tabaka la maandiko: limefichwa",
+    "hidden": "Tabaka la maandiko limefichwa",
+    "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}"
   }
 }

@@ -67,6 +67,13 @@
   }
   setInterval(renderTimer, 250);
 
+  // Scripture on its own layer while something else is on the main overlay.
+  function renderLayer(layer) {
+    $('layer').hidden = !layer;
+    $('layerRef').textContent = layer ? [layer.reference, layer.translation].filter(Boolean).join(' · ') : '';
+    $('layerText').textContent = layer ? layer.lines.join(' ') : '';
+  }
+
   function render() {
     renderExtras();                 // first: the message changes the room left for the verse
     const cur = $('current');
@@ -81,6 +88,7 @@
       cur.className = 'current waiting';
       cur.textContent = status === 'connected' ? '' : t('stage.connectHint');
       $('next').textContent = ''; $('service').textContent = '';
+      renderLayer(null);
       fit(); return;
     }
 
@@ -107,6 +115,7 @@
       $('meta').textContent = '';
     }
 
+    renderLayer(state.layer);
     $('next').textContent = hymn && hymn.next && !(live && live.kind !== 'hymn') ? t('stage.next') + ':\n' + hymn.next : '';
     const sv = state.service;
     $('service').textContent = sv ? t('remote.serviceItem', { n: Math.max(sv.index + 1, 0), total: sv.total }) + (sv.next ? ' · ' + t('remote.nextItem', { label: sv.next }) : '') : '';

@@ -395,6 +395,50 @@ H.requireBrowserOrSkip();
     }
   });
 
+  suite.test('separate scripture overlay: the Bible panel steps it while the Verse buttons stay with the hymn', async () => {
+    const onLayer = async () => JSON.parse(await dock.eval("localStorage.getItem('hymnflow-scripture-command') || '{}'"));
+    await loadFixtures();
+    await dock.eval("(() => { const s = document.getElementById('scriptureTarget'); s.value = 'separate'; s.dispatchEvent(new Event('change')); })()");
+    await dock.eval("document.getElementById('btnBlank').click(); [...document.querySelectorAll('#hymnList .list-item')].find((e) => e.textContent.includes('Amazing Grace')).click(); document.getElementById('displayToggle').click()");
+    await phone.waitFor("document.getElementById('nowTitle').textContent === 'Amazing Grace'");
+    await phone.eval("document.getElementById('biblePanel').open = true");
+    await typeRef('John 3:1-2');
+    await tap(phone, '#btnLookup');
+    await phone.waitFor("!document.getElementById('btnShowVerse').disabled");
+    await tap(phone, '#btnShowVerse');
+    await phone.waitFor("!document.getElementById('biblePages').hidden && /John 3:1-2/.test(document.getElementById('nowMeta').textContent)");
+    assert.equal(await phone.eval("document.getElementById('nowTitle').textContent"), 'Amazing Grace');
+    await stage.goto(server.url + '/stage/index.html');
+    await stage.waitFor("!document.getElementById('layer').hidden && /John 3:1-2/.test(document.getElementById('layerRef').textContent)");
+    assert.equal(await stage.eval("document.getElementById('title').textContent"), 'Amazing Grace');
+
+    // the big Verse button moves the hymn and leaves the passage alone
+    const passage = (await onLayer()).lines.join(' ');
+    const verse = await dock.eval("document.getElementById('verseInfo').textContent");
+    await tap(phone, '[data-action="next_verse"]');
+    await dock.waitFor(`document.getElementById('verseInfo').textContent !== ${JSON.stringify(verse)}`);
+    assert.equal((await onLayer()).lines.join(' '), passage);
+
+    // the Bible panel's button moves the passage
+    await tap(phone, '#btnBibleNext');
+    await dock.waitFor(`(JSON.parse(localStorage.getItem('hymnflow-scripture-command')).lines || []).join(' ') !== ${JSON.stringify(passage)}`);
+
+    // with the hymn off, the passage is what is live
+    await tap(phone, '[data-action="toggle_display"]');
+    await phone.waitFor("document.getElementById('nowTitle').textContent.startsWith('John 3')");
+    await stage.waitFor("document.getElementById('layer').hidden && document.getElementById('title').textContent.startsWith('John 3')");
+
+    await tap(phone, '[data-action="blank"]');
+    await phone.waitFor("document.getElementById('biblePages').hidden");
+    obs.broadcast({ source: 'hymnflow', action: 'scripture_verse', step: 1 });
+    await dock.sleep(500);
+    assert.equal((await onLayer()).type, 'hide');
+    for (const page of [stage, phone, dock]) {
+      assert.deepEqual(page.errors, [], page.errors.join(' | '));
+      assert.deepEqual(page.violations, [], page.violations.join(' | '));
+    }
+  });
+
   const failed = await suite.run();
   for (const b of [dockBrowser, phoneBrowser, stageBrowser]) await b.close();
   await obs.close(); await server.close();

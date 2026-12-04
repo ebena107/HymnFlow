@@ -580,5 +580,29 @@
     "countdownOn": "Tumatakbo ang countdown",
     "stopwatchOn": "Tumatakbo ang timer ng serbisyo",
     "needConnection": "Kumonekta sa OBS (Style → OBS Connection) para matanggap ito ng stage view."
+  },
+  "scLayer": {
+    "target": "Ipakita ang Kasulatan sa",
+    "targetMain": "Pangunahing overlay (default)",
+    "targetSeparate": "Hiwalay na overlay para sa Kasulatan",
+    "sourceHint": "Sa OBS, magdagdag ng ikalawang Browser source (1920 × 1080) na may address na ito:",
+    "template": "Template",
+    "classic": "Klasiko: bar ng sanggunian sa itaas ng talata",
+    "full": "Bar na buong lapad",
+    "compact": "Siksik: talata lang",
+    "split": "Hati: magkahiwalay na kahon",
+    "align": "Pagkakahanay",
+    "left": "Kaliwa",
+    "center": "Nakagitna",
+    "position": "Posisyon",
+    "bottom": "Ibaba",
+    "middle": "Gitna",
+    "top": "Itaas",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "onScreen": "Layer ng Kasulatan: nasa screen",
+    "off": "Layer ng Kasulatan: nakatago",
+    "hidden": "Itinago ang layer ng Kasulatan",
+    "failed": "Hindi ma-update ang layer ng Kasulatan: {error}"
   }
 }

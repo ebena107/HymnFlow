@@ -10,6 +10,7 @@ HymnFlow is a browser-based OBS Studio plugin for displaying hymns and scripture
 - 📅 **Full Service Planning** — Build and save service orders with Hymns, Scripture, Announcements, and Dividers; drag-and-drop reorder, duplicate services, notes/cues per item
 - 📖 **Multi-Translation Bible Lookup** — Plug-and-play: KJV auto-loads on first run; drop in any Bible you have the right to use; Quick Scripture panel for live verse lookup (flexible references: `John 3:16`, `Rom 8:28-30`, `Rom 8 28 30`, `Juan 3:16`); persistent via IndexedDB
 - 📜 **Scripture Display Styling** — Dedicated serif look for scripture with reference header + translation badge, all customizable: font, italics, header/badge visibility, independent size
+- 🪧 **Separate Scripture Overlay** — Optional second browser source for Bible verses, independent of hymns, with four templates (classic, full width, compact, split)
 - ⌨️ **Keyboard Navigation** — Arrow keys for verse/line navigation; `[` / `]` for service items; configurable global hotkeys via OBS (11 actions incl. Blank, Clear, Chorus, Restore)
 - 🎛️ **Global OBS Hotkeys** — Control HymnFlow from any OBS window via obs-websocket + included Python script; hotkeys registered natively in OBS Settings → Hotkeys
 - 🎨 **Customizable Styling** — Fonts, colors, text effects, backgrounds, animations, position
@@ -51,6 +52,8 @@ Width  : 1920   Height : 1080
 ✅ Shutdown source when not visible
 ✅ Refresh browser when scene becomes active
 ```
+
+Optional: for Bible verses that stay up independently of hymns, add a second Browser Source for `obs-overlay/scripture.html` and choose *Style → Scripture Display → Show scripture on → Separate scripture overlay*.
 
 ### Step 3: Import Hymns
 

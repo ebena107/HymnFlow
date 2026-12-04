@@ -580,5 +580,29 @@
     "countdownOn": "Contagem regressiva em andamento",
     "stopwatchOn": "Cronômetro do culto em andamento",
     "needConnection": "Conecte-se ao OBS (Estilo → Conexão OBS) para que a visão de palco receba isto."
+  },
+  "scLayer": {
+    "target": "Mostrar a Escritura em",
+    "targetMain": "Sobreposição principal (padrão)",
+    "targetSeparate": "Sobreposição separada para a Escritura",
+    "sourceHint": "No OBS, adicione uma segunda fonte de navegador (1920 × 1080) com este endereço:",
+    "template": "Modelo",
+    "classic": "Clássico: barra de referência acima do versículo",
+    "full": "Barra de largura total",
+    "compact": "Compacto: só o versículo",
+    "split": "Dividido: caixas separadas",
+    "align": "Alinhamento",
+    "left": "À esquerda",
+    "center": "Centralizado",
+    "position": "Posição",
+    "bottom": "Embaixo",
+    "middle": "No meio",
+    "top": "Em cima",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "onScreen": "Camada da Escritura: na tela",
+    "off": "Camada da Escritura: oculta",
+    "hidden": "Camada da Escritura ocultada",
+    "failed": "Não foi possível atualizar a camada da Escritura: {error}"
   }
 }

@@ -275,6 +275,11 @@
           <button id="btnQsDisplay" class="btn btn-add" data-i18n="quickScripture.displayButton">Display</button>
           <button id="btnQsClear" class="btn btn-secondary" data-i18n="quickScripture.clearButton">Clear</button>
         </div>
+        <div id="scLayerRow" class="sc-layer-row" hidden>
+          <span id="scLayerState" class="sc-layer-state" role="status">Scripture layer: hidden</span>
+          <button id="btnScShow" class="btn btn-secondary" type="button" data-i18n="scLayer.show">Show</button>
+          <button id="btnScHide" class="btn btn-secondary" type="button" data-i18n="scLayer.hide">Hide</button>
+        </div>
         <label class="checkbox-label qs-auto" title="Skip the confidence preview: planned scripture items go straight to the overlay when activated" data-i18n-title="ui.skip_the_confidence_preview_planned_scripture">
           <input type="checkbox" id="qsAutoDisplay"> <span data-i18n="ui.auto_display_planned_scripture">Auto-display planned scripture</span>
         </label>
@@ -433,6 +438,43 @@
           <h3 data-i18n="ui.scripture_display">Scripture Display</h3>
         </summary>
         <div class="styles-form">
+          <label class="form-label">
+            <span data-i18n="scLayer.target">Show scripture on</span>
+            <select id="scriptureTarget" class="form-select">
+              <option value="main" data-i18n="scLayer.targetMain">Main overlay (default)</option>
+              <option value="separate" data-i18n="scLayer.targetSeparate">Separate scripture overlay</option>
+            </select>
+          </label>
+
+          <div id="scriptureLayerOptions" class="sc-layer-options" hidden>
+            <p class="sc-layer-hint" data-i18n="scLayer.sourceHint">In OBS, add a second Browser source (1920 × 1080) with this address:</p>
+            <code id="scriptureLayerUrl" class="sc-layer-url"></code>
+            <label class="form-label">
+              <span data-i18n="scLayer.template">Template</span>
+              <select id="scriptureTemplate" class="form-select">
+                <option value="classic" data-i18n="scLayer.classic">Classic: reference bar above the verse</option>
+                <option value="full" data-i18n="scLayer.full">Full width bar</option>
+                <option value="compact" data-i18n="scLayer.compact">Compact: verse only</option>
+                <option value="split" data-i18n="scLayer.split">Split: separate boxes</option>
+              </select>
+            </label>
+            <label class="form-label">
+              <span data-i18n="scLayer.align">Alignment</span>
+              <select id="scriptureAlign" class="form-select">
+                <option value="left" data-i18n="scLayer.left">Left</option>
+                <option value="center" data-i18n="scLayer.center">Centred</option>
+              </select>
+            </label>
+            <label class="form-label">
+              <span data-i18n="scLayer.position">Position</span>
+              <select id="scriptureLayerPosition" class="form-select">
+                <option value="bottom" data-i18n="scLayer.bottom">Bottom</option>
+                <option value="middle" data-i18n="scLayer.middle">Middle</option>
+                <option value="top" data-i18n="scLayer.top">Top</option>
+              </select>
+            </label>
+          </div>
+
           <label class="form-label">
             <span data-i18n="ui.scripture_font">Scripture font</span>
             <select id="scriptureFontFamily" class="form-select">

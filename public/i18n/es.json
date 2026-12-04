@@ -580,5 +580,29 @@
     "countdownOn": "Cuenta atrás en marcha",
     "stopwatchOn": "Cronómetro del servicio en marcha",
     "needConnection": "Conéctate a OBS (Estilo → Conexión OBS) para que la vista de escenario lo reciba."
+  },
+  "scLayer": {
+    "target": "Mostrar las Escrituras en",
+    "targetMain": "Superposición principal (predeterminada)",
+    "targetSeparate": "Superposición aparte para las Escrituras",
+    "sourceHint": "En OBS, añade una segunda fuente de navegador (1920 × 1080) con esta dirección:",
+    "template": "Plantilla",
+    "classic": "Clásica: barra de referencia sobre el versículo",
+    "full": "Barra de ancho completo",
+    "compact": "Compacta: solo el versículo",
+    "split": "Dividida: cuadros separados",
+    "align": "Alineación",
+    "left": "Izquierda",
+    "center": "Centrado",
+    "position": "Posición",
+    "bottom": "Abajo",
+    "middle": "Centro",
+    "top": "Arriba",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "onScreen": "Capa de Escrituras: en pantalla",
+    "off": "Capa de Escrituras: oculta",
+    "hidden": "Capa de Escrituras ocultada",
+    "failed": "No se pudo actualizar la capa de Escrituras: {error}"
   }
 }

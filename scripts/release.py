@@ -84,6 +84,7 @@ VERSIONED_FILES = [
 JS_SYNTAX_CHECK = [
     "public/obs-dock/obs-dock.js",
     "public/obs-overlay/overlay.js",
+    "public/obs-overlay/scripture.js",
     "public/remote/hfws.js",
     "public/remote/remote.js",
     "public/stage/stage.js",

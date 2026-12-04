@@ -162,6 +162,11 @@
     scriptureCustomSize: false,
     scriptureFontSize: 44,
     scriptureAutoDisplay: false,  // planned scripture items go live on activation
+    // Separate scripture layer (obs-overlay/scripture.html)
+    scriptureTarget: 'main',        // 'main' (lyric overlay) | 'separate' (own browser source)
+    scriptureTemplate: 'classic',   // 'classic' | 'full' | 'compact' | 'split'
+    scriptureAlign: 'left',         // 'left' | 'center'
+    scriptureLayerPosition: 'bottom',
     confirmItemAdvance: true,     // last verse + Next asks for a second press before changing item
     // Collapsible panel states
     scripturePanelOpen: false,
@@ -178,6 +183,7 @@
     hymns: 'hymnflow-hymns',
     cmd: 'hymnflow-lowerthird-command',
     textslide: 'hymnflow-textslide-command',
+    scripture: 'hymnflow-scripture-command',
     prefs: 'hymnflow-dock-settings',
     services: 'hymnflow-services'
   };
@@ -565,7 +571,8 @@
 
   function captureLive() {
     if (!currentHymn && !qsChunks.length) return;
-    if (!isDisplaying && lastLive) return;   // don't overwrite a good capture with "nothing live"
+    const onLayer = !!readScriptureLayer();
+    if (!isDisplaying && !onLayer && lastLive) return;   // don't overwrite a good capture with "nothing live"
     const refEl = document.getElementById('qsRef');
     lastLive = {
       hymnId: currentHymn ? currentHymn.id : null,
@@ -574,7 +581,8 @@
       offset: currentLineOffset,
       displaying: isDisplaying,
       serviceIdx: currentServiceItemIndex,
-      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, pos: qsPos, ref: refEl ? refEl.value.trim() : '' } : null
+      // `hidden`: the separate layer was already down, so Restore must not put it up
+      qs: qsChunks.length ? { chunks: qsChunks.slice(), idx: qsChunkIdx, pos: qsPos, ref: refEl ? refEl.value.trim() : '', hidden: separateScripture() && !onLayer } : null
     };
     updateRestoreButton();
   }
@@ -608,8 +616,10 @@
       qsChunks = snap.qs.chunks;
       qsChunkIdx = snap.qs.idx;
       qsPos = snap.qs.pos;
-      sendScriptureToOverlay(snap.qs.ref, qsChunks[qsChunkIdx]);
-      previewScripture(snap.qs.ref, qsChunks[qsChunkIdx]);
+      if (!snap.qs.hidden) {
+        sendScriptureToOverlay(snap.qs.ref, qsChunks[qsChunkIdx]);
+        previewScripture(snap.qs.ref, qsChunks[qsChunkIdx]);
+      }
       updateQsControls();
     }
     statusEl.textContent = t('operator.restored', 'Restored what was on screen');
@@ -854,6 +864,7 @@
         if (isDisplaying && currentHymn && !textSlideOnTop()) {
           sendCommand('show');
         }
+        restyleScriptureLayer();
       } catch (err) {
         console.error('[Settings Save Error]', err);
         if (err.name === 'QuotaExceededError') {
@@ -1009,13 +1020,21 @@
         next: idx + 1 < items.length ? itemDisplayLabel(items[idx + 1]) : '',
       };
     }
+    // The separate scripture layer. With the main overlay dark it is what is live; with
+    // something on both, it is reported beside it as `layer`.
+    const slideOnLayer = readScriptureLayer();
+    const onLayer = slideOnLayer ? { kind: 'scripture', title: '', reference: slideOnLayer.reference || '', translation: slideOnLayer.translation || '', lines: slideOnLayer.lines || [], verse: 0, total: 0, chorus: false } : null;
+    if (!live) live = onLayer;
     // Position within the scripture on screen, so the remote can offer page and verse buttons.
     // `verses` tells the remote this dock can step on to the neighbouring verse.
-    const scripture = live && live.kind === 'scripture' && qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length, verses: !!qsPos } : null;
+    const stepping = qsChunks.length ? { page: qsChunkIdx + 1, pages: qsChunks.length, verses: !!qsPos } : null;
+    const scripture = live && live.kind === 'scripture' ? stepping : null;
+    // Kept apart from `scripture`: while a hymn is up, the remote's Verse buttons stay with the hymn.
+    const layer = onLayer && live !== onLayer ? { reference: onLayer.reference, translation: onLayer.translation, lines: onLayer.lines, step: stepping } : null;
     // `now` is this computer's clock: the stage device uses it to correct for its own
     const { note, timer } = getStageExtras();
     const stage = { note, timer };
-    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, stage };
+    return { source: 'hymnflow-state', v: 1, now: Date.now(), display: !!isDisplaying, live, hymn, service, scripture, layer, stage };
   }
 
   function broadcastEvent(eventData) {
@@ -1113,8 +1132,13 @@
   }
 
   // Page through a passage only while it is on screen, so a stray tap cannot bring back a blanked one.
+  function scriptureOnScreen() {
+    const state = buildState();
+    return !!(state.scripture || (state.layer && state.layer.step));
+  }
+
   function remoteScripturePage(step) {
-    if (!buildState().scripture) { broadcastState(); return; }
+    if (!scriptureOnScreen()) { broadcastState(); return; }
     if (step > 0) qsNext(); else qsPrev();
   }
 
@@ -1122,7 +1146,7 @@
   // then on to the neighbouring verse of the Bible. Like paging, only while it is on screen.
   function remoteScriptureVerse(data) {
     const step = data.step;
-    if ((step !== 1 && step !== -1) || !buildState().scripture) { broadcastState(); return; }
+    if ((step !== 1 && step !== -1) || !scriptureOnScreen()) { broadcastState(); return; }
     if (step > 0 && qsChunkIdx < qsChunks.length - 1) { qsNext(); return; }
     if (step < 0 && qsChunkIdx > 0) { qsPrev(); return; }
     const next = window.HymnFlowBibleLookup?.adjacent(qsPos, step);
@@ -1812,10 +1836,23 @@
     if (statusEl) statusEl.textContent = window.HymnFlowI18n ? window.HymnFlowI18n.getTranslation('textSlide.sent') : 'Text slide sent';
   }
 
-  function clearTextSlide() {
+  function resetQuickScripture() {
     qsChunks = [];
     qsChunkIdx = 0;
     updateQsControls();
+  }
+
+  // Quick Scripture's own Clear. With a separate layer it leaves the main overlay alone.
+  function clearQuickScripture() {
+    if (!separateScripture()) { clearTextSlide(); return; }
+    resetQuickScripture();
+    hideScriptureLayer();
+    statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
+  }
+
+  function clearTextSlide() {
+    // a text slide shares the main overlay with scripture only when there is no separate layer
+    if (!separateScripture()) resetQuickScripture();
     try {
       localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
       scheduleBroadcast();
@@ -1872,7 +1909,88 @@
     lastLive = null;
     updateRestoreButton();
     const { reference, translation } = splitReferenceTranslation(rawRef);
-    sendOverlayTextSlide(text, { reference, translation, scripture: true });
+    if (separateScripture()) {
+      writeScriptureLayer({ type: 'scripture', v: 1, reference, translation, lines: String(text).split('\n') });
+    } else {
+      sendOverlayTextSlide(text, { reference, translation, scripture: true });
+    }
+  }
+
+  // ── Separate scripture layer ──────────────────────────────────────────────
+  function separateScripture() { return settings.scriptureTarget === 'separate'; }
+
+  // The command for the verse on the layer, or null while the layer is hidden.
+  function readScriptureLayer() {
+    try {
+      const cmd = JSON.parse(localStorage.getItem(storageKeys.scripture) || 'null');
+      return cmd && cmd.type === 'scripture' ? cmd : null;
+    } catch (e) { return null; }
+  }
+
+  function writeScriptureLayer(command) {
+    try {
+      localStorage.setItem(storageKeys.scripture, JSON.stringify(Object.assign({}, command, { settings: getSettingsSnapshot(), timestamp: Date.now() })));
+      scheduleBroadcast();
+      updateScriptureLayerUI();
+    } catch (err) {
+      console.error('[Scripture Layer Error]', err);
+      statusEl.textContent = t('scLayer.failed', 'Could not update the scripture layer: {error}', { error: err.message });
+    }
+  }
+
+  function hideScriptureLayer() {
+    if (readScriptureLayer()) writeScriptureLayer({ type: 'hide' });
+  }
+
+  // Style changes reach the verse that is up; a hidden layer stays hidden.
+  function restyleScriptureLayer() {
+    const cmd = readScriptureLayer();
+    if (cmd && JSON.stringify(cmd.settings) !== JSON.stringify(getSettingsSnapshot())) writeScriptureLayer(cmd);
+  }
+
+  // Puts the current page back up without losing the place in the passage.
+  function showScriptureLayer() {
+    if (!qsChunks.length) { displayQuickScripture(); return; }
+    const ref = (document.getElementById('qsRef')?.value || '').trim();
+    sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
+    previewScripture(ref, qsChunks[qsChunkIdx]);
+  }
+
+  function setScriptureTarget(target) {
+    const next = target === 'separate' ? 'separate' : 'main';
+    if (next === settings.scriptureTarget) return;
+    // A verse that is up moves with the setting, so it is never left behind with no way to hide it.
+    let slide = null;
+    if (next === 'separate' && textSlideOnTop()) {
+      try { slide = JSON.parse(localStorage.getItem(storageKeys.textslide)); } catch (e) { /* nothing to move */ }
+      if (slide && !slide.scriptureMode) slide = null;
+    } else if (next === 'main') {
+      slide = readScriptureLayer();
+    }
+    settings.scriptureTarget = next;
+    saveSettings();
+    if (slide && next === 'separate') {
+      _clearTextSlideOnly();
+      writeScriptureLayer({ type: 'scripture', v: 1, reference: slide.reference || '', translation: slide.translation || '', lines: slide.lines || [] });
+      if (isDisplaying && currentHymn) sendCommand('show');
+    } else if (slide) {
+      hideScriptureLayer();
+      sendOverlayTextSlide((slide.lines || []).join('\n'), { reference: slide.reference || '', translation: slide.translation || '', scripture: true });
+    }
+    updateScriptureLayerUI();
+  }
+
+  function updateScriptureLayerUI() {
+    const separate = separateScripture();
+    const row = document.getElementById('scLayerRow');
+    if (!row) return;
+    row.hidden = !separate;
+    document.getElementById('scriptureLayerOptions').hidden = !separate;
+    const on = !!readScriptureLayer();
+    const state = document.getElementById('scLayerState');
+    state.textContent = on ? t('scLayer.onScreen', 'Scripture layer: on screen') : t('scLayer.off', 'Scripture layer: hidden');
+    state.classList.toggle('on', on);
+    document.getElementById('btnScHide').disabled = !on;
   }
 
   // Approx. characters that read comfortably on one slide before the overlay
@@ -1905,9 +2023,17 @@
 
   // First honours operator-inserted blank lines, then auto-paginates any chunk
   // that is still too long for one readable slide.
+  // The separate layer is a lower third with its own text size, so it holds less per page.
+  function scriptureCharBudget() {
+    if (!separateScripture()) return slideCharBudget();
+    const size = settings.scriptureCustomSize ? settings.scriptureFontSize || 40 : 40;
+    const atDefault = settings.scriptureTemplate === 'full' ? 320 : 260;
+    return Math.max(100, Math.min(600, Math.round(atDefault * (40 / size))));
+  }
+
   function parseScriptureChunks(text) {
     const blocks = text.split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean);
-    const budget = slideCharBudget();
+    const budget = scriptureCharBudget();
     return blocks.flatMap(b => paginateLongChunk(b, budget));
   }
 
@@ -2017,6 +2143,7 @@
     captureLive();
     sendCommand('hide');
     _clearTextSlideOnly();
+    hideScriptureLayer();
     statusEl.textContent = window.HymnFlowI18n
       ? window.HymnFlowI18n.getTranslation('display.blanked')
       : 'Screen blanked — Display or Quick Scripture will bring it back';
@@ -2027,9 +2154,8 @@
     captureLive();
     sendCommand('hide');
     localStorage.setItem(storageKeys.textslide, JSON.stringify({ type: 'hide', timestamp: Date.now() }));
-    qsChunks = [];
-    qsChunkIdx = 0;
-    updateQsControls();
+    hideScriptureLayer();
+    resetQuickScripture();
     currentHymn = null;
     currentVerse = 0;
     currentLineOffset = 0;
@@ -2720,9 +2846,10 @@
       sendOverlayTextSlide(item.text || item.label || '', { scripture: false });
       statusEl.textContent = item.label || 'Announcement displayed';
     } else if (item.type === 'divider') {
-      // A section divider takes the whole screen down — both channels — so
+      // A section divider takes the whole screen down — every channel — so
       // the last hymn verse doesn't linger through "— SERMON —".
       _clearTextSlideOnly();
+      hideScriptureLayer();
       if (isDisplaying) sendCommand('hide');
       statusEl.textContent = window.HymnFlowI18n
         ? window.HymnFlowI18n.getTranslation('services.status.divider', { label: item.label || 'Section' })
@@ -3322,9 +3449,11 @@
     // Scripture display customization. Changes re-push the current scripture
     // slide (if one is live) so the operator sees the effect immediately.
     function refreshScriptureDisplay() {
+      // the separate layer is restyled in place, and stays hidden if it is hidden
+      if (separateScripture()) restyleScriptureLayer();
       if (!qsChunks.length) return;
       const ref = (document.getElementById('qsRef')?.value || '').trim();
-      sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
+      if (!separateScripture()) sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
       previewScripture(ref, qsChunks[qsChunkIdx]);
     }
     document.getElementById('scriptureFontFamily').onchange = (e) => {
@@ -3359,6 +3488,20 @@
       saveSettings();
       refreshScriptureDisplay();
     };
+    document.getElementById('scriptureTarget').onchange = (e) => setScriptureTarget(e.target.value);
+    ['scriptureTemplate', 'scriptureAlign', 'scriptureLayerPosition'].forEach(id => {
+      document.getElementById(id).onchange = (e) => {
+        settings[id] = e.target.value;
+        saveSettings();
+        restyleScriptureLayer();
+      };
+    });
+    document.getElementById('btnScShow').onclick = showScriptureLayer;
+    document.getElementById('btnScHide').onclick = () => {
+      hideScriptureLayer();
+      statusEl.textContent = t('scLayer.hidden', 'Scripture layer hidden');
+    };
+    window.addEventListener('languageChanged', updateScriptureLayerUI);
     // The same setting is exposed in Style (full list) and Live (next to Display)
     ['scriptureAutoDisplay', 'qsAutoDisplay'].forEach(id => {
       document.getElementById(id).onchange = (e) => {
@@ -3432,7 +3575,7 @@
     document.getElementById('btnQsDisplay').onclick = displayQuickScripture;
     document.getElementById('btnQsNext').onclick = qsNext;
     document.getElementById('btnQsPrev').onclick = qsPrev;
-    document.getElementById('btnQsClear').onclick = clearTextSlide;
+    document.getElementById('btnQsClear').onclick = clearQuickScripture;
     document.getElementById('qsTranslation').onchange = (e) => {
       window.HymnFlowBibleLookup?.setActiveTranslation(e.target.value);
       renderBibleList();
@@ -4239,6 +4382,15 @@
     document.getElementById('scriptureFontSize').value = settings.scriptureFontSize;
     document.getElementById('scriptureFontSizeValue').textContent = settings.scriptureFontSize + 'px';
     document.getElementById('scriptureSizeRow').style.display = settings.scriptureCustomSize ? '' : 'none';
+
+    // Separate scripture layer
+    [['scriptureTarget', 'main'], ['scriptureTemplate', 'classic'], ['scriptureAlign', 'left'], ['scriptureLayerPosition', 'bottom']].forEach(([id, fallback]) => {
+      const select = document.getElementById(id);
+      if (![...select.options].some(o => o.value === settings[id])) settings[id] = fallback;
+      select.value = settings[id];
+    });
+    document.getElementById('scriptureLayerUrl').textContent = new URL('../obs-overlay/scripture.html', location.href).href;
+    updateScriptureLayerUI();
 
     // Collapsible panel states
     document.getElementById('scriptureStylePanel').open = !!settings.scripturePanelOpen;

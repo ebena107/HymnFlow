@@ -63,6 +63,8 @@
       meta = t('remote.verse', { n: hymn.verse, total: hymn.total }) + (hymn.chorus ? ' · ' + t('remote.chorus') : '');
     }
     if (live && live.translation) meta = live.translation;
+    const layer = st && st.layer;         // scripture on its own layer, above what is shown here
+    if (layer) meta = [meta, '✝ ' + layer.reference].filter(Boolean).join(' · ');
     $('nowMeta').textContent = meta;
     const lines = $('nowLines');
     if (live) { lines.textContent = live.lines.join('\n'); lines.classList.remove('preview'); }
@@ -74,7 +76,7 @@
     $('serviceLine').textContent = sv ? t('remote.serviceItem', { n: Math.max(sv.index + 1, 0), total: sv.total }) + (sv.next ? ' · ' + t('remote.nextItem', { label: sv.next }) : '') : '';
     renderServiceList(sv);
     markCurrentSong();
-    renderBibleSteps(st && st.scripture);
+    renderBibleSteps(bibleSteps(st));
   }
 
   // ── stepping through the scripture on screen ──────────────────────────────
@@ -88,11 +90,15 @@
     $('biblePageInfo').textContent = paged ? t('remote.page', { page: scripture.page, pages: scripture.pages }) : '';
   }
 
+  // The Bible panel steps whichever layer the scripture is on.
+  const bibleSteps = (st) => (st && (st.scripture || (st.layer && st.layer.step))) || null;
+  // The big Verse buttons only follow scripture that has taken the hymn's place.
   const bibleVerses = () => !!(lastState && lastState.scripture && lastState.scripture.verses);
 
   function stepBible(step) {
     if (client) {
-      if (bibleVerses()) client.send('scripture_verse', { step });
+      const steps = bibleSteps(lastState);
+      if (steps && steps.verses) client.send('scripture_verse', { step });
       else client.send(step > 0 ? 'scripture_next' : 'scripture_prev');
     }
     buzz();

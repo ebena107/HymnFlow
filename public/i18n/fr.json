@@ -580,5 +580,29 @@
     "countdownOn": "Compte à rebours en cours",
     "stopwatchOn": "Chrono du culte en cours",
     "needConnection": "Connectez-vous à OBS (Style → Connexion OBS) pour que la vue scène le reçoive."
+  },
+  "scLayer": {
+    "target": "Afficher les Écritures sur",
+    "targetMain": "Incrustation principale (par défaut)",
+    "targetSeparate": "Incrustation séparée pour les Écritures",
+    "sourceHint": "Dans OBS, ajoutez une deuxième source Navigateur (1920 × 1080) avec cette adresse :",
+    "template": "Modèle",
+    "classic": "Classique : bandeau de référence au-dessus du verset",
+    "full": "Bandeau pleine largeur",
+    "compact": "Compact : verset seul",
+    "split": "Scindé : cadres séparés",
+    "align": "Alignement",
+    "left": "À gauche",
+    "center": "Centré",
+    "position": "Position",
+    "bottom": "En bas",
+    "middle": "Au milieu",
+    "top": "En haut",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "onScreen": "Calque des Écritures : à l’écran",
+    "off": "Calque des Écritures : masqué",
+    "hidden": "Calque des Écritures masqué",
+    "failed": "Impossible de mettre à jour le calque des Écritures : {error}"
   }
 }

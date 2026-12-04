@@ -584,6 +584,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Countdown running",
       "stopwatchOn": "Service timer running",
       "needConnection": "Connect to OBS (Style → OBS Connection) so the stage view receives this."
+    },
+    "scLayer": {
+      "target": "Show scripture on",
+      "targetMain": "Main overlay (default)",
+      "targetSeparate": "Separate scripture overlay",
+      "sourceHint": "In OBS, add a second Browser source (1920 × 1080) with this address:",
+      "template": "Template",
+      "classic": "Classic: reference bar above the verse",
+      "full": "Full width bar",
+      "compact": "Compact: verse only",
+      "split": "Split: separate boxes",
+      "align": "Alignment",
+      "left": "Left",
+      "center": "Centred",
+      "position": "Position",
+      "bottom": "Bottom",
+      "middle": "Middle",
+      "top": "Top",
+      "show": "Show",
+      "hide": "Hide",
+      "onScreen": "Scripture layer: on screen",
+      "off": "Scripture layer: hidden",
+      "hidden": "Scripture layer hidden",
+      "failed": "Could not update the scripture layer: {error}"
     }
   },
   "es": {
@@ -1168,6 +1192,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Cuenta atrás en marcha",
       "stopwatchOn": "Cronómetro del servicio en marcha",
       "needConnection": "Conéctate a OBS (Estilo → Conexión OBS) para que la vista de escenario lo reciba."
+    },
+    "scLayer": {
+      "target": "Mostrar las Escrituras en",
+      "targetMain": "Superposición principal (predeterminada)",
+      "targetSeparate": "Superposición aparte para las Escrituras",
+      "sourceHint": "En OBS, añade una segunda fuente de navegador (1920 × 1080) con esta dirección:",
+      "template": "Plantilla",
+      "classic": "Clásica: barra de referencia sobre el versículo",
+      "full": "Barra de ancho completo",
+      "compact": "Compacta: solo el versículo",
+      "split": "Dividida: cuadros separados",
+      "align": "Alineación",
+      "left": "Izquierda",
+      "center": "Centrado",
+      "position": "Posición",
+      "bottom": "Abajo",
+      "middle": "Centro",
+      "top": "Arriba",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "onScreen": "Capa de Escrituras: en pantalla",
+      "off": "Capa de Escrituras: oculta",
+      "hidden": "Capa de Escrituras ocultada",
+      "failed": "No se pudo actualizar la capa de Escrituras: {error}"
     }
   },
   "fr": {
@@ -1752,6 +1800,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Compte à rebours en cours",
       "stopwatchOn": "Chrono du culte en cours",
       "needConnection": "Connectez-vous à OBS (Style → Connexion OBS) pour que la vue scène le reçoive."
+    },
+    "scLayer": {
+      "target": "Afficher les Écritures sur",
+      "targetMain": "Incrustation principale (par défaut)",
+      "targetSeparate": "Incrustation séparée pour les Écritures",
+      "sourceHint": "Dans OBS, ajoutez une deuxième source Navigateur (1920 × 1080) avec cette adresse :",
+      "template": "Modèle",
+      "classic": "Classique : bandeau de référence au-dessus du verset",
+      "full": "Bandeau pleine largeur",
+      "compact": "Compact : verset seul",
+      "split": "Scindé : cadres séparés",
+      "align": "Alignement",
+      "left": "À gauche",
+      "center": "Centré",
+      "position": "Position",
+      "bottom": "En bas",
+      "middle": "Au milieu",
+      "top": "En haut",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "onScreen": "Calque des Écritures : à l’écran",
+      "off": "Calque des Écritures : masqué",
+      "hidden": "Calque des Écritures masqué",
+      "failed": "Impossible de mettre à jour le calque des Écritures : {error}"
     }
   },
   "ko": {
@@ -2336,6 +2408,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "카운트다운 진행 중",
       "stopwatchOn": "예배 타이머 진행 중",
       "needConnection": "무대 화면이 받을 수 있도록 OBS에 연결하세요 (스타일 → OBS 연결)."
+    },
+    "scLayer": {
+      "target": "성경 구절 표시 위치",
+      "targetMain": "기본 오버레이 (기본값)",
+      "targetSeparate": "별도의 성경 오버레이",
+      "sourceHint": "OBS에서 다음 주소로 두 번째 브라우저 소스(1920 × 1080)를 추가하세요:",
+      "template": "템플릿",
+      "classic": "클래식: 구절 위에 참조 바",
+      "full": "전체 너비 바",
+      "compact": "간결형: 구절만",
+      "split": "분리형: 별도의 상자",
+      "align": "정렬",
+      "left": "왼쪽",
+      "center": "가운데",
+      "position": "위치",
+      "bottom": "아래",
+      "middle": "중간",
+      "top": "위",
+      "show": "표시",
+      "hide": "숨기기",
+      "onScreen": "성경 레이어: 화면에 표시 중",
+      "off": "성경 레이어: 숨김",
+      "hidden": "성경 레이어를 숨겼습니다",
+      "failed": "성경 레이어를 업데이트할 수 없습니다: {error}"
     }
   },
   "pt": {
@@ -2920,6 +3016,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Contagem regressiva em andamento",
       "stopwatchOn": "Cronômetro do culto em andamento",
       "needConnection": "Conecte-se ao OBS (Estilo → Conexão OBS) para que a visão de palco receba isto."
+    },
+    "scLayer": {
+      "target": "Mostrar a Escritura em",
+      "targetMain": "Sobreposição principal (padrão)",
+      "targetSeparate": "Sobreposição separada para a Escritura",
+      "sourceHint": "No OBS, adicione uma segunda fonte de navegador (1920 × 1080) com este endereço:",
+      "template": "Modelo",
+      "classic": "Clássico: barra de referência acima do versículo",
+      "full": "Barra de largura total",
+      "compact": "Compacto: só o versículo",
+      "split": "Dividido: caixas separadas",
+      "align": "Alinhamento",
+      "left": "À esquerda",
+      "center": "Centralizado",
+      "position": "Posição",
+      "bottom": "Embaixo",
+      "middle": "No meio",
+      "top": "Em cima",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "onScreen": "Camada da Escritura: na tela",
+      "off": "Camada da Escritura: oculta",
+      "hidden": "Camada da Escritura ocultada",
+      "failed": "Não foi possível atualizar a camada da Escritura: {error}"
     }
   },
   "sw": {
@@ -3504,6 +3624,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Kuhesabu kunaendelea",
       "stopwatchOn": "Kipima muda cha ibada kinaendelea",
       "needConnection": "Unganisha na OBS (Mtindo → Muunganisho wa OBS) ili mwonekano wa jukwaa upokee hili."
+    },
+    "scLayer": {
+      "target": "Onyesha maandiko kwenye",
+      "targetMain": "Mwekeleo mkuu (chaguo-msingi)",
+      "targetSeparate": "Mwekeleo tofauti wa maandiko",
+      "sourceHint": "Katika OBS, ongeza chanzo cha pili cha Kivinjari (1920 × 1080) chenye anwani hii:",
+      "template": "Kiolezo",
+      "classic": "Cha kawaida: upau wa rejeleo juu ya mstari",
+      "full": "Upau wa upana wote",
+      "compact": "Kifupi: mstari pekee",
+      "split": "Kilichogawanywa: visanduku tofauti",
+      "align": "Mpangilio",
+      "left": "Kushoto",
+      "center": "Katikati",
+      "position": "Mahali",
+      "bottom": "Chini",
+      "middle": "Katikati",
+      "top": "Juu",
+      "show": "Onyesha",
+      "hide": "Ficha",
+      "onScreen": "Tabaka la maandiko: liko kwenye skrini",
+      "off": "Tabaka la maandiko: limefichwa",
+      "hidden": "Tabaka la maandiko limefichwa",
+      "failed": "Imeshindwa kusasisha tabaka la maandiko: {error}"
     }
   },
   "tl": {
@@ -4088,6 +4232,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Tumatakbo ang countdown",
       "stopwatchOn": "Tumatakbo ang timer ng serbisyo",
       "needConnection": "Kumonekta sa OBS (Style → OBS Connection) para matanggap ito ng stage view."
+    },
+    "scLayer": {
+      "target": "Ipakita ang Kasulatan sa",
+      "targetMain": "Pangunahing overlay (default)",
+      "targetSeparate": "Hiwalay na overlay para sa Kasulatan",
+      "sourceHint": "Sa OBS, magdagdag ng ikalawang Browser source (1920 × 1080) na may address na ito:",
+      "template": "Template",
+      "classic": "Klasiko: bar ng sanggunian sa itaas ng talata",
+      "full": "Bar na buong lapad",
+      "compact": "Siksik: talata lang",
+      "split": "Hati: magkahiwalay na kahon",
+      "align": "Pagkakahanay",
+      "left": "Kaliwa",
+      "center": "Nakagitna",
+      "position": "Posisyon",
+      "bottom": "Ibaba",
+      "middle": "Gitna",
+      "top": "Itaas",
+      "show": "Ipakita",
+      "hide": "Itago",
+      "onScreen": "Layer ng Kasulatan: nasa screen",
+      "off": "Layer ng Kasulatan: nakatago",
+      "hidden": "Itinago ang layer ng Kasulatan",
+      "failed": "Hindi ma-update ang layer ng Kasulatan: {error}"
     }
   },
   "yo": {
@@ -4672,6 +4840,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "Ìkàsẹ́yìn ń lọ lọ́wọ́",
       "stopwatchOn": "Aago ìsìn ń lọ lọ́wọ́",
       "needConnection": "So pọ̀ mọ́ OBS (Style → OBS Connection) kí ìwò orí pèpéle lè gbà á."
+    },
+    "scLayer": {
+      "target": "Fi ìwé mímọ́ hàn lórí",
+      "targetMain": "Àtẹ àkọ́kọ́ (àtilẹ̀wá)",
+      "targetSeparate": "Àtẹ ìwé mímọ́ ọ̀tọ̀",
+      "sourceHint": "Nínú OBS, fi orísun Browser kejì kún un (1920 × 1080) pẹ̀lú àdírẹ́ẹ̀sì yìí:",
+      "template": "Àwòṣe",
+      "classic": "Àtijọ́: pẹpẹ ìtọ́kasí lórí ẹsẹ",
+      "full": "Pẹpẹ ìbú kíkún",
+      "compact": "Kékeré: ẹsẹ nìkan",
+      "split": "Pínpín: àpótí ọ̀tọ̀ọ̀tọ̀",
+      "align": "Ìtòsílẹ̀",
+      "left": "Òsì",
+      "center": "Àárín",
+      "position": "Ipò",
+      "bottom": "Ìsàlẹ̀",
+      "middle": "Àárín",
+      "top": "Òkè",
+      "show": "Fi hàn",
+      "hide": "Fi pamọ́",
+      "onScreen": "Ìpele ìwé mímọ́: wà lójú ìwòran",
+      "off": "Ìpele ìwé mímọ́: ti pamọ́",
+      "hidden": "A ti fi ìpele ìwé mímọ́ pamọ́",
+      "failed": "Kò ṣeé ṣe láti ṣe ìmúdójúìwọ̀n ìpele ìwé mímọ́: {error}"
     }
   },
   "zh": {
@@ -5256,6 +5448,30 @@ window.HymnFlowTranslations = {
       "countdownOn": "倒计时进行中",
       "stopwatchOn": "聚会计时进行中",
       "needConnection": "请连接到 OBS（样式 → OBS 连接），舞台视图才能收到。"
+    },
+    "scLayer": {
+      "target": "经文显示位置",
+      "targetMain": "主叠加层（默认）",
+      "targetSeparate": "独立的经文叠加层",
+      "sourceHint": "在 OBS 中添加第二个浏览器源（1920 × 1080），地址如下：",
+      "template": "模板",
+      "classic": "经典：经文上方为出处栏",
+      "full": "全宽横栏",
+      "compact": "简洁：仅经文",
+      "split": "分栏：独立方框",
+      "align": "对齐方式",
+      "left": "靠左",
+      "center": "居中",
+      "position": "位置",
+      "bottom": "底部",
+      "middle": "中间",
+      "top": "顶部",
+      "show": "显示",
+      "hide": "隐藏",
+      "onScreen": "经文图层：正在显示",
+      "off": "经文图层：已隐藏",
+      "hidden": "已隐藏经文图层",
+      "failed": "无法更新经文图层：{error}"
     }
   }
 };

@@ -760,6 +760,15 @@ body {
   flex: 0 0 auto;
 }
 
+/* Separate scripture layer: its state and own Show / Hide */
+.sc-layer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-layer-row[hidden], .sc-layer-options[hidden] { display: none; }
+.sc-layer-state { flex: 1; font-size: 12px; opacity: 0.8; }
+.sc-layer-state.on { font-weight: 700; opacity: 1; }
+.sc-layer-options { display: flex; flex-direction: column; gap: 10px; }
+.sc-layer-hint { font-size: 12px; opacity: 0.8; }
+.sc-layer-url { font-size: 11px; overflow-wrap: anywhere; user-select: all; }
+
 /* ========================================
    Active Service Banner
    ======================================== */

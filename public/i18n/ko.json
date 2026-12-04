@@ -580,5 +580,29 @@
     "countdownOn": "카운트다운 진행 중",
     "stopwatchOn": "예배 타이머 진행 중",
     "needConnection": "무대 화면이 받을 수 있도록 OBS에 연결하세요 (스타일 → OBS 연결)."
+  },
+  "scLayer": {
+    "target": "성경 구절 표시 위치",
+    "targetMain": "기본 오버레이 (기본값)",
+    "targetSeparate": "별도의 성경 오버레이",
+    "sourceHint": "OBS에서 다음 주소로 두 번째 브라우저 소스(1920 × 1080)를 추가하세요:",
+    "template": "템플릿",
+    "classic": "클래식: 구절 위에 참조 바",
+    "full": "전체 너비 바",
+    "compact": "간결형: 구절만",
+    "split": "분리형: 별도의 상자",
+    "align": "정렬",
+    "left": "왼쪽",
+    "center": "가운데",
+    "position": "위치",
+    "bottom": "아래",
+    "middle": "중간",
+    "top": "위",
+    "show": "표시",
+    "hide": "숨기기",
+    "onScreen": "성경 레이어: 화면에 표시 중",
+    "off": "성경 레이어: 숨김",
+    "hidden": "성경 레이어를 숨겼습니다",
+    "failed": "성경 레이어를 업데이트할 수 없습니다: {error}"
   }
 }
