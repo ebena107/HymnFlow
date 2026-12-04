@@ -1,16 +1,12 @@
-## [Unreleased: after 2.12.0]
+## [2.12.0] - 2026-12-04
+
+### Remote, stage view and a separate scripture overlay
 
 ### Added
 - **Separate scripture overlay.** *Style → Scripture Display → Show scripture on* can send Bible verses to their own Browser source (`obs-overlay/scripture.html`), independent of hymns, text slides and announcements. It has its own **Show** and **Hide** buttons under Quick Scripture; **Blank Screen**, **Emergency Clear** and service dividers still take everything down. The default stays the main overlay.
 - **Scripture templates** for that overlay: classic (reference bar above the verse), full width, compact (verse only) and split, each left-aligned or centred, at the bottom, middle or top.
 - **Logo or picture** beside the verse on the separate scripture overlay: choose a PNG, JPG, GIF (animated), WebP or SVG up to 1.5 MB, then pick the side and width. Large pictures are scaled down. It is kept on this computer only and is not part of backups.
 - The stage view shows a passage on the separate overlay next to the hymn, and the phone remote's Bible panel keeps stepping through it. The remote's big **Verse** buttons stay with the hymn while one is on screen.
-
----
-
-## [Unreleased]
-
-### Added
 - **Global hotkeys without Python.** *Style → OBS Connection → Set up hotkeys* adds a hidden *HymnFlow Hotkeys* scene to OBS with one source per action; bind keys to **Show HymnFlow: …** in OBS Settings → Hotkeys. The Python script still works.
 - **Phone remote** (`remote/`): next/previous verse, line and service item, display on/off, blank, chorus, restore and emergency clear, with the current verse shown. Follows the phone's language.
 - **Stage view** (`stage/`): a read-only big-text page for the worship team, with the lines on screen highlighted, the next verse and a clock.
@@ -25,7 +21,7 @@
 - **Service template.** *Services → Template* downloads a blank, commented `.txt` schedule to fill in and import.
 - **Stage view: message and timers.** *Live → Stage view* in the dock sends a message to the singers and runs a countdown or service timer. Neither appears on the stream.
 - `start-remote` prints a **QR code** that opens the phone remote.
-- 89 more translated strings in all nine languages.
+- 121 more translated strings in all nine languages.
 
 ### Fixed
 - **A hymn could cover a scripture or text slide.** With the display on, changing a setting or switching tab re-sent the current hymn a moment later, replacing a passage shown just before or still on screen. This could hit a planned scripture item with auto-display. This bug is also in 2.11.1.

@@ -1,10 +1,8 @@
-# HymnFlow v2.12.0 — Remote, Stage View and Easier Hotkeys
+# HymnFlow v2.12.0 — Phone Remote, Stage View and Scripture Overlay
 
-**Release date**: _draft, not released_
+**Release date**: 2026-12-04
 
-> **Draft.** The [real-OBS trial](OBS_TRIAL_CHECKLIST.md) has passed. Before releasing: set the release date and move the CHANGELOG's *Unreleased* entries under `## [2.12.0]`.
-
-Control HymnFlow from a phone, give the worship team their own screen, and set up global hotkeys without installing Python. Your hymns, services, settings and Bibles are untouched.
+Control HymnFlow from a phone, give the worship team their own screen, keep a Bible verse up on its own layer, and set up global hotkeys without installing Python. Your hymns, services, settings and Bibles are untouched.
 
 ---
 
@@ -22,6 +20,19 @@ Run `scripts\start-remote.bat` and scan the **QR code** with your phone. You get
 ## 🎤 Stage view
 
 A big-text page for the singers, with the lines on screen highlighted, the next verse and a clock. From **Live → Stage view** in the dock you can send them a **message** and run a **countdown** or **service timer**. These never appear on the stream.
+
+## 📖 Separate scripture overlay (optional)
+
+Bible verses can now have their own Browser source, so they stay up independently of hymns, text slides and announcements.
+
+- Add a second Browser Source (1920×1080) for `obs-overlay/scripture.html`, then choose **Style → Scripture Display → Show scripture on → Separate scripture overlay**.
+- **Show** and **Hide** buttons under Quick Scripture. **Blank Screen** and **Emergency Clear** still take everything down.
+- Four templates: classic, full width, compact (verse only) and split; left-aligned or centred; bottom, middle or top.
+- Put your church **logo or a picture** beside the verse, on either side.
+
+If you do nothing, scripture stays on the main overlay as before.
+
+---
 
 ## ⌨️ Hotkeys without Python
 
