@@ -68,21 +68,31 @@ Width  : 1920   Height : 1080
 ✅ Refresh browser when scene becomes active
 ```
 
-#### Separate scripture overlay (optional)
+### Step 3 (Optional): Add the Scripture Overlay
 
-By default Bible verses appear on the overlay above. To keep them up independently of hymns, text slides and announcements:
+Without this step, Bible verses appear on the overlay from Step 2. Add a separate scripture overlay to keep a verse up while you change hymns, turn the hymn display off, or show a text slide or announcement.
 
-1. Add a second Browser Source (1920×1080) for `obs-overlay/scripture.html`, for example `file:///C:/HymnFlow/obs-overlay/scripture.html`.
-2. In the dock, choose *Style → Scripture Display → Show scripture on → Separate scripture overlay*.
-3. Pick a template (classic, full width, compact or split), alignment and position, and if you like a logo or picture beside the verse.
+1. In the same scene, add a second browser source and place it above the lyric source:
 
-**Show** and **Hide** buttons sit under Quick Scripture. **Blank Screen** and **Emergency Clear** take down both layers.
+```text
+Add Source → Browser Source
+Name   : Scripture Lower-Third
+URL    : file:///C:/HymnFlow/obs-overlay/scripture.html
+Width  : 1920   Height : 1080
+✅ Shutdown source when not visible
+✅ Refresh browser when scene becomes active
+```
 
-### Step 3: Import Hymns
+2. In the dock, choose **Style → Scripture Display → Show scripture on → Separate scripture overlay**.
+3. In the same panel, pick a template, alignment and position, and add a logo or picture if you like.
+
+See [Scripture Overlay](#-scripture-overlay) for daily use and all the options.
+
+### Step 4: Import Hymns
 
 HymnFlow ships with a few public-domain sample hymns and **no hymn collections** (many hymnals contain copyrighted songs, and the provenance of community hymnals could not be verified). Get hymns from the sources listed under *Where to get more hymns* in the setup page and import them via Library → Import. See [doc/CONTENT_LICENSING.md](doc/CONTENT_LICENSING.md).
 
-### Step 4 (Optional): Enable Global Hotkeys
+### Step 5 (Optional): Enable Global Hotkeys
 
 1. OBS → **Tools → WebSocket Server Settings** (older OBS: *obs-websocket Settings*) → Enable WebSocket server (set a password)
 2. HymnFlow dock → **Style** tab → **OBS Connection** → enter the password → **Connect**
@@ -150,6 +160,29 @@ On the last verse, the first `→` only arms the advance; a second press moves t
 **Easiest way in:** download the file and drop it onto the dock. `.zip` files are unzipped, JSON and USFM text are converted, and the translation is named for you. Library → Bible → *Get another translation* lists sources by language with their licenses.
 
 *Advanced:* plain-text Bibles that are not USFM can still be converted with `python scripts/convert_bible_txt.py "path/to/bible.txt" --name KJV`.
+
+## 🪧 Scripture Overlay
+
+An optional second lower third just for Bible verses, independent of the hymn. To install it, follow [Step 3 of Quick Start](#step-3-optional-add-the-scripture-overlay).
+
+### Use it
+
+- Look up a passage in **Quick Scripture**, or open a scripture item from your service, then press **Display** (planned items can skip this with **Auto-display planned scripture**). In the verse text, a blank line starts a new page; the arrows turn pages.
+- **Hide** and **Show** under Quick Scripture take the verse down and put the same page back. The line beside them says whether it is on screen.
+- **Blank Screen** and **Emergency Clear** take down both layers, and **Restore** brings back what was there.
+- The phone remote also gets a **Hide scripture / Show scripture** button (from the release after 2.12.0).
+
+### Make it yours
+
+| Setting | Choices |
+|---|---|
+| Template | **Classic** (reference bar above the verse), **Full width** bar, **Compact** (verse only), **Split** (reference and verse in separate boxes) |
+| Alignment | Left or centred |
+| Position | Bottom, middle or top |
+| Logo or picture | PNG, JPG, GIF (animated), WebP or SVG up to 1.5 MB; left or right of the verse, 60–300 px wide |
+| Text | Serif or system font, italics, reference header, translation badge and size, shared with scripture on the main overlay |
+
+If the hymn and the verse are both at the bottom they cover each other while both are up; move one to the top or middle. The logo stays on this computer and is not part of backups.
 
 ## 📅 Service Planning
 
