@@ -68,11 +68,25 @@ jobs:
         run: |
           zip -r hymnflow-v${{ steps.tag_name.outputs.VERSION }}-plugin.zip hymnflow-${{ steps.tag_name.outputs.VERSION }}
 
+      # The body replaces whatever the release already says, so it must carry the
+      # version's own notes, followed by the download and install table.
+      - name: Compose release notes
+        run: |
+          VER=${{ steps.tag_name.outputs.VERSION }}
+          NOTES="doc/RELEASE_NOTES_v$VER.md"
+          {
+            if [ -f "$NOTES" ]; then
+              cat "$NOTES"
+              printf '\n---\n\n'
+            fi
+            sed "s/vX\.Y\.Z/v$VER/g" .github/release-template.md
+          } > release-body.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         with:
           files: hymnflow-v${{ steps.tag_name.outputs.VERSION }}-plugin.zip
-          body_path: .github/release-template.md
+          body_path: release-body.md
           draft: false
           prerelease: false
         env:
