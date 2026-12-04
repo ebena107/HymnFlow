@@ -485,6 +485,8 @@ window.HymnFlowTranslations = {
       "password": "This .zip is password-protected"
     },
     "remote": {
+      "hideScripture": "Hide scripture",
+      "showScripture": "Show scripture",
       "title": "HymnFlow Remote",
       "status": {
         "connected": "Connected",
@@ -1103,6 +1105,8 @@ window.HymnFlowTranslations = {
       "password": "Este .zip está protegido con contraseña"
     },
     "remote": {
+      "hideScripture": "Ocultar escritura",
+      "showScripture": "Mostrar escritura",
       "title": "Control remoto de HymnFlow",
       "status": {
         "connected": "Conectado",
@@ -1721,6 +1725,8 @@ window.HymnFlowTranslations = {
       "password": "Ce .zip est protégé par mot de passe"
     },
     "remote": {
+      "hideScripture": "Masquer le passage",
+      "showScripture": "Afficher le passage",
       "title": "Télécommande HymnFlow",
       "status": {
         "connected": "Connecté",
@@ -2339,6 +2345,8 @@ window.HymnFlowTranslations = {
       "password": "이 .zip은 암호로 보호되어 있습니다"
     },
     "remote": {
+      "hideScripture": "성경 숨기기",
+      "showScripture": "성경 표시",
       "title": "HymnFlow 리모컨",
       "status": {
         "connected": "연결됨",
@@ -2957,6 +2965,8 @@ window.HymnFlowTranslations = {
       "password": "Este .zip é protegido por senha"
     },
     "remote": {
+      "hideScripture": "Ocultar a Escritura",
+      "showScripture": "Mostrar a Escritura",
       "title": "Controle remoto do HymnFlow",
       "status": {
         "connected": "Conectado",
@@ -3575,6 +3585,8 @@ window.HymnFlowTranslations = {
       "password": "Faili hii ya .zip ina nenosiri"
     },
     "remote": {
+      "hideScripture": "Ficha maandiko",
+      "showScripture": "Onyesha maandiko",
       "title": "Kidhibiti cha mbali cha HymnFlow",
       "status": {
         "connected": "Imeunganishwa",
@@ -4193,6 +4205,8 @@ window.HymnFlowTranslations = {
       "password": "May password ang .zip na ito"
     },
     "remote": {
+      "hideScripture": "Itago ang Kasulatan",
+      "showScripture": "Ipakita ang Kasulatan",
       "title": "HymnFlow Remote",
       "status": {
         "connected": "Nakakonekta",
@@ -4811,6 +4825,8 @@ window.HymnFlowTranslations = {
       "password": ".zip yìí ní ọ̀rọ̀ ìgbaniwọlé"
     },
     "remote": {
+      "hideScripture": "Fi ìwé mímọ́ pamọ́",
+      "showScripture": "Fi ìwé mímọ́ hàn",
       "title": "Ìṣàkóso HymnFlow láti ọ̀nà jíjìn",
       "status": {
         "connected": "A ti sopọ̀",
@@ -5429,6 +5445,8 @@ window.HymnFlowTranslations = {
       "password": "此 .zip 受密码保护"
     },
     "remote": {
+      "hideScripture": "隐藏经文",
+      "showScripture": "显示经文",
       "title": "HymnFlow 遥控器",
       "status": {
         "connected": "已连接",

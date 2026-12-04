@@ -34,11 +34,20 @@ for (const f of ['README.md', 'doc/SETUP.md', 'doc/OBS_DOCK_README.md', 'public/
   assert.ok(!/file:\/\/\/C:\/HymnFlow\/public\//.test(t), `${f} tells users to use a public/ folder that release zips do not have`);
 }
 
-// The project is GPL-2.0: no document may claim another licence for the code
+// The project is GPL-3.0-or-later: no document may claim another licence for the code
 for (const f of files.filter(n => /^(README\.md|doc\/[^/]+\.md|\.github\/[^/]+\.md)$/.test(n) && !/RELEASE_NOTES|CHANGELOG/.test(n))) {
   const t = fs.readFileSync(path.join(root, f), 'utf8');
   assert.ok(!/\bMIT (L|l)icense\b/.test(t), `${f} mentions an MIT licence`);
 }
-assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).license, 'GPL-2.0-only');
+for (const f of ['package.json', 'mobile/package.json']) {
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')).license, 'GPL-3.0-or-later', f);
+}
+assert.match(fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'), /GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/);
+assert.match(fs.readFileSync(path.join(root, 'NOTICE.md'), 'utf8'), /Additional permission under GNU GPL version 3 section 7/);
+// Release packages carry the licence and the notice
+for (const f of ['scripts/release.py', '.github/workflows/release.yml']) {
+  const t = fs.readFileSync(path.join(root, f), 'utf8');
+  assert.ok(/\bLICENSE\b/.test(t) && /NOTICE\.md/.test(t), `${f} must package LICENSE and NOTICE.md`);
+}
 
 console.log('docs tests passed');

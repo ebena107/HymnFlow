@@ -481,6 +481,8 @@
     "password": "Faili hii ya .zip ina nenosiri"
   },
   "remote": {
+    "hideScripture": "Ficha maandiko",
+    "showScripture": "Onyesha maandiko",
     "title": "Kidhibiti cha mbali cha HymnFlow",
     "status": {
       "connected": "Imeunganishwa",

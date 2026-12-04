@@ -481,6 +481,8 @@
     "password": "May password ang .zip na ito"
   },
   "remote": {
+    "hideScripture": "Itago ang Kasulatan",
+    "showScripture": "Ipakita ang Kasulatan",
     "title": "HymnFlow Remote",
     "status": {
       "connected": "Nakakonekta",

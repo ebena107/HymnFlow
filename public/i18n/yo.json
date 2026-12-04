@@ -481,6 +481,8 @@
     "password": ".zip yìí ní ọ̀rọ̀ ìgbaniwọlé"
   },
   "remote": {
+    "hideScripture": "Fi ìwé mímọ́ pamọ́",
+    "showScripture": "Fi ìwé mímọ́ hàn",
     "title": "Ìṣàkóso HymnFlow láti ọ̀nà jíjìn",
     "status": {
       "connected": "A ti sopọ̀",

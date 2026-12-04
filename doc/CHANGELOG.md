@@ -1,3 +1,14 @@
+## [Unreleased]
+
+### Added
+- **Phone remote: Show / Hide scripture.** With the separate scripture overlay in use, the remote (browser and Android app) gets a button that takes the verse down or puts it back without touching the hymn. It needs the dock from the same version.
+
+### Changed
+- **Licence: HymnFlow is now GPL-3.0-or-later**, with an additional permission to combine it with Google's code scanner (`NOTICE.md`). Releases up to 2.12.0 were published under GPL-2.0. Release packages now include `LICENSE` and `NOTICE.md`.
+- The Android app (not yet published) now has the ID `ng.com.ebena.hymnflow.remote`. It installs beside an earlier debug build, which can then be uninstalled.
+
+---
+
 ## [2.12.0] - 2026-12-04
 
 ### Remote, stage view and a separate scripture overlay

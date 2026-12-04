@@ -1,5 +1,5 @@
 {
-  "appId": "org.hymnflow.remote",
+  "appId": "ng.com.ebena.hymnflow.remote",
   "appName": "HymnFlow Remote",
   "webDir": "www",
   "loggingBehavior": "none",

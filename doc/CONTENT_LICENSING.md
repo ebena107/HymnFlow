@@ -1,6 +1,6 @@
 # Content Licensing & Compliance
 
-HymnFlow's **software** is GPL-2.0 (see `LICENSE`). The **hymn lyrics and Bible
+HymnFlow's **software** is GPL-3.0-or-later (see `LICENSE` and `NOTICE.md`). The **hymn lyrics and Bible
 text** you display are separate works with their own copyright. This page
 summarizes what that means in practice. It is guidance, not legal advice.
 

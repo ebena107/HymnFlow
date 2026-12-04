@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">HymnFlow Remote</string>
     <string name="title_activity_main">HymnFlow Remote</string>
-    <string name="package_name">org.hymnflow.remote</string>
-    <string name="custom_url_scheme">org.hymnflow.remote</string>
+    <string name="package_name">ng.com.ebena.hymnflow.remote</string>
+    <string name="custom_url_scheme">ng.com.ebena.hymnflow.remote</string>
 </resources>

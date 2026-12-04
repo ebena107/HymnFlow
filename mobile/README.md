@@ -14,7 +14,7 @@ Not published anywhere. Preparing for Google Play: [store/RELEASE.md](store/RELE
 | Button buzz | The app has the `VIBRATE` permission |
 | **Try the demo** | Sample content in `public/remote/demo.js`, for trying the app (or reviewing it) without OBS. It connects to nothing |
 
-These live in `android/app/src/main/java/org/hymnflow/remote/HymnFlowNativePlugin.java`. `public/remote/remote.js` uses them only when that plugin exists, so the browser remote is unchanged by them.
+These live in `android/app/src/main/java/ng/com/ebena/hymnflow/remote/HymnFlowNativePlugin.java`. `public/remote/remote.js` uses them only when that plugin exists, so the browser remote is unchanged by them.
 
 Songs, saved services and Bible verse stepping are part of the remote itself. They need the **dock from the same version**: update the dock files OBS loads, then reload the dock.
 
@@ -148,6 +148,7 @@ Check and note:
 - [ ] **Songs**: a search finds a song and tapping it loads it
 - [ ] **Service**: a saved service loads, and tapping an item shows it
 - [ ] **Bible**: after **Show on screen**, **Verse ▶** carries on past the last verse shown
+- [ ] **Scripture overlay**: with the separate overlay in use, **Hide scripture** and **Show scripture** leave the hymn alone
 - [ ] The phone's Back button does nothing surprising
 
 Note the phone model and Android version too.

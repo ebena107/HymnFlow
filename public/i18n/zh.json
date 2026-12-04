@@ -481,6 +481,8 @@
     "password": "此 .zip 受密码保护"
   },
   "remote": {
+    "hideScripture": "隐藏经文",
+    "showScripture": "显示经文",
     "title": "HymnFlow 遥控器",
     "status": {
       "connected": "已连接",

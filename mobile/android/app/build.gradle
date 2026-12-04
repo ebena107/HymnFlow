@@ -9,10 +9,10 @@ def (major, minor, patch) = appVersion.tokenize('.').collect { it.toInteger() }
 def uploadKeystore = System.getenv('HYMNFLOW_KEYSTORE')
 
 android {
-    namespace = "org.hymnflow.remote"
+    namespace = "ng.com.ebena.hymnflow.remote"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "org.hymnflow.remote"
+        applicationId "ng.com.ebena.hymnflow.remote"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode major * 10000 + minor * 100 + patch
