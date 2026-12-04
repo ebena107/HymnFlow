@@ -1958,6 +1958,7 @@
     const ref = (document.getElementById('qsRef')?.value || '').trim();
     sendScriptureToOverlay(ref, qsChunks[qsChunkIdx]);
     previewScripture(ref, qsChunks[qsChunkIdx]);
+    statusEl.textContent = t('scLayer.onScreen', 'Scripture layer: on screen');
   }
 
   function setScriptureTarget(target) {
