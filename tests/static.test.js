@@ -48,3 +48,9 @@ for (const f of fs.readdirSync(wfDir).filter(n => n.endsWith('.yml'))) {
   }
 }
 console.log('workflow pinning checked');
+
+// 5. The release workflow overwrites the release body, so it must publish the version's notes
+const releaseYml = fs.readFileSync(path.join(wfDir, 'release.yml'), 'utf8');
+assert.match(releaseYml, /cat "\$NOTES"/, 'release.yml no longer puts the version notes in the release body');
+assert.match(releaseYml, /body_path:\s*release-body\.md/, 'release.yml must publish the composed release body');
+console.log('release notes workflow checked');

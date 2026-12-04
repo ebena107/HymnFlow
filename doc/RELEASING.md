@@ -79,6 +79,11 @@ release notes present, expected Bible count.
 So there is no need to pre-create the release in the browser — but doing so
 no longer causes stale notes either.
 
+Pushing the tag also runs `.github/workflows/release.yml`, which finishes a few
+minutes later. It adds `hymnflow-vX-plugin.zip` and sets the release body to
+`doc/RELEASE_NOTES_vX.Y.Z.md` followed by `.github/release-template.md` (the
+download table and install steps, with the version filled in).
+
 ## If something fails halfway
 
 - **Preflight failure** — nothing has changed; fix the issue and rerun.
