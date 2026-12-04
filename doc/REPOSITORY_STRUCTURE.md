@@ -24,7 +24,8 @@ HymnFlow/
 ├── doc/                        documentation (see below); doc/archive holds historical notes
 ├── .github/                    workflows (tests, release), issue templates, contributing guide
 ├── hymn-bundle/                local-only hymn collections (git-ignored, never distributed)
-├── LICENSE                     GPL-2.0
+├── LICENSE                     GPL version 3
+├── NOTICE.md                   Copyright and additional permission
 ├── package.json                project metadata and `npm test`
 └── README.md
 ```
@@ -56,4 +57,4 @@ Semantic versioning, `MAJOR.MINOR.PATCH` (for example `v2.11.0`). `scripts/relea
 
 ## License
 
-GPL-2.0 (see `LICENSE`). Hymn lyrics and Bible text have their own copyright — see [CONTENT_LICENSING.md](CONTENT_LICENSING.md).
+GPL-3.0-or-later (see `LICENSE` and `NOTICE.md`). Hymn lyrics and Bible text have their own copyright — see [CONTENT_LICENSING.md](CONTENT_LICENSING.md).

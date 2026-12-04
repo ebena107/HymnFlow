@@ -4364,7 +4364,7 @@
       const s = document.querySelector('script[src*="obs-dock.js"]');
       v = s ? (new URL(s.src, location.href).searchParams.get('v') || '') : '';
     } catch (e) { /* ignore */ }
-    el.textContent = 'HymnFlow' + (v ? ' v' + v : '') + ' · GPL-2.0 · github.com/ebena107/HymnFlow';
+    el.textContent = 'HymnFlow' + (v ? ' v' + v : '') + ' · GPL-3.0-or-later · github.com/ebena107/HymnFlow';
     const title = document.querySelector('.header .title');
     if (title && v) title.title = 'v' + v;
   }

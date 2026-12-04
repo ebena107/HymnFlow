@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Android wrapper (Capacitor) for the HymnFlow phone remote. Web sources live in ../public.",
-  "license": "GPL-2.0-only",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=22"
   },

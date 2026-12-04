@@ -34,7 +34,7 @@ H.requireBrowserOrSkip();
   suite.test('loads with the default hymns, no errors and no CSP violations', async () => {
     const page = await fresh();
     assert.equal(await page.eval("document.querySelectorAll('#hymnList .list-item').length"), 3);
-    assert.match(await page.eval("document.getElementById('aboutLine').textContent"), /^HymnFlow v\d+\.\d+\.\d+ · GPL-2\.0/);
+    assert.match(await page.eval("document.getElementById('aboutLine').textContent"), /^HymnFlow v\d+\.\d+\.\d+ · GPL-3\.0-or-later/);
     clean(page);
   });
 

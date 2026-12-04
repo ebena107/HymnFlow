@@ -204,7 +204,7 @@ Open an [issue](https://github.com/ebena107/HymnFlow/issues).
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the GPL-2.0 license, the same as the project (see `LICENSE`).
+By contributing, you agree that your contributions will be licensed under GPL-3.0-or-later with the additional permission in `NOTICE.md`, the same as the project (see `LICENSE`).
 
 ---
 

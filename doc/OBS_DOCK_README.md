@@ -352,7 +352,7 @@ This OBS dock plugin **shares the same localStorage** as the main HymnFlow contr
 
 ## 📄 License
 
-GPL-2.0 — free to use and modify (see `LICENSE`). Hymn lyrics and Bible text have their own copyright: see [CONTENT_LICENSING.md](CONTENT_LICENSING.md).
+GPL-3.0-or-later — free to use and modify (see `LICENSE` and `NOTICE.md`). Hymn lyrics and Bible text have their own copyright: see [CONTENT_LICENSING.md](CONTENT_LICENSING.md).
 
 ## 🤝 Support
 

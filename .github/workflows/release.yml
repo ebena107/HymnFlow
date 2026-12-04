@@ -56,6 +56,7 @@ jobs:
           cp scripts/bundle_bible_kjv.py      $DIR/scripts/
 
           # Documentation
+          cp LICENSE NOTICE.md      $DIR/
           cp README.md              $DIR/
           cp doc/SETUP.md           $DIR/
           cp doc/TROUBLESHOOTING.md $DIR/

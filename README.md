@@ -246,7 +246,7 @@ Vanilla JavaScript project, no build step required. Run the tests with `npm test
 
 ## 📄 License
 
-GPL-2.0 — Same as OBS Studio. Free to use and modify. Hymn lyrics and Bible text have their own copyright — see [doc/CONTENT_LICENSING.md](doc/CONTENT_LICENSING.md).
+GPL-3.0-or-later, with an additional permission for Google's code scanner in the Android app (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)). Free to use and modify. Releases up to 2.12.0 were published under GPL-2.0. Hymn lyrics and Bible text have their own copyright — see [doc/CONTENT_LICENSING.md](doc/CONTENT_LICENSING.md).
 
 ## 🙏 Acknowledgments
 
