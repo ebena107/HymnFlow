@@ -76,7 +76,7 @@ async function launchBrowser({ lang = 'en-US' } = {}) {
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--lang=${lang}`,
     ...(process.env.CI ? ['--no-sandbox'] : []),   // GitHub runners restrict the Chrome sandbox
     'about:blank',
-  ], { stdio: 'ignore' });
+  ], { stdio: 'ignore', env: { ...process.env, LANGUAGE: lang } });   // Linux Chrome reads its language from LANGUAGE
   let port = 0;
   const portFile = path.join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 100 && !port; i++) {
@@ -108,6 +108,9 @@ async function launchBrowser({ lang = 'en-US' } = {}) {
     };
     const send = (method, params = {}) => new Promise(res => { const i = ++id; waiting.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
     await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');
+    // --lang alone does not reach navigator.language on every platform (not on Linux), so say it per page too
+    const ua = (await send('Runtime.evaluate', { expression: 'navigator.userAgent', returnByValue: true })).result.result.value;
+    await send('Emulation.setUserAgentOverride', { userAgent: ua, acceptLanguage: lang });
 
     page.goto = async (url) => {
       const loaded = new Promise(res => { const prev = ws.onmessage; ws.onmessage = (m) => { prev(m); if (JSON.parse(m.data).method === 'Page.loadEventFired') { ws.onmessage = prev; res(); } }; });
