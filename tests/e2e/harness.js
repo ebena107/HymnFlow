@@ -112,6 +112,7 @@ async function launchBrowser({ lang = 'en-US' } = {}) {
     const ua = (await send('Runtime.evaluate', { expression: 'navigator.userAgent', returnByValue: true })).result.result.value;
     await send('Emulation.setUserAgentOverride', { userAgent: ua, acceptLanguage: lang });
 
+    page.send = send;   // raw DevTools call (screenshots, viewport)
     page.goto = async (url) => {
       const loaded = new Promise(res => { const prev = ws.onmessage; ws.onmessage = (m) => { prev(m); if (JSON.parse(m.data).method === 'Page.loadEventFired') { ws.onmessage = prev; res(); } }; });
       await send('Page.navigate', { url });

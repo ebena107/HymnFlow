@@ -1,6 +1,6 @@
 # 🎵 HymnFlow — OBS Studio Hymn & Scripture Display Plugin
 
-**Latest: [see Releases](https://github.com/ebena107/HymnFlow/releases/latest)** · [Changelog](doc/CHANGELOG.md) · [Setup Guide](doc/SETUP.md) · [Full Docs](doc/OBS_DOCK_README.md) · [Releases](https://github.com/ebena107/HymnFlow/releases)
+**Latest: [see Releases](https://github.com/ebena107/HymnFlow/releases/latest)** · [Website](https://ebena107.github.io/HymnFlow/) · [Changelog](doc/CHANGELOG.md) · [Setup Guide](doc/SETUP.md) · [Full Docs](doc/OBS_DOCK_README.md) · [Releases](https://github.com/ebena107/HymnFlow/releases)
 
 HymnFlow is a browser-based OBS Studio plugin for displaying hymns and scripture during worship services. It runs entirely in the browser — no server, no Node.js, no installation. A custom dock controls the presentation; a browser source overlays text on your stream.
 

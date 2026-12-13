@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'">
+  <title>HymnFlow: hymns and scripture for OBS Studio</title>
+  <meta name="description" content="Free, open-source hymn and Bible verse display for OBS Studio. A custom dock controls the lower third on your stream, with a phone remote and a stage view.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">HymnFlow</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/ebena107/HymnFlow">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Hymns and scripture on your church stream, from inside OBS.</h1>
+    <p class="lead">HymnFlow is a free, open-source control panel and lower-third overlay for OBS Studio. It runs in OBS's own browser: no server, no Node.js, no installer.</p>
+    <p class="actions">
+      <a class="button primary" href="https://github.com/ebena107/HymnFlow/releases/latest">Download the latest release</a>
+      <a class="button" href="#install">How to install</a>
+    </p>
+    <figure class="screen">
+      <img src="img/overlay-hymn.png" width="1280" height="720" alt="The HymnFlow lower third showing the first two lines of Amazing Grace">
+      <figcaption>The hymn overlay, on a plain background standing in for your camera picture.</figcaption>
+    </figure>
+  </section>
+
+  <section id="dock" class="split">
+    <div>
+      <h2>One panel in OBS runs the service</h2>
+      <p>Add HymnFlow as a custom browser dock. Pick a hymn, move through verses and lines, and turn the display on or off without leaving OBS.</p>
+      <ul>
+        <li><strong>Plan the service:</strong> hymns, scripture, announcements and dividers in order, with notes.</li>
+        <li><strong>Stay in control:</strong> blank the screen and keep your place, clear it in an emergency, then restore.</li>
+        <li><strong>Hotkeys:</strong> 11 actions can be given keys in OBS, set up from the dock with no Python.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/dock-library.png" width="630" height="1290" alt="The Library tab of the HymnFlow dock">
+      <img src="img/dock-live.png" width="630" height="1290" alt="The Live tab of the HymnFlow dock with Amazing Grace on screen">
+    </div>
+  </section>
+
+  <section>
+    <h2>Bible verses, on their own layer if you like</h2>
+    <p>Type a reference such as <code>John 3:16</code> or <code>Rom 8:28-30</code>. The KJV loads on first run. Add the optional scripture overlay to keep a verse up while you change hymns, with four templates and your own logo.</p>
+    <figure class="screen">
+      <img src="img/overlay-scripture.png" width="1280" height="720" alt="The scripture overlay showing John 3:16 with its reference bar">
+      <figcaption>The separate scripture overlay, Classic template.</figcaption>
+    </figure>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>A phone remote and a view for the singers</h2>
+      <p>On the same Wi-Fi, a phone can change verses, load songs, run the service list and look up passages. The stage view shows big text, the next verse and a clock, plus messages and timers that never appear on the stream.</p>
+      <p class="small">Both need a password set on OBS's WebSocket server, and a small Windows script, <code>scripts\start-remote.bat</code>, to serve the pages. Anyone on your network who knows that password can control OBS, so use a network you trust.</p>
+      <img class="wide" src="img/stage.png" width="1280" height="720" alt="The stage view with the current verse in large text and the next verse below">
+    </div>
+    <div class="shots one">
+      <img src="img/remote.png" width="780" height="1520" alt="The phone remote with verse, line, display, blank and emergency clear buttons">
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What else is in it</h2>
+    <div class="grid">
+      <article><h3>Drop a file, any file</h3><p>Hymns (.txt, .csv, .json, ChordPro, CCLI .usr, plain lyrics), service schedules, Bibles and backups. HymnFlow works out what it is.</p></article>
+      <article><h3>Make it look right</h3><p>Font, size, colours, outline, background, animation and position, with a separate style for scripture.</p></article>
+      <article><h3>Nine interface languages</h3><p>English, Spanish, French, Portuguese, Swahili, Tagalog, Yoruba, Mandarin and Korean.</p></article>
+      <article><h3>Licensing records</h3><p>Copyright and CCLI number per hymn, a log of what went on screen, and a CSV usage report.</p></article>
+      <article><h3>Stays on your computer</h3><p>Hymns and services are kept in the browser's local storage, Bibles in IndexedDB.</p></article>
+      <article><h3>Open source</h3><p>Plain JavaScript with no build step. Read it, change it, share it.</p></article>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in four steps</h2>
+    <p>You need OBS Studio 28 or newer. OBS 27 works without global hotkeys.</p>
+    <ol class="steps">
+      <li>Extract the release ZIP to a permanent folder such as <code>C:\HymnFlow</code>.</li>
+      <li>In OBS, open <strong>Docks &gt; Custom Browser Docks</strong> and add<br><code>file:///C:/HymnFlow/obs-dock/index.html</code></li>
+      <li>Add a <strong>Browser</strong> source, 1920 x 1080, with<br><code>file:///C:/HymnFlow/obs-overlay/index.html</code></li>
+      <li>Import your hymns in <strong>Library &gt; Import</strong>.</li>
+    </ol>
+    <p>Open <code>obs-setup.html</code> in the extracted folder to get the exact addresses for your computer. The <a href="https://github.com/ebena107/HymnFlow/blob/master/doc/SETUP.md">setup guide</a> covers the scripture overlay, hotkeys and phone remote, and there is a <a href="https://github.com/ebena107/HymnFlow/blob/master/doc/TROUBLESHOOTING.md">troubleshooting page</a>.</p>
+    <p class="note">HymnFlow comes with a few public-domain sample hymns and no hymn collections, because many hymnals contain copyrighted songs. Lyrics and Bible translations have their own copyright: see <a href="https://github.com/ebena107/HymnFlow/blob/master/doc/CONTENT_LICENSING.md">content licensing</a>.</p>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p>From the <a href="https://github.com/ebena107/HymnFlow/releases/latest">latest release</a>:</p>
+    <table>
+      <thead><tr><th>File</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>…-lite.zip</code></td><td><strong>Start here.</strong> The dock, overlays and the KJV Bible.</td></tr>
+        <tr><td><code>…-full.zip</code></td><td>Lite plus the curated Bible translations.</td></tr>
+        <tr><td><code>…-data.zip</code></td><td>Bible data only, to add to an existing install.</td></tr>
+        <tr><td><code>…-plugin.zip</code></td><td>The app files with no Bible data.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">The source is licensed GPL-3.0-or-later. Releases up to 2.12.0 were published under GPL-2.0.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by the Gloryland Baptist Church, Owode-Ede media team.</p>
+  <p>
+    <a href="https://github.com/ebena107/HymnFlow/issues">Report a problem</a> ·
+    <a href="https://github.com/ebena107/HymnFlow/blob/master/doc/CHANGELOG.md">Changelog</a> ·
+    <a href="https://ebena107.github.io/churchcast/">CHURCHCAST: OBS packages for churches</a>
+  </p>
+</footer>
+</body>
+</html>
