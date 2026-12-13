@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+---
+
+## [2.13.0] - 2026-12-13
+
 ### Fixed
 - **Separate scripture overlay text was too small to read.** The default verse size is now 52px (was 40px), and the reference bar grows with the verse size, including with **Custom size**. Long passages are split into slightly shorter pages to suit.
 

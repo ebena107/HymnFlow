@@ -170,7 +170,7 @@ An optional second lower third just for Bible verses, independent of the hymn. T
 - Look up a passage in **Quick Scripture**, or open a scripture item from your service, then press **Display** (planned items can skip this with **Auto-display planned scripture**). In the verse text, a blank line starts a new page; the arrows turn pages.
 - **Hide** and **Show** under Quick Scripture take the verse down and put the same page back. The line beside them says whether it is on screen.
 - **Blank Screen** and **Emergency Clear** take down both layers, and **Restore** brings back what was there.
-- The phone remote also gets a **Hide scripture / Show scripture** button (from the release after 2.12.0).
+- The phone remote also gets a **Hide scripture / Show scripture** button (from version 2.13.0).
 
 ### Make it yours
 
