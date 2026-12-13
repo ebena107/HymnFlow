@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Separate scripture overlay text was too small to read.** The default verse size is now 52px (was 40px), and the reference bar grows with the verse size, including with **Custom size**. Long passages are split into slightly shorter pages to suit.
+
 ### Added
 - **Phone remote: Show / Hide scripture.** With the separate scripture overlay in use, the remote (browser and Android app) gets a button that takes the verse down or puts it back without touching the hymn. It needs the dock from the same version.
 

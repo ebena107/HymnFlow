@@ -26,7 +26,7 @@
     "'Montserrat', sans-serif",
   ]);
   const SERIF = "'Georgia', 'Times New Roman', serif";
-  const DEFAULT_PX = 40;
+  const DEFAULT_PX = 52;
   const MIN_PX = 16;
   const MAX_SHARE = 0.45;   // a lower third should not grow into half the picture
 
@@ -79,6 +79,7 @@
     verseEl.style.fontFamily = verseFont(s);
     verseEl.style.fontStyle = s.scriptureItalic === false ? 'normal' : 'italic';
     verseEl.style.fontSize = size + 'px';
+    refBar.style.fontSize = Math.round(size * 0.85) + 'px';   // the reference grows with the verse
     verseEl.textContent = Array.isArray(cmd.lines) ? cmd.lines.join('\n') : String(cmd.lines || '');
     fit();
     // a picture that is still loading changes the height once it arrives

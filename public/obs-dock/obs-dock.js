@@ -160,7 +160,7 @@
     scriptureShowReference: true,
     scriptureShowBadge: true,
     scriptureCustomSize: false,
-    scriptureFontSize: 44,
+    scriptureFontSize: 52,
     scriptureAutoDisplay: false,  // planned scripture items go live on activation
     // Separate scripture layer (obs-overlay/scripture.html)
     scriptureTarget: 'main',        // 'main' (lyric overlay) | 'separate' (own browser source)
@@ -2108,7 +2108,7 @@
   // The separate layer is a lower third with its own text size, so it holds less per page.
   function scriptureCharBudget() {
     if (!separateScripture()) return slideCharBudget();
-    const size = settings.scriptureCustomSize ? settings.scriptureFontSize || 40 : 40;
+    const size = settings.scriptureCustomSize ? settings.scriptureFontSize || 52 : 52;
     const atDefault = settings.scriptureTemplate === 'full' ? 320 : 260;
     return Math.max(100, Math.min(600, Math.round(atDefault * (40 / size))));
   }
@@ -4490,7 +4490,7 @@
     document.getElementById('scriptureAutoDisplay').checked = !!settings.scriptureAutoDisplay;
     document.getElementById('qsAutoDisplay').checked = !!settings.scriptureAutoDisplay;
     document.getElementById('confirmItemAdvance').checked = settings.confirmItemAdvance !== false;
-    const qsSize = typeof settings.scriptureFontSize === 'number' ? settings.scriptureFontSize : 44;
+    const qsSize = typeof settings.scriptureFontSize === 'number' ? settings.scriptureFontSize : 52;
     settings.scriptureFontSize = Math.max(24, Math.min(96, qsSize));
     document.getElementById('scriptureFontSize').value = settings.scriptureFontSize;
     document.getElementById('scriptureFontSizeValue').textContent = settings.scriptureFontSize + 'px';
